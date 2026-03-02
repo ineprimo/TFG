@@ -7,6 +7,7 @@
 
 
 class UBDI_Intention;
+class UBDI_DesireBase;
 
 #include "BDI_Agent.generated.h"
 
@@ -29,6 +30,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TArray<TSubclassOf<UBDI_Intention>> Intentions;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	TSubclassOf<UBDI_DesireBase> DesireBase;
 
 protected:
 	// Called when the game starts
