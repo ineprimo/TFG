@@ -4,19 +4,23 @@
 
 #include "CoreMinimal.h"
 
-#include "BDI_TaskType.h"
+//#include "BDI_TaskType.h"
+
+#include "BDI_Task.generated.h"
 
 /**
  * 
  */
-class TFG2_API BDI_Task
+UCLASS(Blueprintable)
+class TFG2_API UBDI_Task : public UObject
 {
+	GENERATED_BODY()
 public:
-	BDI_Task();
-	~BDI_Task();
+	UBDI_Task();
+	~UBDI_Task();
 
-	UPROPERTY(EditAnywhere, Category = "BDI")
-	TaskType type;
+	//UPROPERTY(EditAnywhere, Category = "BDI")
+	//TaskType type;
 
 	virtual void OpenNative_Implementation();
 

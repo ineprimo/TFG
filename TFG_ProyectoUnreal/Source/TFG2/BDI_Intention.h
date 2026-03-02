@@ -13,7 +13,7 @@ class UBDI_Plan;
  * 
  */
 UCLASS(BlueprintType, Blueprintable)
-class TFG2_API UBDI_Intention : public UClass
+class TFG2_API UBDI_Intention : public UObject
 {
 	GENERATED_BODY()
 public:
@@ -21,7 +21,7 @@ public:
 	~UBDI_Intention();
 
 	UPROPERTY(EditAnywhere, Category = "BDI")
-	UBDI_Plan* plan;
+	TSubclassOf<UBDI_Plan> plan;
 
 	void addPlan(UBDI_Plan* p);
 	void deletePlan();

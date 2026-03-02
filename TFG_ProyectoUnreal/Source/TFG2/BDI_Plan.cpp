@@ -16,12 +16,14 @@ UBDI_Plan::~UBDI_Plan()
 
 bool UBDI_Plan::run() {
 
-	if (current_task < tasks.size()) {
-		std::list<BDI_Task>::iterator it = tasks.begin();
+	if (tasks.IsValidIndex(current_task)) {
+		//std::list<BDI_Task>::iterator it = tasks.begin();
 		// get the current iterator
-		advance(it, current_task);
+		//advance(it, current_task);
 
-		it->OpenNative_Implementation();
+		//it->OpenNative_Implementation();
+
+		return true;
 	}
 	return false;
 }

@@ -2,10 +2,8 @@
 
 #pragma once
 
-#include<list>
 #include "CoreMinimal.h"
-
-class BDI_Task;
+class UBDI_Task;
 
 
 #include "BDI_Plan.generated.h"
@@ -13,8 +11,8 @@ class BDI_Task;
 /**
  * 
  */
-UCLASS()
-class TFG2_API UBDI_Plan : public UClass
+UCLASS(Blueprintable)
+class TFG2_API UBDI_Plan : public UObject
 {
 	GENERATED_BODY()
 public:
@@ -23,8 +21,10 @@ public:
 
 
 	// index de la tarea siewndo ejecutada, si es -1 no se esta ejecutando nada
+	UPROPERTY(EditAnywhere)
 	int current_task = -1;		
-	std::list<BDI_Task> tasks;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TArray<TSubclassOf<UBDI_Task>> tasks;
 
 	bool run();
 

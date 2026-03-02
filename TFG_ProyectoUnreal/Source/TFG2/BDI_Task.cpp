@@ -3,15 +3,15 @@
 
 #include "BDI_Task.h"
 
-BDI_Task::BDI_Task()
+UBDI_Task::UBDI_Task()
 {
 }
 
-BDI_Task::~BDI_Task()
+UBDI_Task::~UBDI_Task()
 {
 }
 
-void BDI_Task::OpenNative_Implementation()
+void UBDI_Task::OpenNative_Implementation()
 {
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, TEXT("no task defined yet"));
 }

@@ -5,8 +5,8 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 
-#include "BDI_Intention.h"
 
+class UBDI_Intention;
 
 #include "BDI_Agent.generated.h"
 
@@ -27,6 +27,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "BDI")
 	FText agentDialogue;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	TArray<TSubclassOf<UBDI_Intention>> Intentions;
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -36,7 +39,6 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	
-	UPROPERTY(EditAnywhere, Category = "BDI")
-	TArray<UBDI_Intention*> Intentions;
+
 
 };
