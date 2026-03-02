@@ -11,7 +11,7 @@
 /**
  * 
  */
-UCLASS(Blueprintable)
+UCLASS(BlueprintType, Blueprintable)
 class TFG2_API UBDI_Task : public UObject
 {
 	GENERATED_BODY()

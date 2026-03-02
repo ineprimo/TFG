@@ -22,9 +22,9 @@ public:
 	//void PostInitProperties() override;
 
 	// index de la tarea siendo ejecutada, si es -1 no se esta ejecutando nada
-	UPROPERTY(EditInstanceOnly)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int current_task = -1;		
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<TSubclassOf<UBDI_Task>> tasks;
 
 	bool run();
