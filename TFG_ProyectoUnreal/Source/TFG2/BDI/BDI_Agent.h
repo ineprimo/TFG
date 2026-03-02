@@ -8,6 +8,7 @@
 
 class UBDI_Intention;
 class UBDI_DesireBase;
+class UBDI_Desire;
 
 #include "BDI_Agent.generated.h"
 
@@ -30,6 +31,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TArray<TSubclassOf<UBDI_Intention>> Intentions;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	TArray<TSubclassOf<UBDI_Desire>> Desires;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<UBDI_DesireBase> DesireBase;

@@ -41,9 +41,7 @@ bool UBDI_Agent::runAgentLoop()
 	// process/update Beliefs
 	//
 
-	// process events
-	// if there isnt any event executing
-	
+	// process events (si hacemos una cola de eventos (rentaria tbh)
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {

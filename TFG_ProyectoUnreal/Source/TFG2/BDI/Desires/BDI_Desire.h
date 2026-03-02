@@ -3,7 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-
+#include "BDI_Desire_Intentions.h"
 #include "BDI_Desire.generated.h"
 
 
@@ -19,6 +19,8 @@ public:
 	~UBDI_Desire();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FString desire;
+	FConnection desire;
 
+
+	bool isEqual(DesireType d);
 };

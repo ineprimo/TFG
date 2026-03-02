@@ -10,3 +10,8 @@ UBDI_Desire::UBDI_Desire()
 UBDI_Desire::~UBDI_Desire()
 {
 }
+
+bool UBDI_Desire::isEqual(DesireType d)
+{
+    return d == desire.type;
+}
