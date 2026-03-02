@@ -18,8 +18,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "BDI")
 	TaskType type;
 
-
-protected:
-	 
 	virtual void OpenNative_Implementation();
+
+
 };

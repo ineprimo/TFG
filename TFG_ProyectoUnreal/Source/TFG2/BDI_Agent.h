@@ -4,6 +4,10 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+
+#include "BDI_Intention.h"
+
+
 #include "BDI_Agent.generated.h"
 
 
@@ -31,5 +35,8 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-		
+	
+	UPROPERTY(EditAnywhere, Category = "BDI")
+	TArray<UBDI_Intention*> Intentions;
+
 };

@@ -3,10 +3,4 @@
 
 #include "BDI_TaskType.h"
 
-BDI_TaskType::BDI_TaskType()
-{
-}
 
-BDI_TaskType::~BDI_TaskType()
-{
-}

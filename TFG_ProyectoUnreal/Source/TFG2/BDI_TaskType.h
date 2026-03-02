@@ -4,12 +4,12 @@
 
 #include "CoreMinimal.h"
 
-/**
- * 
- */
-class TFG2_API BDI_TaskType
-{
-public:
-	BDI_TaskType();
-	~BDI_TaskType();
+
+/// <summary>
+/// represents the different possible task types, you still need
+/// to define their actions.
+/// </summary>
+enum class TaskType {
+	NONE,
+	TALK
 };
