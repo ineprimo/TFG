@@ -2,7 +2,7 @@
 
 
 #include "BDI_Agent.h"
-#include "BDI_Intention.h"
+#include "Intentions/BDI_Intention.h"
 
 // Sets default values for this component's properties
 UBDI_Agent::UBDI_Agent()
