@@ -22,12 +22,14 @@ print("¡Modelo listo y esperando peticiones!")
 def generar_personaje():
     # Capturamos el json de la llamada rest
     datos_recibidos = request.get_json()
-    
+
     # Verificamos que contenga el prompt
     if not datos_recibidos or 'prompt' not in datos_recibidos:
         return jsonify({"error": "Falta el campo 'prompt' en el JSON"}), 400
         
     prompt_usuario = datos_recibidos['prompt']
+
+    print(prompt_usuario)
     
     try:
         # Construir el programa de guidance
@@ -36,30 +38,21 @@ def generar_personaje():
 
         with guidance.assistant():
             # Forzamos la estructura json
-            lm += "{\n"
-            lm += '  "nombre": "' + gen(name="nombre_npc", stop='"') + '",\n'
-            lm += '  "edad": ' + gen(regex="[0-9]+", name="edad") + ',\n'
-            lm += '  "clase": "' + select(["Guerrero", "Mago", "Ladrón"], name="clase") + '"\n'
-            lm += "}"
+            lm += gen(name="texto")
 
         # Extraer datos y guardar el archivo localmente
-        datos_limpios = {
-            "nombre": lm["nombre_npc"],
-            "edad": int(lm["edad"]),
-            "clase": lm["clase"]
-        }
+        datos_limpios = lm["texto"]
 
-        carpeta_actual = os.path.dirname(os.path.abspath(__file__))
-        ruta_completa = os.path.join(carpeta_actual, "resultado.json")
+        #carpeta_actual = os.path.dirname(os.path.abspath(__file__))
+        #ruta_completa = os.path.join(carpeta_actual, "resultado.json")
         
-        print(f"--- Guardando resultado de la petición en: {ruta_completa} ---")
-        with open(ruta_completa, "w", encoding="utf-8") as f:
-            json.dump(datos_limpios, f, indent=4, ensure_ascii=False)
+        #print(f"--- Guardando resultado de la petición en: {ruta_completa} ---")
+        #with open(ruta_completa, "w", encoding="utf-8") as f:
+        #    json.dump(datos_limpios, f, indent=4, ensure_ascii=False)
 
         # Devolver la respuesta a quien hizo la llamada rest
         return jsonify({
-            "status": "success",
-            "personaje": datos_limpios
+            "respuesta": datos_limpios
         }), 200
 
     except Exception as e:
