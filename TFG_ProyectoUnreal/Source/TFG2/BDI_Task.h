@@ -19,10 +19,9 @@ public:
 	UBDI_Task();
 	~UBDI_Task();
 
-	//UPROPERTY(EditAnywhere, Category = "BDI")
-	//TaskType type;
 
-	virtual void OpenNative_Implementation();
+	UFUNCTION(BlueprintImplementableEvent)
+	void ExecTask();
 
 
 };
