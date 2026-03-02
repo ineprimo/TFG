@@ -19,15 +19,17 @@ public:
 	UBDI_Plan();
 	~UBDI_Plan();
 
+	//void PostInitProperties() override;
 
-	// index de la tarea siewndo ejecutada, si es -1 no se esta ejecutando nada
-	UPROPERTY(EditAnywhere)
+	// index de la tarea siendo ejecutada, si es -1 no se esta ejecutando nada
+	UPROPERTY(EditInstanceOnly)
 	int current_task = -1;		
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere)
 	TArray<TSubclassOf<UBDI_Task>> tasks;
 
 	bool run();
 
 	void nextTask();
 	void cancelPlan();
+	bool planEnded();
 };

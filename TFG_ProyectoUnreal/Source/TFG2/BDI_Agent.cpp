@@ -47,9 +47,13 @@ bool UBDI_Agent::runAgentLoop()
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
-		UBDI_Intention* i = Intentions.begin()->GetDefaultObject();
-		i->runPlan();
 
+		UBDI_Intention* i = Intentions.begin()->GetDefaultObject();
+		bool success = i->runPlan();
+
+		if (success) {
+			Intentions.RemoveAt(0);
+		}
 	}
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Agent %s is percieving the world"), *agentName));
 

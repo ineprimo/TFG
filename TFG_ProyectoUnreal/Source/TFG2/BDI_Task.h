@@ -19,9 +19,13 @@ public:
 	UBDI_Task();
 	~UBDI_Task();
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool succesful = false;
 
 	UFUNCTION(BlueprintImplementableEvent)
 	void ExecTask();
+
+	bool wasSuccesfull();
 
 
 };

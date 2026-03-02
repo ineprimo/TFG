@@ -6,6 +6,7 @@
 
 UBDI_Intention::UBDI_Intention()
 {
+	
 }
 
 UBDI_Intention::~UBDI_Intention()

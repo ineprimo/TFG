@@ -10,3 +10,8 @@ UBDI_Task::UBDI_Task()
 UBDI_Task::~UBDI_Task()
 {
 }
+
+bool UBDI_Task::wasSuccesfull()
+{
+	return succesful;
+}
