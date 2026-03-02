@@ -24,16 +24,22 @@ UBDI_Plan::~UBDI_Plan()
 
 bool UBDI_Plan::run() {
 
+
 	if (tasks.IsValidIndex(current_task)) {
 
 		UBDI_Task* i = tasks[current_task].GetDefaultObject();
 		i->ExecTask();
 
+		// si no se ha completado la tarea bien, ha habido un problema, se acaba el plan
+		if (!i->wasSuccesfull()) {
+			return true;
+		}
+
 		nextTask();
 
-		return i->wasSuccesfull();
+		return false;
 	}
-	return false;
+	return true;
 }
 
 void UBDI_Plan::nextTask()
@@ -49,4 +55,9 @@ void UBDI_Plan::cancelPlan()
 bool UBDI_Plan::planEnded()
 {
 	return tasks.IsValidIndex(current_task);
+}
+
+void UBDI_Plan::setCurrentTask(int i)
+{
+	current_task = i;
 }

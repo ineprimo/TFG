@@ -27,7 +27,12 @@ bool UBDI_Intention::runPlan()
 		// llama al execute del plan
 		UBDI_Plan* i = plan.GetDefaultObject();
 
-		return i->run();
+		// if the plan ended
+		if (i->run()) {
+
+			i->setCurrentTask(0);
+			return true;
+		}
 	}
 	return false;
 }

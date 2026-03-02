@@ -32,4 +32,5 @@ public:
 	void nextTask();
 	void cancelPlan();
 	bool planEnded();
+	void setCurrentTask(int i);
 };
