@@ -22,7 +22,7 @@ public:
 
 
 	UPROPERTY(EditAnywhere, Category= "BDI")
-	FString agentName;
+	FString agentName = TEXT("unknown");
 
 	UPROPERTY(EditAnywhere, Category = "BDI")
 	FText agentDialogue;
@@ -39,6 +39,6 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	
-
+	bool runAgentLoop();
 
 };

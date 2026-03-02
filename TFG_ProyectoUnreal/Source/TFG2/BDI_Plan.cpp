@@ -17,11 +17,9 @@ UBDI_Plan::~UBDI_Plan()
 bool UBDI_Plan::run() {
 
 	if (tasks.IsValidIndex(current_task)) {
-		//std::list<BDI_Task>::iterator it = tasks.begin();
-		// get the current iterator
-		//advance(it, current_task);
 
-		//it->OpenNative_Implementation();
+		UBDI_Task* i = tasks[current_task].GetDefaultObject();
+		i->ExecTask();
 
 		return true;
 	}

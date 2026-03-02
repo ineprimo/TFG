@@ -24,9 +24,9 @@ bool UBDI_Intention::runPlan()
 {
 	if (plan != nullptr) {
 		// llama al execute del plan
-		//plan->run();
+		UBDI_Plan* i = plan.GetDefaultObject();
 
-		return true;
+		return i->run();
 	}
 	return false;
 }

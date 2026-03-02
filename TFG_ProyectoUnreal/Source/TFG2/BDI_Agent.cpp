@@ -2,6 +2,7 @@
 
 
 #include "BDI_Agent.h"
+#include "BDI_Intention.h"
 
 // Sets default values for this component's properties
 UBDI_Agent::UBDI_Agent()
@@ -31,5 +32,27 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, agentName);
 	// ...
+
+	runAgentLoop();
+}
+
+bool UBDI_Agent::runAgentLoop()
+{
+	// process/update Beliefs
+	//
+
+	// process events
+	// if there isnt any event executing
+	
+
+	// process intentions if there are any
+	if (!Intentions.IsEmpty()) {
+		UBDI_Intention* i = Intentions.begin()->GetDefaultObject();
+		i->runPlan();
+
+	}
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Agent %s is percieving the world"), *agentName));
+
+	return false;
 }
 
