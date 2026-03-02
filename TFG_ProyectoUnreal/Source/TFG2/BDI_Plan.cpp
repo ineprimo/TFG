@@ -14,14 +14,6 @@ UBDI_Plan::~UBDI_Plan()
 {
 }
 
-//void UBDI_Plan::PostInitProperties()
-//{
-//	current_task = 0;
-
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("UObject begin play")));
-//}
-
-
 bool UBDI_Plan::run() {
 
 

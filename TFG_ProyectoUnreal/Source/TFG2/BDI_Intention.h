@@ -20,7 +20,7 @@ public:
 	UBDI_Intention();
 	~UBDI_Intention();
 
-	UPROPERTY(EditInstanceOnly, BlueprintReadWrite, Category = "BDI")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<UBDI_Plan> plan;
 
 	void addPlan(UBDI_Plan* p);
