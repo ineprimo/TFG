@@ -10,6 +10,8 @@ class UBDI_Intention;
 class UBDI_DesireBase;
 class UBDI_Desire;
 
+#include "BDIDatabase.h"
+
 #include "BDI_Agent.generated.h"
 
 

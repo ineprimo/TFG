@@ -19,8 +19,6 @@ public:
 	UBDI_Plan();
 	~UBDI_Plan();
 
-	//void PostInitProperties() override;
-
 	// index de la tarea siendo ejecutada, si es -1 no se esta ejecutando nada
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int current_task = -1;		

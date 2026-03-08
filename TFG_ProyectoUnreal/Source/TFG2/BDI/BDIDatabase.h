@@ -1,0 +1,175 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+#pragma once
+
+#include "CoreMinimal.h"
+
+#include <vector>
+#include <string>
+
+
+namespace agent {
+	enum Agent {
+		No_one,
+		Unkown,
+		RuPaul,
+		JYP
+	};
+
+}
+
+// definicion de las clases base de cada parte del BDI, aqui hay que meter al enum si se quiere crear uno nuevo
+// definidos en namespaces distintos para que deje poner valores de enums iguales y no se molesten
+#pragma region Beliefs
+// ----------------------------------------------------- BELIEFS ----------------------------------------------
+namespace belief {
+	enum BeliefType {
+		None,
+		Has,
+		Hate,
+		Love
+	};
+
+	struct Belief {
+		Belief(std::string n) : name(n){
+			type = BeliefType::None;
+		}
+
+		BeliefType type;
+		std::string name;
+
+		bool equal(Belief b) {
+			return b.type == type 
+				&& b.name == name;
+		}
+	};
+
+	// ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
+
+	// HAS
+	struct BHas : Belief {
+		agent::Agent who;
+		std::string object;
+
+		BHas(std::string n, agent::Agent w, std::string o) : Belief(n), who(w), object(o){
+			type = BeliefType::Has;
+		}
+
+	};
+
+	// LOVE
+	struct BLoves : Belief {
+		agent::Agent lover;
+		agent::Agent loved;
+
+		BLoves(std::string n, agent::Agent l, agent::Agent s) : Belief(n), lover(l), loved(s) {
+			type = BeliefType::Love;
+		}
+	};
+
+	// HATE
+	struct BHates : Belief {
+		agent::Agent hater;
+		agent::Agent hated;
+
+		BHates(std::string n, agent::Agent l, agent::Agent s) : Belief(n), hater(l), hated(s) {
+			type = BeliefType::Hate;
+		}
+
+	};
+
+	// IS DEAD
+	struct BIsDead : Belief {
+		agent::Agent dead;
+		agent::Agent killer;
+
+		BIsDead(std::string n, agent::Agent d, agent::Agent k) : Belief(n), dead(d), killer(k) {
+			type = BeliefType::Hate;
+		}
+
+	};
+}
+#pragma endregion
+
+#pragma region Desires
+// ----------------------------------------------------- DESIRES ----------------------------------------------
+///
+namespace desire {
+	enum DesireType {
+		None,
+		Take,
+		Kill,
+		Kiss
+	};
+
+	struct Desire {
+		DesireType type;
+	};
+
+	// ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
+
+
+}
+#pragma endregion
+
+#pragma region Intentions
+// ----------------------------------------------------- INTENTIONS ----------------------------------------------
+namespace intention {
+	enum IntentionType {
+		None,
+		Take,
+		Kill,
+		Talk,
+		Smile
+	};
+
+	struct Intention {
+		IntentionType type;
+	};
+}
+#pragma endregion
+
+
+// definimos conexiones/reglas
+struct rule {
+	// creencias
+	std::vector<belief::Belief*> beliefs;
+	// deseos
+	std::vector<desire::Desire*> desires;
+	// intencion
+	intention::Intention intention;
+
+	bool has(std::vector<belief::Belief*> b, std::vector<desire::Desire*> d) {
+		if (checkBeliefs(b)){ //b == beliefs && d == desires) {
+			return true;
+		}
+		return false;
+	}
+
+	intention::Intention getIntention() {
+		return intention;
+	}
+
+	bool checkBeliefs(std::vector<belief::Belief*> b) {
+		bool equal = true;
+		int indx = 0;
+		while(indx < beliefs.size() && equal){
+			int i = 0;
+			while (i < b.size() && !beliefs[indx]->equal(*b[i])) {
+				i++;
+			}
+			if (i > b.size()) equal = false;
+		}
+
+
+	}
+};
+
+class TFG2_API BDIDatabase
+{
+public:
+	BDIDatabase();
+	~BDIDatabase();
+
+	void defineRules();
+};
