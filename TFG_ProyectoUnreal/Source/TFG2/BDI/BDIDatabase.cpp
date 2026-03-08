@@ -5,7 +5,8 @@
 
 BDIDatabase::BDIDatabase()
 {
-
+	// define el mundo
+	defineRules();
 
 }
 
@@ -24,13 +25,14 @@ void BDIDatabase::defineRules() {
 
 	// --------------------------------- BELIEFS --------------------------------
 	// ---------------- BELIEF HAS
-	belief::BHas b_ruPaul_Has = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
+	belief::BHas b_ruPaul_has_gun = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
+	belief::BHas b_jyp_has_kissed_ruPaul = {"JYP kissed RuPaul", agent::Agent::RuPaul, "Gun"};
 	
 	// ---------------- BELIEF LOVES
-	belief::BLoves b_jyp_Loves = {"JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul};
+	belief::BLoves b_jyp_loves_ruPaul = {"JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul};
 
 	// ---------------- BELIEF HATES
-	belief::BHates b_ruPaul_Hates = {"RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP};
+	belief::BHates b_ruPaul_hates_jyp = {"RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP};
 
 	// ---------------- BELIEF IS DEAD
 	belief::BHates b_jyp_isDead = {"RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul};
@@ -39,15 +41,42 @@ void BDIDatabase::defineRules() {
 	// --------------------------------- DESIRES ---------------------------------
 	desire::DKiss d_jyp_kiss_ruPaul = {"JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
 
-	// --------------------------------- INTENTIONS --------------------------------
+	desire::DKill d_ruPaul_kill_jyp = {"RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP };
 
+	// --------------------------------- INTENTIONS --------------------------------
+	intention::IKiss i_jyp_kiss_ruPaul = { "JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
+
+	intention::IKill i_ruPaul_kill_jyp = { "RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP };
 
 
 	// ---------------------------------- RULES -----------------------------------
 	// definiendo reglas
 	rule r1 = rule{
+		{b_jyp_loves_ruPaul},			// si jyp ama a rupaul
+		{d_jyp_kiss_ruPaul},			// si jyp quiere besar a rupaul
+		i_jyp_kiss_ruPaul				// 
+	};
 
+	rule r2 = rule{
+		{b_ruPaul_has_gun, b_jyp_has_kissed_ruPaul, b_ruPaul_hates_jyp},	// ruPaul tiene una pistola, fue besado por jyp y le odia
+		{d_ruPaul_kill_jyp},												// rupaul quiere matar a jyp
+		i_ruPaul_kill_jyp
 	};
 
 
+}
+
+rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<desire::Desire> d)
+{
+	// busca la norma
+	bool found = false;
+	int i = 0;
+	while (i < world.size() && !found) {
+		if (world[i].has(b, d)) found = true;
+	}
+
+	if (i < world.size()) return world[i];
+
+	// si no existe devuelve una regla vacia, invalida
+	return rule({}, {}, intention::Intention("invalid"));
 }

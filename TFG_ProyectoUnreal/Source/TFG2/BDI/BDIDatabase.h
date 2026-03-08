@@ -144,15 +144,47 @@ namespace desire {
 namespace intention {
 	enum IntentionType {
 		None,
-		Take,
-		Kill,
-		Talk,
-		Smile
+		Kiss,
+		Kill
 	};
 
 	struct Intention {
+		Intention(std::string n) : name(n) {
+			type = IntentionType::None;
+		}
+
 		IntentionType type;
+		std::string name;
+
+		bool equal(Intention i) {
+			return i.type == type
+				&& i.name == name;
+		}
 	};
+
+	// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
+	// KILL
+	struct IKill : Intention {
+		agent::Agent who;
+		agent::Agent target;
+
+		IKill(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
+			type = IntentionType::Kill;
+		}
+
+	};
+
+	struct IKiss : Intention {
+		agent::Agent who;
+		agent::Agent target;
+
+		IKiss(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
+			type = IntentionType::Kiss;
+		}
+
+	};
+
+
 }
 #pragma endregion
 
@@ -160,14 +192,19 @@ namespace intention {
 // definimos conexiones/reglas
 struct rule {
 	// creencias
-	std::vector<belief::Belief*> beliefs;
+	std::vector<belief::Belief> beliefs;
 	// deseos
-	std::vector<desire::Desire*> desires;
+	std::vector<desire::Desire> desires;
 	// intencion
 	intention::Intention intention;
 
-	bool has(std::vector<belief::Belief*> b, std::vector<desire::Desire*> d) {
-		if (checkBeliefs(b)){ //b == beliefs && d == desires) {
+	rule(std::vector<belief::Belief> b, std::vector<desire::Desire> d, intention::Intention i) 
+		: beliefs(b), desires(d), intention(i) {
+
+	}
+
+	bool has(std::vector<belief::Belief> b, std::vector<desire::Desire> d) {
+		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
 		return false;
@@ -177,18 +214,28 @@ struct rule {
 		return intention;
 	}
 
-	bool checkBeliefs(std::vector<belief::Belief*> b) {
+	bool checkBeliefs(std::vector<belief::Belief> b) {
 		bool equal = true;
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
 			int i = 0;
-			while (i < b.size() && !beliefs[indx]->equal(*b[i])) {
+			while (i < b.size() && !beliefs[indx].equal(b[i])) {
 				i++;
 			}
 			if (i > b.size()) equal = false;
 		}
+	}
 
-
+	bool checkDesires(std::vector<desire::Desire> d) {
+		bool equal = true;
+		int indx = 0;
+		while (indx < desires.size() && equal) {
+			int i = 0;
+			while (i < d.size() && !desires[indx].equal(d[i])) {
+				i++;
+			}
+			if (i > d.size()) equal = false;
+		}
 	}
 };
 
@@ -198,5 +245,10 @@ public:
 	BDIDatabase();
 	~BDIDatabase();
 
+	std::vector<rule> world;
+
 	void defineRules();
+
+	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
+	rule getRule(std::vector<belief::Belief> b, std::vector<desire::Desire> d);
 };
