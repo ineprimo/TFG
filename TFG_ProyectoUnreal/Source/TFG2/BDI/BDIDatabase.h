@@ -56,7 +56,6 @@ namespace belief {
 		}
 
 	};
-
 	// LOVE
 	struct BLoves : Belief {
 		agent::Agent lover;
@@ -66,7 +65,6 @@ namespace belief {
 			type = BeliefType::Love;
 		}
 	};
-
 	// HATE
 	struct BHates : Belief {
 		agent::Agent hater;
@@ -77,7 +75,6 @@ namespace belief {
 		}
 
 	};
-
 	// IS DEAD
 	struct BIsDead : Belief {
 		agent::Agent dead;
@@ -97,17 +94,47 @@ namespace belief {
 namespace desire {
 	enum DesireType {
 		None,
-		Take,
 		Kill,
 		Kiss
 	};
 
 	struct Desire {
+		Desire(std::string n) : name(n) {
+			type = DesireType::None;
+		}
+
 		DesireType type;
+		std::string name;
+
+		bool equal(Desire d) {
+			return d.type == type
+				&& d.name == name;
+		}
 	};
 
-	// ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
 
+	// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
+	// KILL
+	struct DKill : Desire {
+		agent::Agent who;
+		agent::Agent target;
+
+		DKill(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
+			type = DesireType::Kill;
+		}
+
+	};
+
+	// KISS
+	struct DKiss : Desire {
+		agent::Agent who;
+		agent::Agent target;
+
+		DKiss(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
+			type = DesireType::Kiss;
+		}
+
+	};
 
 }
 #pragma endregion

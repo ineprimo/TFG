@@ -24,21 +24,20 @@ void BDIDatabase::defineRules() {
 
 	// --------------------------------- BELIEFS --------------------------------
 	// ---------------- BELIEF HAS
-	belief::BHas ruPaul_Has = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
+	belief::BHas b_ruPaul_Has = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
 	
 	// ---------------- BELIEF LOVES
-	belief::BLoves jyp_Loves = {"JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul};
+	belief::BLoves b_jyp_Loves = {"JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul};
 
 	// ---------------- BELIEF HATES
-	belief::BHates ruPaul_Hates = {"RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP};
+	belief::BHates b_ruPaul_Hates = {"RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP};
 
 	// ---------------- BELIEF IS DEAD
-	belief::BHates jyp_isDead = {"RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul};
+	belief::BHates b_jyp_isDead = {"RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul};
 
 
 	// --------------------------------- DESIRES ---------------------------------
-	 
-	
+	desire::DKiss d_jyp_kiss_ruPaul = {"JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
 
 	// --------------------------------- INTENTIONS --------------------------------
 
