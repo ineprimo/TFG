@@ -224,6 +224,7 @@ struct rule {
 			}
 			if (i > b.size()) equal = false;
 		}
+		return equal;
 	}
 
 	bool checkDesires(std::vector<desire::Desire> d) {
@@ -236,6 +237,7 @@ struct rule {
 			}
 			if (i > d.size()) equal = false;
 		}
+		return equal;
 	}
 };
 
