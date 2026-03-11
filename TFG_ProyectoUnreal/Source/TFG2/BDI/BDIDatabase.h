@@ -2,6 +2,8 @@
 
 #pragma once
 
+#include <memory>
+
 #include "CoreMinimal.h"
 
 #include <vector>
@@ -11,7 +13,7 @@
 namespace agent {
 	enum Agent {
 		No_one,
-		Unkown,
+		Unknown,
 		RuPaul,
 		JYP
 	};
@@ -38,7 +40,7 @@ namespace belief {
 		BeliefType type;
 		std::string name;
 
-		bool equal(Belief b) {
+		bool equal(Belief b) const {
 			return b.type == type 
 				&& b.name == name;
 		}
@@ -106,7 +108,7 @@ namespace desire {
 		DesireType type;
 		std::string name;
 
-		bool equal(Desire d) {
+		bool equal(Desire d) const {
 			return d.type == type
 				&& d.name == name;
 		}
@@ -156,7 +158,7 @@ namespace intention {
 		IntentionType type;
 		std::string name;
 
-		bool equal(Intention i) {
+		bool equal(Intention i) const {
 			return i.type == type
 				&& i.name == name;
 		}
@@ -192,34 +194,34 @@ namespace intention {
 // definimos conexiones/reglas
 struct rule {
 	// creencias
-	std::vector<belief::Belief> beliefs;
+	std::vector<std::shared_ptr<belief::Belief>> beliefs;
 	// deseos
-	std::vector<desire::Desire> desires;
+	std::vector<std::shared_ptr<desire::Desire>> desires;
 	// intencion
-	intention::Intention intention;
+	std::shared_ptr<intention::Intention> intention;
 
-	rule(std::vector<belief::Belief> b, std::vector<desire::Desire> d, intention::Intention i) 
+	rule(std::vector<std::shared_ptr<belief::Belief>> b, std::vector<std::shared_ptr<desire::Desire>> d, std::shared_ptr<intention::Intention> i)
 		: beliefs(b), desires(d), intention(i) {
 
 	}
 
-	bool has(std::vector<belief::Belief> b, std::vector<desire::Desire> d) {
+	bool has(std::vector<belief::Belief> b, std::vector<desire::Desire> d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
 		return false;
 	}
 
-	intention::Intention getIntention() {
+	std::shared_ptr<intention::Intention> getIntention() const {
 		return intention;
 	}
 
-	bool checkBeliefs(std::vector<belief::Belief> b) {
+	bool checkBeliefs(std::vector<belief::Belief> b) const {
 		bool equal = true;
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
 			int i = 0;
-			while (i < b.size() && !beliefs[indx].equal(b[i])) {
+			while (i < b.size() && !beliefs[indx]->equal(b[i])) {
 				i++;
 			}
 			if (i > b.size()) equal = false;
@@ -227,12 +229,12 @@ struct rule {
 		return equal;
 	}
 
-	bool checkDesires(std::vector<desire::Desire> d) {
+	bool checkDesires(std::vector<desire::Desire> d) const {
 		bool equal = true;
 		int indx = 0;
 		while (indx < desires.size() && equal) {
 			int i = 0;
-			while (i < d.size() && !desires[indx].equal(d[i])) {
+			while (i < d.size() && !desires[indx]->equal(d[i])) {
 				i++;
 			}
 			if (i > d.size()) equal = false;
@@ -250,6 +252,7 @@ public:
 	std::vector<rule> world;
 
 	void defineRules();
+	void createPlans();
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(std::vector<belief::Belief> b, std::vector<desire::Desire> d);

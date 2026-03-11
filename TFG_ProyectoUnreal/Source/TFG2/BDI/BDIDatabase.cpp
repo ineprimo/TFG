@@ -25,29 +25,62 @@ void BDIDatabase::defineRules() {
 
 	// --------------------------------- BELIEFS --------------------------------
 	// ---------------- BELIEF HAS
-	belief::BHas b_ruPaul_has_gun = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
-	belief::BHas b_jyp_has_kissed_ruPaul = {"JYP kissed RuPaul", agent::Agent::RuPaul, "Gun"};
-	
-	// ---------------- BELIEF LOVES
-	belief::BLoves b_jyp_loves_ruPaul = {"JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul};
+	//belief::BHas b_ruPaul_has_gun = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
+	//belief::BHas b_jyp_has_kissed_ruPaul = {"JYP kissed RuPaul", agent::Agent::RuPaul, "Gun"};
+	//
+	//// ---------------- BELIEF LOVES
+	//belief::BLoves b_jyp_loves_ruPaul = {"JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul};
 
-	// ---------------- BELIEF HATES
-	belief::BHates b_ruPaul_hates_jyp = {"RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP};
+	//// ---------------- BELIEF HATES
+	//belief::BHates b_ruPaul_hates_jyp = {"RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP};
 
-	// ---------------- BELIEF IS DEAD
-	belief::BHates b_jyp_isDead = {"RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul};
+	//// ---------------- BELIEF IS DEAD
+	//belief::BHates b_jyp_isDead = {"RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul};
 
+
+	//// --------------------------------- DESIRES ---------------------------------
+	//desire::DKiss d_jyp_kiss_ruPaul = {"JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
+
+	//desire::DKill d_ruPaul_kill_jyp = {"RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP };
+
+	//// --------------------------------- INTENTIONS --------------------------------
+	//intention::IKiss i_jyp_kiss_ruPaul = { "JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
+
+	//intention::IKill i_ruPaul_kill_jyp = { "RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP };
+
+	// --------------------------------- BELIEFS ---------------------------------
+	// BELIEF HAS
+	std::shared_ptr<belief::BHas> b_ruPaul_has_gun =
+		std::make_shared<belief::BHas>("RuPaul has a gun", agent::Agent::RuPaul, "Gun");
+
+	std::shared_ptr<belief::BHas> b_jyp_has_kissed_ruPaul =
+		std::make_shared<belief::BHas>("JYP kissed RuPaul", agent::Agent::RuPaul, "Gun");
+
+	// BELIEF LOVES
+	std::shared_ptr<belief::BLoves> b_jyp_loves_ruPaul =
+		std::make_shared<belief::BLoves>("JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+
+	// BELIEF HATES
+	std::shared_ptr<belief::BHates> b_ruPaul_hates_jyp =
+		std::make_shared<belief::BHates>("RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+
+	// BELIEF IS DEAD
+	std::shared_ptr<belief::BHates> b_jyp_isDead =
+		std::make_shared<belief::BHates>("RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul);
 
 	// --------------------------------- DESIRES ---------------------------------
-	desire::DKiss d_jyp_kiss_ruPaul = {"JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
+	std::shared_ptr<desire::DKiss> d_jyp_kiss_ruPaul =
+		std::make_shared<desire::DKiss>("JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
 
-	desire::DKill d_ruPaul_kill_jyp = {"RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP };
+	std::shared_ptr<desire::DKill> d_ruPaul_kill_jyp =
+		std::make_shared<desire::DKill>("RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP);
 
 	// --------------------------------- INTENTIONS --------------------------------
-	intention::IKiss i_jyp_kiss_ruPaul = { "JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul };
+	std::shared_ptr<intention::IKiss> i_jyp_kiss_ruPaul =
+		std::make_shared<intention::IKiss>("JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
 
-	intention::IKill i_ruPaul_kill_jyp = { "RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP };
-
+	std::shared_ptr<intention::IKill> i_ruPaul_kill_jyp =
+		std::make_shared<intention::IKill>("RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP);
 
 	// ---------------------------------- RULES -----------------------------------
 	// definiendo reglas
@@ -63,7 +96,13 @@ void BDIDatabase::defineRules() {
 		i_ruPaul_kill_jyp
 	};
 
+	world.push_back(r1);
+	world.push_back(r2);
+}
 
+void BDIDatabase::createPlans()
+{
+	//TODO: crear planes a partir de las reglas del mundo
 }
 
 rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<desire::Desire> d)
@@ -73,10 +112,11 @@ rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<desire::Des
 	int i = 0;
 	while (i < world.size() && !found) {
 		if (world[i].has(b, d)) found = true;
+		else i++;
 	}
 
 	if (i < world.size()) return world[i];
 
 	// si no existe devuelve una regla vacia, invalida
-	return rule({}, {}, intention::Intention("invalid"));
+	return rule({}, {}, std::make_shared<intention::Intention>("invalid"));
 }
