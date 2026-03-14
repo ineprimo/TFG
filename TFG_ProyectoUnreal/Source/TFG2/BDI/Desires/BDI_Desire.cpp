@@ -11,7 +11,7 @@ UBDI_Desire::~UBDI_Desire()
 {
 }
 
-bool UBDI_Desire::isEqual(DesireType d)
+bool UBDI_Desire::isEqual(DesireType_WIP d)
 {
     return d == desire.type;
 }

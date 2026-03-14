@@ -69,18 +69,18 @@ void BDIDatabase::defineRules() {
 		std::make_shared<belief::BHates>("RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul);
 
 	// --------------------------------- DESIRES ---------------------------------
-	std::shared_ptr<desire::DKiss> d_jyp_kiss_ruPaul =
-		std::make_shared<desire::DKiss>("JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+	std::shared_ptr<DKiss> d_jyp_kiss_ruPaul =
+		std::make_shared<DKiss>("JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
 
-	std::shared_ptr<desire::DKill> d_ruPaul_kill_jyp =
-		std::make_shared<desire::DKill>("RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+	std::shared_ptr<DKill> d_ruPaul_kill_jyp =
+		std::make_shared<DKill>("RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP);
 
 	// --------------------------------- INTENTIONS --------------------------------
-	std::shared_ptr<intention::IKiss> i_jyp_kiss_ruPaul =
-		std::make_shared<intention::IKiss>("JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+	std::shared_ptr<IKiss> i_jyp_kiss_ruPaul =
+		std::make_shared<IKiss>("JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
 
-	std::shared_ptr<intention::IKill> i_ruPaul_kill_jyp =
-		std::make_shared<intention::IKill>("RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+	std::shared_ptr<IKill> i_ruPaul_kill_jyp =
+		std::make_shared<IKill>("RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP);
 
 	// ---------------------------------- RULES -----------------------------------
 	// definiendo reglas
@@ -105,7 +105,7 @@ void BDIDatabase::createPlans()
 	//TODO: crear planes a partir de las reglas del mundo
 }
 
-rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<desire::Desire> d)
+rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<Desire> d)
 {
 	// busca la norma
 	bool found = false;
@@ -118,5 +118,5 @@ rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<desire::Des
 	if (i < world.size()) return world[i];
 
 	// si no existe devuelve una regla vacia, invalida
-	return rule({}, {}, std::make_shared<intention::Intention>("invalid"));
+	return rule({}, {}, std::make_shared<Intention>("invalid"));
 }

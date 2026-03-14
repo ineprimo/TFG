@@ -22,5 +22,5 @@ public:
 	FConnection desire;
 
 
-	bool isEqual(DesireType d);
+	bool isEqual(DesireType_WIP d);
 };

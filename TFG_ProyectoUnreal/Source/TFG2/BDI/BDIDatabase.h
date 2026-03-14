@@ -93,8 +93,7 @@ namespace belief {
 #pragma region Desires
 // ----------------------------------------------------- DESIRES ----------------------------------------------
 ///
-namespace desire {
-	enum DesireType {
+	enum class DesireType : uint8 {
 		None,
 		Kill,
 		Kiss
@@ -138,13 +137,13 @@ namespace desire {
 
 	};
 
-}
+
 #pragma endregion
 
 #pragma region Intentions
 // ----------------------------------------------------- INTENTIONS ----------------------------------------------
-namespace intention {
-	enum IntentionType {
+
+	enum class IntentionType {
 		None,
 		Kiss,
 		Kill
@@ -187,7 +186,7 @@ namespace intention {
 	};
 
 
-}
+
 #pragma endregion
 
 
@@ -196,23 +195,23 @@ struct rule {
 	// creencias
 	std::vector<std::shared_ptr<belief::Belief>> beliefs;
 	// deseos
-	std::vector<std::shared_ptr<desire::Desire>> desires;
+	std::vector<std::shared_ptr<Desire>> desires;
 	// intencion
-	std::shared_ptr<intention::Intention> intention;
+	std::shared_ptr<Intention> intention;
 
-	rule(std::vector<std::shared_ptr<belief::Belief>> b, std::vector<std::shared_ptr<desire::Desire>> d, std::shared_ptr<intention::Intention> i)
+	rule(std::vector<std::shared_ptr<belief::Belief>> b, std::vector<std::shared_ptr<Desire>> d, std::shared_ptr<Intention> i)
 		: beliefs(b), desires(d), intention(i) {
 
 	}
 
-	bool has(std::vector<belief::Belief> b, std::vector<desire::Desire> d) const {
+	bool has(std::vector<belief::Belief> b, std::vector<Desire> d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
 		return false;
 	}
 
-	std::shared_ptr<intention::Intention> getIntention() const {
+	std::shared_ptr<Intention> getIntention() const {
 		return intention;
 	}
 
@@ -229,7 +228,7 @@ struct rule {
 		return equal;
 	}
 
-	bool checkDesires(std::vector<desire::Desire> d) const {
+	bool checkDesires(std::vector<Desire> d) const {
 		bool equal = true;
 		int indx = 0;
 		while (indx < desires.size() && equal) {
@@ -251,9 +250,11 @@ public:
 
 	std::vector<rule> world;
 
+	
+
 	void defineRules();
 	void createPlans();
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
-	rule getRule(std::vector<belief::Belief> b, std::vector<desire::Desire> d);
+	rule getRule(std::vector<belief::Belief> b, std::vector<Desire> d);
 };

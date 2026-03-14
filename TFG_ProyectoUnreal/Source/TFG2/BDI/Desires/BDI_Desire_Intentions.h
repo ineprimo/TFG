@@ -9,7 +9,7 @@
 
 
 UENUM(BlueprintType)
-enum class DesireType : uint8 
+enum class DesireType_WIP : uint8 
 {
 	NONE	UMETA(Hidden),
 	LET_IT_BE_KNOWN_THAT_IM_A_DIVA	UMETA(DisplayName = "LET_IT_BE_KNOWN_THAT_IM_A_DIVA"),
@@ -23,7 +23,7 @@ struct FConnection
 
 
 	UPROPERTY(EditAnywhere)
-	DesireType type;
+	DesireType_WIP type;
 
 	UPROPERTY(EditAnywhere)
 	TArray<TSubclassOf<UBDI_Intention>> intentions;
