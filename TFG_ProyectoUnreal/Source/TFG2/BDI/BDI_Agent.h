@@ -11,7 +11,7 @@ class UBDI_DesireBase;
 class UBDI_Desire;
 
 #include "BDIDatabase.h"
-
+#include "BDI_Definitions.h"
 #include "BDI_Agent.generated.h"
 
 
@@ -39,6 +39,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<UBDI_DesireBase> DesireBase;
+
+
+
 
 protected:
 	// Called when the game starts
