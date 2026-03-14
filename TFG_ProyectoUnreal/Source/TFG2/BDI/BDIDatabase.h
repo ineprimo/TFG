@@ -6,6 +6,8 @@
 
 #include "CoreMinimal.h"
 
+
+#include "BDI_Definitions.h"
 #include <vector>
 #include <string>
 
@@ -24,118 +26,106 @@ namespace agent {
 // definidos en namespaces distintos para que deje poner valores de enums iguales y no se molesten
 #pragma region Beliefs
 // ----------------------------------------------------- BELIEFS ----------------------------------------------
-namespace belief {
-	enum BeliefType {
-		None,
-		Has,
-		Hate,
-		Love
-	};
 
-	struct Belief {
-		Belief(std::string n) : name(n){
-			type = BeliefType::None;
-		}
+struct Belief {
+	Belief(std::string n) : name(n){
+		type = BeliefType::None;
+	}
 
-		BeliefType type;
-		std::string name;
+	BeliefType type;
+	std::string name;
 
-		bool equal(Belief b) const {
-			return b.type == type 
-				&& b.name == name;
-		}
-	};
+	bool equal(Belief b) const {
+		return b.type == type 
+			&& b.name == name;
+	}
+};
 
-	// ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
+// ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
 
-	// HAS
-	struct BHas : Belief {
-		agent::Agent who;
-		std::string object;
+// HAS
+struct BHas : Belief {
+	agent::Agent who;
+	std::string object;
 
-		BHas(std::string n, agent::Agent w, std::string o) : Belief(n), who(w), object(o){
-			type = BeliefType::Has;
-		}
+	BHas(std::string n, agent::Agent w, std::string o) : Belief(n), who(w), object(o){
+		type = BeliefType::Has;
+	}
 
-	};
-	// LOVE
-	struct BLoves : Belief {
-		agent::Agent lover;
-		agent::Agent loved;
+};
+// LOVE
+struct BLoves : Belief {
+	agent::Agent lover;
+	agent::Agent loved;
 
-		BLoves(std::string n, agent::Agent l, agent::Agent s) : Belief(n), lover(l), loved(s) {
-			type = BeliefType::Love;
-		}
-	};
-	// HATE
-	struct BHates : Belief {
-		agent::Agent hater;
-		agent::Agent hated;
+	BLoves(std::string n, agent::Agent l, agent::Agent s) : Belief(n), lover(l), loved(s) {
+		type = BeliefType::Love;
+	}
+};
+// HATE
+struct BHates : Belief {
+	agent::Agent hater;
+	agent::Agent hated;
 
-		BHates(std::string n, agent::Agent l, agent::Agent s) : Belief(n), hater(l), hated(s) {
-			type = BeliefType::Hate;
-		}
+	BHates(std::string n, agent::Agent l, agent::Agent s) : Belief(n), hater(l), hated(s) {
+		type = BeliefType::Hate;
+	}
 
-	};
-	// IS DEAD
-	struct BIsDead : Belief {
-		agent::Agent dead;
-		agent::Agent killer;
+};
+// IS DEAD
+struct BIsDead : Belief {
+	agent::Agent dead;
+	agent::Agent killer;
 
-		BIsDead(std::string n, agent::Agent d, agent::Agent k) : Belief(n), dead(d), killer(k) {
-			type = BeliefType::Hate;
-		}
+	BIsDead(std::string n, agent::Agent d, agent::Agent k) : Belief(n), dead(d), killer(k) {
+		type = BeliefType::Hate;
+	}
 
-	};
-}
+};
+
 #pragma endregion
 
 #pragma region Desires
 // ----------------------------------------------------- DESIRES ----------------------------------------------
 ///
-	enum class DesireType : uint8 {
-		None,
-		Kill,
-		Kiss
-	};
 
-	struct Desire {
-		Desire(std::string n) : name(n) {
-			type = DesireType::None;
-		}
+struct Desire {
+	Desire(std::string n) : name(n) {
+		type = DesireType::None;
+	}
 
-		DesireType type;
-		std::string name;
+	DesireType type;
+	std::string name;
 
-		bool equal(Desire d) const {
-			return d.type == type
-				&& d.name == name;
-		}
-	};
+	bool equal(Desire d) const {
+		return d.type == type
+			&& d.name == name;
+	}
+};
 
 
-	// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
-	// KILL
-	struct DKill : Desire {
-		agent::Agent who;
-		agent::Agent target;
+// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
+// KILL
+struct DKill : Desire {
+	agent::Agent who;
+	agent::Agent target;
 
-		DKill(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
-			type = DesireType::Kill;
-		}
+	DKill(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
+		type = DesireType::Kill;
+	}
 
-	};
+};
 
-	// KISS
-	struct DKiss : Desire {
-		agent::Agent who;
-		agent::Agent target;
+// KISS
+struct DKiss : Desire {
+	agent::Agent who;
+	agent::Agent target;
 
-		DKiss(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
-			type = DesireType::Kiss;
-		}
+	DKiss(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
+		type = DesireType::Kiss;
+	}
 
-	};
+};
 
 
 #pragma endregion
@@ -143,47 +133,41 @@ namespace belief {
 #pragma region Intentions
 // ----------------------------------------------------- INTENTIONS ----------------------------------------------
 
-	enum class IntentionType {
-		None,
-		Kiss,
-		Kill
-	};
+struct Intention {
+	Intention(std::string n) : name(n) {
+		type = IntentionType::None;
+	}
 
-	struct Intention {
-		Intention(std::string n) : name(n) {
-			type = IntentionType::None;
-		}
+	IntentionType type;
+	std::string name;
 
-		IntentionType type;
-		std::string name;
+	bool equal(Intention i) const {
+		return i.type == type
+			&& i.name == name;
+	}
+};
 
-		bool equal(Intention i) const {
-			return i.type == type
-				&& i.name == name;
-		}
-	};
+// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
+// KILL
+struct IKill : Intention {
+	agent::Agent who;
+	agent::Agent target;
 
-	// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
-	// KILL
-	struct IKill : Intention {
-		agent::Agent who;
-		agent::Agent target;
+	IKill(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
+		type = IntentionType::Kill;
+	}
 
-		IKill(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
-			type = IntentionType::Kill;
-		}
+};
 
-	};
+struct IKiss : Intention {
+	agent::Agent who;
+	agent::Agent target;
 
-	struct IKiss : Intention {
-		agent::Agent who;
-		agent::Agent target;
+	IKiss(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
+		type = IntentionType::Kiss;
+	}
 
-		IKiss(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
-			type = IntentionType::Kiss;
-		}
-
-	};
+};
 
 
 
@@ -193,18 +177,18 @@ namespace belief {
 // definimos conexiones/reglas
 struct rule {
 	// creencias
-	std::vector<std::shared_ptr<belief::Belief>> beliefs;
+	std::vector<std::shared_ptr<Belief>> beliefs;
 	// deseos
 	std::vector<std::shared_ptr<Desire>> desires;
 	// intencion
 	std::shared_ptr<Intention> intention;
 
-	rule(std::vector<std::shared_ptr<belief::Belief>> b, std::vector<std::shared_ptr<Desire>> d, std::shared_ptr<Intention> i)
+	rule(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d, std::shared_ptr<Intention> i)
 		: beliefs(b), desires(d), intention(i) {
 
 	}
 
-	bool has(std::vector<belief::Belief> b, std::vector<Desire> d) const {
+	bool has(std::vector<Belief> b, std::vector<Desire> d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
@@ -215,7 +199,7 @@ struct rule {
 		return intention;
 	}
 
-	bool checkBeliefs(std::vector<belief::Belief> b) const {
+	bool checkBeliefs(std::vector<Belief> b) const {
 		bool equal = true;
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
@@ -256,5 +240,5 @@ public:
 	void createPlans();
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
-	rule getRule(std::vector<belief::Belief> b, std::vector<Desire> d);
+	rule getRule(std::vector<Belief> b, std::vector<Desire> d);
 };

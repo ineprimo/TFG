@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "BDI_Desire_Intentions.h"
+#include "../BDI_Definitions.h"
 #include "BDI_Desire.generated.h"
 
 
@@ -21,6 +22,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FConnection desire;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	DesireType type;
 
 	bool isEqual(DesireType_WIP d);
 };

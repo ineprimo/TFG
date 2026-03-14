@@ -50,23 +50,23 @@ void BDIDatabase::defineRules() {
 
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
-	std::shared_ptr<belief::BHas> b_ruPaul_has_gun =
-		std::make_shared<belief::BHas>("RuPaul has a gun", agent::Agent::RuPaul, "Gun");
+	std::shared_ptr<BHas> b_ruPaul_has_gun =
+		std::make_shared<BHas>("RuPaul has a gun", agent::Agent::RuPaul, "Gun");
 
-	std::shared_ptr<belief::BHas> b_jyp_has_kissed_ruPaul =
-		std::make_shared<belief::BHas>("JYP kissed RuPaul", agent::Agent::RuPaul, "Gun");
+	std::shared_ptr<BHas> b_jyp_has_kissed_ruPaul =
+		std::make_shared<BHas>("JYP kissed RuPaul", agent::Agent::RuPaul, "Gun");
 
 	// BELIEF LOVES
-	std::shared_ptr<belief::BLoves> b_jyp_loves_ruPaul =
-		std::make_shared<belief::BLoves>("JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+	std::shared_ptr<BLoves> b_jyp_loves_ruPaul =
+		std::make_shared<BLoves>("JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
 
 	// BELIEF HATES
-	std::shared_ptr<belief::BHates> b_ruPaul_hates_jyp =
-		std::make_shared<belief::BHates>("RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+	std::shared_ptr<BHates> b_ruPaul_hates_jyp =
+		std::make_shared<BHates>("RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP);
 
 	// BELIEF IS DEAD
-	std::shared_ptr<belief::BHates> b_jyp_isDead =
-		std::make_shared<belief::BHates>("RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul);
+	std::shared_ptr<BHates> b_jyp_isDead =
+		std::make_shared<BHates>("RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul);
 
 	// --------------------------------- DESIRES ---------------------------------
 	std::shared_ptr<DKiss> d_jyp_kiss_ruPaul =
@@ -105,7 +105,7 @@ void BDIDatabase::createPlans()
 	//TODO: crear planes a partir de las reglas del mundo
 }
 
-rule BDIDatabase::getRule(std::vector<belief::Belief> b, std::vector<Desire> d)
+rule BDIDatabase::getRule(std::vector<Belief> b, std::vector<Desire> d)
 {
 	// busca la norma
 	bool found = false;

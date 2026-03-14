@@ -6,8 +6,11 @@
 
 class UBDI_Plan;
 #include "../BDIDatabase.h"
+#include "../BDI_Definitions.h"
 
 #include "BDI_Intention.generated.h"
+
+
 
 /**
  * 
@@ -23,8 +26,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<UBDI_Plan> plan;
 
-	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
-	//UENUM()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	IntentionType type;
 
 	void addPlan(UBDI_Plan* p);
