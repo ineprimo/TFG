@@ -44,19 +44,16 @@ void UActor_Manager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 
 void UActor_Manager::setAgents()
 {
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "heeeeeeeeeeeeeeeeeeeeseung");
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agents.Num()));
 
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "enhypen is 7");
-
-
+	// agents nums es 0 no entiendo por que si estan bien puestos en editor :( dada heeseung....
 	for (int i = 0; i < agents.Num(); i++) {
+
 
 		auto a = agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>(); // ->setBDI(database);
 		
 		a->setBDI(database);
-		// esta linea hace que pete el fokin motor bruh
-		//agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>()->setBDI(database);
 	}
 
 }

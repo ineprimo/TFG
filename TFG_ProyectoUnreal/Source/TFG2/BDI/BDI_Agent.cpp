@@ -53,6 +53,13 @@ void UBDI_Agent::setBDI(BDIDatabase d)
 
 	// settea sus beliefs iniciales
 	agent_beliefs = d.setBeliefs(angentID);
+	for (int i = 0; i < agent_beliefs.size(); i++) {
+		std::string a = agent_beliefs[i]->name;
+		FString b(a.c_str());
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+	}
+
+
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
 
 	// settea sus desires inicilaes
