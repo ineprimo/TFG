@@ -22,7 +22,7 @@ public:
 
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
-	TArray<TSubclassOf<UBDI_Agent>> Actors;
+	TArray<TSubclassOf<AActor>> agents;
 
 	BDIDatabase database;
 
@@ -35,5 +35,7 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+
+	void setAgents();
 		
 };

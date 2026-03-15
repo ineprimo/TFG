@@ -2,6 +2,7 @@
 
 
 #include "Actor_Manager.h"
+#include "BDI/BDI_Agent.h"
 //#include "BDI/BDIDatabase.h"
 
 // Sets default values for this component's properties
@@ -13,6 +14,7 @@ UActor_Manager::UActor_Manager()
 
 	// ...
 	database = BDIDatabase();
+	setAgents();
 
 }
 
@@ -33,5 +35,15 @@ void UActor_Manager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
+}
+
+void UActor_Manager::setAgents()
+{
+	for (int i = 0; i < agents.Num(); i++) {
+		//agents[i]->GetDefaultObject()->;
+		UBDI_Agent* a = agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>();
+		a->setBDI(database);
+	}
+
 }
 

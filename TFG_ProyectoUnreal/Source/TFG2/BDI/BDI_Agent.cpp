@@ -2,6 +2,7 @@
 
 
 #include "BDI_Agent.h"
+#include "BDIDatabase.h"
 #include "Intentions/BDI_Intention.h"
 
 // Sets default values for this component's properties
@@ -22,6 +23,7 @@ void UBDI_Agent::BeginPlay()
 
 	// ...
 	
+
 }
 
 
@@ -36,12 +38,28 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 	runAgentLoop();
 }
 
+void UBDI_Agent::setBDI(BDIDatabase d)
+{
+	// settea sus beliefs iniciales
+	agent_beliefs = d.setBeliefs(angentID);
+
+	// settea sus desires inicilaes
+
+	// settea sus intentions iniciales
+
+}
+
 bool UBDI_Agent::runAgentLoop()
 {
-	// process/update Beliefs
-	//
+	// process/update Beliefs -> se actualizan sus creencias y deseos segun las intenciones ejecutadas?
+	// [...]
 
-	// process events (si hacemos una cola de eventos (rentaria tbh)
+	// check intentions/desires -> se replantea las cosas
+	// desires -> de momento los metemos a capon entiendo lolazo
+	// [...]
+
+	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
+	// [...]
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
@@ -53,6 +71,8 @@ bool UBDI_Agent::runAgentLoop()
 			Intentions.RemoveAt(0);
 		}
 	}
+
+	// debug
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Agent %s is percieving the world"), *agentName));
 
 	return false;

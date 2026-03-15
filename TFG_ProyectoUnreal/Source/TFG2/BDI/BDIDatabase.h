@@ -12,15 +12,8 @@
 #include <string>
 
 
-namespace agent {
-	enum Agent {
-		No_one,
-		Unknown,
-		RuPaul,
-		JYP
-	};
 
-}
+
 
 // definicion de las clases base de cada parte del BDI, aqui hay que meter al enum si se quiere crear uno nuevo
 // definidos en namespaces distintos para que deje poner valores de enums iguales y no se molesten
@@ -45,39 +38,39 @@ struct Belief {
 
 // HAS
 struct BHas : Belief {
-	agent::Agent who;
+	AgentID who;
 	std::string object;
 
-	BHas(std::string n, agent::Agent w, std::string o) : Belief(n), who(w), object(o){
+	BHas(std::string n, AgentID w, std::string o) : Belief(n), who(w), object(o){
 		type = BeliefType::Has;
 	}
 
 };
 // LOVE
 struct BLoves : Belief {
-	agent::Agent lover;
-	agent::Agent loved;
+	AgentID lover;
+	AgentID loved;
 
-	BLoves(std::string n, agent::Agent l, agent::Agent s) : Belief(n), lover(l), loved(s) {
+	BLoves(std::string n, AgentID l, AgentID s) : Belief(n), lover(l), loved(s) {
 		type = BeliefType::Love;
 	}
 };
 // HATE
 struct BHates : Belief {
-	agent::Agent hater;
-	agent::Agent hated;
+	AgentID hater;
+	AgentID hated;
 
-	BHates(std::string n, agent::Agent l, agent::Agent s) : Belief(n), hater(l), hated(s) {
+	BHates(std::string n, AgentID l, AgentID s) : Belief(n), hater(l), hated(s) {
 		type = BeliefType::Hate;
 	}
 
 };
 // IS DEAD
 struct BIsDead : Belief {
-	agent::Agent dead;
-	agent::Agent killer;
+	AgentID dead;
+	AgentID killer;
 
-	BIsDead(std::string n, agent::Agent d, agent::Agent k) : Belief(n), dead(d), killer(k) {
+	BIsDead(std::string n, AgentID d, AgentID k) : Belief(n), dead(d), killer(k) {
 		type = BeliefType::Hate;
 	}
 
@@ -107,10 +100,10 @@ struct Desire {
 // ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
 // KILL
 struct DKill : Desire {
-	agent::Agent who;
-	agent::Agent target;
+	AgentID who;
+	AgentID target;
 
-	DKill(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
+	DKill(std::string n, AgentID w, AgentID t) : Desire(n), who(w), target(t) {
 		type = DesireType::Kill;
 	}
 
@@ -118,10 +111,10 @@ struct DKill : Desire {
 
 // KISS
 struct DKiss : Desire {
-	agent::Agent who;
-	agent::Agent target;
+	AgentID who;
+	AgentID target;
 
-	DKiss(std::string n, agent::Agent w, agent::Agent t) : Desire(n), who(w), target(t) {
+	DKiss(std::string n, AgentID w, AgentID t) : Desire(n), who(w), target(t) {
 		type = DesireType::Kiss;
 	}
 
@@ -150,20 +143,20 @@ struct Intention {
 // ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
 // KILL
 struct IKill : Intention {
-	agent::Agent who;
-	agent::Agent target;
+	AgentID who;
+	AgentID target;
 
-	IKill(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
+	IKill(std::string n, AgentID w, AgentID t) : Intention(n), who(w), target(t) {
 		type = IntentionType::Kill;
 	}
 
 };
 
 struct IKiss : Intention {
-	agent::Agent who;
-	agent::Agent target;
+	AgentID who;
+	AgentID target;
 
-	IKiss(std::string n, agent::Agent w, agent::Agent t) : Intention(n), who(w), target(t) {
+	IKiss(std::string n, AgentID w, AgentID t) : Intention(n), who(w), target(t) {
 		type = IntentionType::Kiss;
 	}
 
@@ -226,6 +219,67 @@ struct rule {
 	}
 };
 
+
+struct beliefs_defs {
+	// --------------------------------- BELIEFS ---------------------------------
+	// BELIEF HAS
+	std::shared_ptr<BHas> b_ruPaul_has_gun =
+		std::make_shared<BHas>("RuPaul has a gun", AgentID::RuPaul, "Gun");
+
+	std::shared_ptr<BHas> b_jyp_has_kissed_ruPaul =
+		std::make_shared<BHas>("JYP kissed RuPaul", AgentID::RuPaul, "Gun");
+
+	// BELIEF LOVES
+	std::shared_ptr<BLoves> b_jyp_loves_ruPaul =
+		std::make_shared<BLoves>("JYP loves RuPaul", AgentID::JYP, AgentID::RuPaul);
+
+	// BELIEF HATES
+	std::shared_ptr<BHates> b_ruPaul_hates_jyp =
+		std::make_shared<BHates>("RuPaul hates JYP", AgentID::RuPaul, AgentID::JYP);
+
+	// BELIEF IS DEAD
+	std::shared_ptr<BHates> b_jyp_isDead =
+		std::make_shared<BHates>("RuPaul killed JYP", AgentID::JYP, AgentID::RuPaul);
+};
+
+struct desire_defs {
+	// --------------------------------- DESIRES ---------------------------------
+	std::shared_ptr<DKiss> d_jyp_kiss_ruPaul =
+		std::make_shared<DKiss>("JYP wants to kiss RuPaul", AgentID::JYP, AgentID::RuPaul);
+
+	std::shared_ptr<DKill> d_ruPaul_kill_jyp =
+		std::make_shared<DKill>("RuPaul wants to kill JYP", AgentID::RuPaul, AgentID::JYP);
+
+};
+
+
+struct intentions_defs {
+	//// --------------------------------- INTENTIONS --------------------------------
+	std::shared_ptr<IKiss> i_jyp_kiss_ruPaul =
+		std::make_shared<IKiss>("JYP kisses RuPaul", AgentID::JYP, AgentID::RuPaul);
+
+	std::shared_ptr<IKill> i_ruPaul_kill_jyp =
+		std::make_shared<IKill>("RuPaul kills JYP", AgentID::RuPaul, AgentID::JYP);
+
+};
+
+
+
+//// ---------------------------------- RULES -----------------------------------
+//// definiendo reglas
+//rule r1 = rule{
+//	{b_jyp_loves_ruPaul},			// si jyp ama a rupaul
+//	{d_jyp_kiss_ruPaul},			// si jyp quiere besar a rupaul
+//	i_jyp_kiss_ruPaul				// 
+//};
+//
+//rule r2 = rule{
+//	{b_ruPaul_has_gun, b_jyp_has_kissed_ruPaul, b_ruPaul_hates_jyp},	// ruPaul tiene una pistola, fue besado por jyp y le odia
+//	{d_ruPaul_kill_jyp},												// rupaul quiere matar a jyp
+//	i_ruPaul_kill_jyp
+//};
+
+
 class TFG2_API BDIDatabase
 {
 public:
@@ -233,11 +287,18 @@ public:
 	~BDIDatabase();
 
 	std::vector<rule> world;
-
+	beliefs_defs b_d;
 	
 
 	void defineRules();
 	void createPlans();
+
+
+	//
+	std::vector<std::shared_ptr<Belief>> setRuPaulBeliefs();
+	std::vector<std::shared_ptr<Belief>> setJYPBeliefs();
+
+	std::vector<std::shared_ptr<Belief>> setBeliefs(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(std::vector<Belief> b, std::vector<Desire> d);

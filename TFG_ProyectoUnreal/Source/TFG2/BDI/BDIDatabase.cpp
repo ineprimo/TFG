@@ -50,59 +50,103 @@ void BDIDatabase::defineRules() {
 
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
-	std::shared_ptr<BHas> b_ruPaul_has_gun =
-		std::make_shared<BHas>("RuPaul has a gun", agent::Agent::RuPaul, "Gun");
+	//std::shared_ptr<BHas> b_ruPaul_has_gun =
+	//	std::make_shared<BHas>("RuPaul has a gun", AgentID::RuPaul, "Gun");
 
-	std::shared_ptr<BHas> b_jyp_has_kissed_ruPaul =
-		std::make_shared<BHas>("JYP kissed RuPaul", agent::Agent::RuPaul, "Gun");
+	//std::shared_ptr<BHas> b_jyp_has_kissed_ruPaul =
+	//	std::make_shared<BHas>("JYP kissed RuPaul", AgentID::RuPaul, "Gun");
 
 	// BELIEF LOVES
-	std::shared_ptr<BLoves> b_jyp_loves_ruPaul =
-		std::make_shared<BLoves>("JYP loves RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+	//std::shared_ptr<BLoves> b_jyp_loves_ruPaul =
+	//	std::make_shared<BLoves>("JYP loves RuPaul", AgentID::JYP, AgentID::RuPaul);
 
 	// BELIEF HATES
-	std::shared_ptr<BHates> b_ruPaul_hates_jyp =
-		std::make_shared<BHates>("RuPaul hates JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+	//std::shared_ptr<BHates> b_ruPaul_hates_jyp =
+	//	std::make_shared<BHates>("RuPaul hates JYP", AgentID::RuPaul, AgentID::JYP);
 
 	// BELIEF IS DEAD
-	std::shared_ptr<BHates> b_jyp_isDead =
-		std::make_shared<BHates>("RuPaul killed JYP", agent::Agent::JYP, agent::Agent::RuPaul);
+	//std::shared_ptr<BHates> b_jyp_isDead =
+	//	std::make_shared<BHates>("RuPaul killed JYP", AgentID::JYP, AgentID::RuPaul);
 
 	// --------------------------------- DESIRES ---------------------------------
-	std::shared_ptr<DKiss> d_jyp_kiss_ruPaul =
-		std::make_shared<DKiss>("JYP wants to kiss RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+	//std::shared_ptr<DKiss> d_jyp_kiss_ruPaul =
+	//	std::make_shared<DKiss>("JYP wants to kiss RuPaul", AgentID::JYP, AgentID::RuPaul);
 
-	std::shared_ptr<DKill> d_ruPaul_kill_jyp =
-		std::make_shared<DKill>("RuPaul wants to kill JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+	//std::shared_ptr<DKill> d_ruPaul_kill_jyp =
+	//	std::make_shared<DKill>("RuPaul wants to kill JYP", AgentID::RuPaul, AgentID::JYP);
 
 	// --------------------------------- INTENTIONS --------------------------------
-	std::shared_ptr<IKiss> i_jyp_kiss_ruPaul =
-		std::make_shared<IKiss>("JYP kisses RuPaul", agent::Agent::JYP, agent::Agent::RuPaul);
+	//std::shared_ptr<IKiss> i_jyp_kiss_ruPaul =
+	//	std::make_shared<IKiss>("JYP kisses RuPaul", AgentID::JYP, AgentID::RuPaul);
 
-	std::shared_ptr<IKill> i_ruPaul_kill_jyp =
-		std::make_shared<IKill>("RuPaul kills JYP", agent::Agent::RuPaul, agent::Agent::JYP);
+	//std::shared_ptr<IKill> i_ruPaul_kill_jyp =
+	//	std::make_shared<IKill>("RuPaul kills JYP", AgentID::RuPaul, AgentID::JYP);
 
 	// ---------------------------------- RULES -----------------------------------
 	// definiendo reglas
-	rule r1 = rule{
-		{b_jyp_loves_ruPaul},			// si jyp ama a rupaul
-		{d_jyp_kiss_ruPaul},			// si jyp quiere besar a rupaul
-		i_jyp_kiss_ruPaul				// 
-	};
+	//rule r1 = rule{
+	//	{b_jyp_loves_ruPaul},			// si jyp ama a rupaul
+	//	{d_jyp_kiss_ruPaul},			// si jyp quiere besar a rupaul
+	//	i_jyp_kiss_ruPaul				// 
+	//};
 
-	rule r2 = rule{
-		{b_ruPaul_has_gun, b_jyp_has_kissed_ruPaul, b_ruPaul_hates_jyp},	// ruPaul tiene una pistola, fue besado por jyp y le odia
-		{d_ruPaul_kill_jyp},												// rupaul quiere matar a jyp
-		i_ruPaul_kill_jyp
-	};
+	//rule r2 = rule{
+	//	{b_ruPaul_has_gun, b_jyp_has_kissed_ruPaul, b_ruPaul_hates_jyp},	// ruPaul tiene una pistola, fue besado por jyp y le odia
+	//	{d_ruPaul_kill_jyp},												// rupaul quiere matar a jyp
+	//	i_ruPaul_kill_jyp
+	//};
 
-	world.push_back(r1);
-	world.push_back(r2);
+	
+
+	//world.push_back(r1);
+	//world.push_back(r2);
 }
 
 void BDIDatabase::createPlans()
 {
 	//TODO: crear planes a partir de las reglas del mundo
+}
+
+std::vector<std::shared_ptr<Belief>> BDIDatabase::setRuPaulBeliefs()
+{
+	std::vector<std::shared_ptr<Belief>> a;
+
+	a.push_back(b_d.b_jyp_has_kissed_ruPaul);
+	a.push_back(b_d.b_ruPaul_hates_jyp);
+
+	return a;
+}
+
+std::vector<std::shared_ptr<Belief>> BDIDatabase::setJYPBeliefs()
+{
+	std::vector<std::shared_ptr<Belief>> a;
+
+	a.push_back(b_d.b_jyp_loves_ruPaul);
+
+	return a;
+}
+
+std::vector<std::shared_ptr<Belief>> BDIDatabase::setBeliefs(AgentID a)
+{
+	switch (a)
+	{
+	case AgentID::No_one:
+		return std::vector<std::shared_ptr<Belief>>();
+		break;
+	case AgentID::Unknown:
+		return std::vector<std::shared_ptr<Belief>>();
+		break;
+	case AgentID::RuPaul:
+		return setRuPaulBeliefs();
+		break;
+	case AgentID::JYP:
+		return setJYPBeliefs();
+		break;
+	default:
+		return std::vector<std::shared_ptr<Belief>>();
+		break;
+	}
+	
 }
 
 rule BDIDatabase::getRule(std::vector<Belief> b, std::vector<Desire> d)

@@ -40,7 +40,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<UBDI_DesireBase> DesireBase;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	AgentID angentID;
 
+
+	std::vector<std::shared_ptr<Belief>> agent_beliefs;
 
 
 protected:
@@ -51,7 +55,8 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	
+
+	void setBDI(BDIDatabase d);
 	bool runAgentLoop();
 
 };
