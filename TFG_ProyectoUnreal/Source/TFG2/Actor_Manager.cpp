@@ -13,8 +13,6 @@ UActor_Manager::UActor_Manager()
 	PrimaryComponentTick.bCanEverTick = true;
 
 	// ...
-	database = BDIDatabase();
-	setAgents();
 
 }
 
@@ -25,8 +23,11 @@ void UActor_Manager::BeginPlay()
 	Super::BeginPlay();
 
 	// ...
-	
+	database = new BDIDatabase();
+	setAgents();
+
 }
+
 
 
 // Called every frame
@@ -40,9 +41,11 @@ void UActor_Manager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 void UActor_Manager::setAgents()
 {
 	for (int i = 0; i < agents.Num(); i++) {
+		agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>()->setBDI(database);
 		//agents[i]->GetDefaultObject()->;
-		UBDI_Agent* a = agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>();
-		a->setBDI(database);
+		//AActor* ac = agents[i].GetDefaultObject();
+		//UBDI_Agent* a = ac->FindComponentByClass<UBDI_Agent>();
+		//a->setBDI(database);
 	}
 
 }

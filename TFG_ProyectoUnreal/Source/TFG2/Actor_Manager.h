@@ -24,12 +24,13 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TArray<TSubclassOf<AActor>> agents;
 
-	BDIDatabase database;
+	BDIDatabase* database;
 
 
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
+
 
 public:	
 	// Called every frame
