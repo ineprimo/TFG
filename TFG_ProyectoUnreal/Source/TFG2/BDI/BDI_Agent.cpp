@@ -36,7 +36,7 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 	// ...
 
 
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
 
 	for (int i = 0; i < agent_beliefs.size(); i++) {
 		std::string a = agent_beliefs[i]->name;
@@ -49,7 +49,7 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 
 void UBDI_Agent::setBDI(BDIDatabase* d)
 {
-
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "sdad");
 
 	// settea sus beliefs iniciales
 	agent_beliefs = d->setBeliefs(angentID);

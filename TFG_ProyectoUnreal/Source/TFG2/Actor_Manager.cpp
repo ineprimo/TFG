@@ -40,12 +40,15 @@ void UActor_Manager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 
 void UActor_Manager::setAgents()
 {
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "heeeeeeeeeeeeeeeeeeeeseung");
+
 	for (int i = 0; i < agents.Num(); i++) {
-		agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>()->setBDI(database);
-		//agents[i]->GetDefaultObject()->;
-		//AActor* ac = agents[i].GetDefaultObject();
-		//UBDI_Agent* a = ac->FindComponentByClass<UBDI_Agent>();
-		//a->setBDI(database);
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "DADA HEESEUNG");
+
+		//auto a = agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>(); // ->setBDI(database);
+		
+		// esta linea hace que pete el fokin motor bruh
+		//agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>()->setBDI(database);
 	}
 
 }
