@@ -47,12 +47,12 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 	runAgentLoop();
 }
 
-void UBDI_Agent::setBDI(BDIDatabase* d)
+void UBDI_Agent::setBDI(BDIDatabase d)
 {
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "sdad");
 
 	// settea sus beliefs iniciales
-	agent_beliefs = d->setBeliefs(angentID);
+	agent_beliefs = d.setBeliefs(angentID);
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
 
 	// settea sus desires inicilaes

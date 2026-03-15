@@ -56,7 +56,7 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 
-	void setBDI(BDIDatabase* d);
+	void setBDI(BDIDatabase d);
 	void huh();
 	bool runAgentLoop();
 

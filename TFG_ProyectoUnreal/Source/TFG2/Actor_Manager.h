@@ -24,7 +24,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TArray<TSubclassOf<AActor>> agents;
 
-	BDIDatabase* database;
+	BDIDatabase database;
 
 
 protected:
