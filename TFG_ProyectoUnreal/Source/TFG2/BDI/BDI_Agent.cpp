@@ -69,6 +69,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 	// settea sus intentions iniciales
 	//agent_intentions = d->setIntentions(angentID);
+	agent_intentions = std::vector<std::shared_ptr<Intention>>(); 
 	for (int i = 0; i < agent_intentions.size(); i++) {
 		std::string a = agent_intentions[i]->name;
 		FString b(a.c_str());
@@ -92,8 +93,9 @@ bool UBDI_Agent::runAgentLoop()
 	// [...]
 
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
-	// [...]
 	std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
+	checkIntentions(intents);
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_intentions.size()));
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
@@ -120,8 +122,20 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions)
 {
 	for (int i = 0; i < new_intentions.size(); i++) {
+		int j = 0;
 
+		// mientras sea distinto y haya
+		while (j<agent_intentions.size() 
+			&& !agent_intentions[j].get()->equal(*agent_intentions[j].get())) {
+			j++;
+		}
+
+		// si j ha llegado al final es porque no esta repe, se añade
+		if (j >= agent_intentions.size())
+			agent_intentions.push_back(new_intentions[i]);
 	}
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_intentions.size()));
+
 
 }
 
