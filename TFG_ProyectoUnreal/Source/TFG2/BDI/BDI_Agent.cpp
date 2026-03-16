@@ -95,7 +95,6 @@ bool UBDI_Agent::runAgentLoop()
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
 	std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
 	checkIntentions(intents);
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_intentions.size()));
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {

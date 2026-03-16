@@ -24,6 +24,9 @@ public:
 	~UBDI_Intention();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	FString intentionID;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<UBDI_Plan> plan;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
