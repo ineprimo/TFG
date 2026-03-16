@@ -149,6 +149,88 @@ std::vector<std::shared_ptr<Belief>> BDIDatabase::setBeliefs(AgentID a)
 	
 }
 
+std::vector<std::shared_ptr<Desire>> BDIDatabase::setRuPaulDesires()
+{
+	std::vector<std::shared_ptr<Desire>> a;
+
+	a.push_back(d_d.d_ruPaul_kill_jyp);
+
+	return a;
+}
+
+std::vector<std::shared_ptr<Desire>> BDIDatabase::setJYPDesires()
+{
+	std::vector<std::shared_ptr<Desire>> a;
+
+	a.push_back(d_d.d_jyp_kiss_ruPaul);
+
+	return a;
+}
+
+std::vector<std::shared_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
+{
+	switch (a)
+	{
+	case AgentID::No_one:
+		return std::vector<std::shared_ptr<Desire>>();
+		break;
+	case AgentID::Unknown:
+		return std::vector<std::shared_ptr<Desire>>();
+		break;
+	case AgentID::RuPaul:
+		return setRuPaulDesires();
+		break;
+	case AgentID::JYP:
+		return setJYPDesires();
+		break;
+	default:
+		return std::vector<std::shared_ptr<Desire>>();
+		break;
+	}
+
+}
+
+std::vector<std::shared_ptr<Intention>> BDIDatabase::setRuPaulIntentions()
+{
+	std::vector<std::shared_ptr<Intention>> a;
+
+	a.push_back(i_d.i_ruPaul_kill_jyp);
+
+	return a;
+}
+
+std::vector<std::shared_ptr<Intention>> BDIDatabase::setJYPIntentions()
+{
+	std::vector<std::shared_ptr<Intention>> a;
+
+	a.push_back(i_d.i_jyp_kiss_ruPaul);
+
+	return a;
+}
+
+std::vector<std::shared_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
+{
+	switch (a)
+	{
+	case AgentID::No_one:
+		return std::vector<std::shared_ptr<Intention>>();
+		break;
+	case AgentID::Unknown:
+		return std::vector<std::shared_ptr<Intention>>();
+		break;
+	case AgentID::RuPaul:
+		return setRuPaulIntentions();
+		break;
+	case AgentID::JYP:
+		return setJYPIntentions();
+		break;
+	default:
+		return std::vector<std::shared_ptr<Intention>>();
+		break;
+	}
+
+}
+
 rule BDIDatabase::getRule(std::vector<Belief> b, std::vector<Desire> d)
 {
 	// busca la norma

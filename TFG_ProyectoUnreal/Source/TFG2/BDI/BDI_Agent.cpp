@@ -59,12 +59,21 @@ void UBDI_Agent::setBDI(BDIDatabase d)
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 	}
 
-
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
-
 	// settea sus desires inicilaes
+	agent_desires = d.setDesires(angentID);
+	for (int i = 0; i < agent_desires.size(); i++) {
+		std::string a = agent_desires[i]->name;
+		FString b(a.c_str());
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+	}
 
 	// settea sus intentions iniciales
+	agent_intentions = d.setIntentions(angentID);
+	for (int i = 0; i < agent_intentions.size(); i++) {
+		std::string a = agent_intentions[i]->name;
+		FString b(a.c_str());
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+	}
 
 }
 

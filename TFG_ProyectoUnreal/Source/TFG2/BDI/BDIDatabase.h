@@ -288,6 +288,8 @@ public:
 
 	std::vector<rule> world;
 	beliefs_defs b_d;
+	desire_defs d_d;
+	intentions_defs i_d;
 	
 
 	void defineRules();
@@ -297,8 +299,15 @@ public:
 	//
 	std::vector<std::shared_ptr<Belief>> setRuPaulBeliefs();
 	std::vector<std::shared_ptr<Belief>> setJYPBeliefs();
-
 	std::vector<std::shared_ptr<Belief>> setBeliefs(AgentID a);
+
+	std::vector<std::shared_ptr<Desire>> setRuPaulDesires();
+	std::vector<std::shared_ptr<Desire>> setJYPDesires();
+	std::vector<std::shared_ptr<Desire>> setDesires(AgentID a);
+
+	std::vector<std::shared_ptr<Intention>> setRuPaulIntentions();
+	std::vector<std::shared_ptr<Intention>> setJYPIntentions();
+	std::vector<std::shared_ptr<Intention>> setIntentions(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(std::vector<Belief> b, std::vector<Desire> d);

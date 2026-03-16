@@ -45,6 +45,8 @@ public:
 
 
 	std::vector<std::shared_ptr<Belief>> agent_beliefs;
+	std::vector<std::shared_ptr<Desire>> agent_desires;
+	std::vector<std::shared_ptr<Intention>> agent_intentions;
 
 
 protected:
