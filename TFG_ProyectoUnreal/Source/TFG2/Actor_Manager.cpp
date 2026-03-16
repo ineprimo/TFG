@@ -13,8 +13,7 @@ UActor_Manager::UActor_Manager()
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
 
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agents.Num()));
-	//setAgents();
+	setAgents();
 }
 
 
