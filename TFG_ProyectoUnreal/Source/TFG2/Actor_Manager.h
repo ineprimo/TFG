@@ -22,9 +22,9 @@ public:
 
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
-	TArray<TSubclassOf<AActor>> agents;
+	TArray<AActor*> agents;
 
-	BDIDatabase database;
+	std::unique_ptr<BDIDatabase> database;
 
 
 protected:

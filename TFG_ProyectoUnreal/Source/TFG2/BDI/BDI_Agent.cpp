@@ -47,12 +47,12 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 	runAgentLoop();
 }
 
-void UBDI_Agent::setBDI(BDIDatabase d)
+void UBDI_Agent::setBDI(BDIDatabase* d)
 {
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "sdad");
 
 	// settea sus beliefs iniciales
-	agent_beliefs = d.setBeliefs(angentID);
+	agent_beliefs = d->setBeliefs(angentID);
 	for (int i = 0; i < agent_beliefs.size(); i++) {
 		std::string a = agent_beliefs[i]->name;
 		FString b(a.c_str());
@@ -60,7 +60,7 @@ void UBDI_Agent::setBDI(BDIDatabase d)
 	}
 
 	// settea sus desires inicilaes
-	agent_desires = d.setDesires(angentID);
+	agent_desires = d->setDesires(angentID);
 	for (int i = 0; i < agent_desires.size(); i++) {
 		std::string a = agent_desires[i]->name;
 		FString b(a.c_str());
@@ -68,7 +68,7 @@ void UBDI_Agent::setBDI(BDIDatabase d)
 	}
 
 	// settea sus intentions iniciales
-	agent_intentions = d.setIntentions(angentID);
+	agent_intentions = d->setIntentions(angentID);
 	for (int i = 0; i < agent_intentions.size(); i++) {
 		std::string a = agent_intentions[i]->name;
 		FString b(a.c_str());
