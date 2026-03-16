@@ -10,6 +10,7 @@ class UBDI_Intention;
 class UBDI_DesireBase;
 class UBDI_Desire;
 
+#include "../Actor_Manager.h"
 #include "BDIDatabase.h"
 #include "BDI_Definitions.h"
 #include "BDI_Agent.generated.h"
@@ -57,9 +58,16 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-
 	void setBDI(BDIDatabase* d);
 	void huh();
 	bool runAgentLoop();
+	void setBDIManager(UActor_Manager* m);
+
+	void checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions);
+
+private:
+
+	BDIDatabase* database;
+	UActor_Manager* manager;
 
 };

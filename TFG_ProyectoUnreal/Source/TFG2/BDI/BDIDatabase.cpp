@@ -231,7 +231,7 @@ std::vector<std::shared_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
 
 }
 
-rule BDIDatabase::getRule(std::vector<Belief> b, std::vector<Desire> d)
+rule BDIDatabase::getRule(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d)
 {
 	// busca la norma
 	bool found = false;
@@ -245,4 +245,14 @@ rule BDIDatabase::getRule(std::vector<Belief> b, std::vector<Desire> d)
 
 	// si no existe devuelve una regla vacia, invalida
 	return rule({}, {}, std::make_shared<Intention>("invalid"));
+}
+
+std::shared_ptr<Intention> BDIDatabase::getIntention(std::vector<std::shared_ptr<Belief>> b, std::shared_ptr<Desire> d)
+{
+	std::vector<std::shared_ptr<Desire>> dv;
+	dv.push_back(d);
+
+
+	rule r = getRule(b, dv);
+	return r.getIntention();
 }

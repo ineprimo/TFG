@@ -46,11 +46,26 @@ void UActor_Manager::setAgents()
 	// agents nums es 0 no entiendo por que si estan bien puestos en editor :( dada heeseung....
 	for (int i = 0; i < agents.Num(); i++) {
 
-
 		auto a = agents[i]->FindComponentByClass<UBDI_Agent>(); // ->setBDI(database);
 		
+		// le pasa este componente
+		a->setBDIManager(this);
 		a->setBDI(database.get());
 	}
 
+}
+
+std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d)
+{
+	std::vector<std::shared_ptr<Intention>> sol;
+
+	// recorre sus deseos y busca las intenciones que cuadren segun las reglas
+	for (int i = 0; i < d.size(); i++) {
+		// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
+		std::shared_ptr<Intention> intent = database.get()->getIntention(b, d[i]);
+		sol.push_back(intent);
+	}
+
+	return sol;
 }
 

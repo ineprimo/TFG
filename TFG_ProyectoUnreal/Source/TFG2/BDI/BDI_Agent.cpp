@@ -3,6 +3,7 @@
 
 #include "BDI_Agent.h"
 #include "BDIDatabase.h"
+#include "../Actor_Manager.h"
 #include "Intentions/BDI_Intention.h"
 
 // Sets default values for this component's properties
@@ -38,18 +39,17 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
 
-	for (int i = 0; i < agent_beliefs.size(); i++) {
-		std::string a = agent_beliefs[i]->name;
-		FString b(a.c_str());
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
-	}
+	//for (int i = 0; i < agent_intentions.size(); i++) {
+	//	std::string a = agent_intentions[i]->name;
+	//	FString b(a.c_str());
+	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+	//}
 
 	runAgentLoop();
 }
 
 void UBDI_Agent::setBDI(BDIDatabase* d)
 {
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, "sdad");
 
 	// settea sus beliefs iniciales
 	agent_beliefs = d->setBeliefs(angentID);
@@ -68,7 +68,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	}
 
 	// settea sus intentions iniciales
-	agent_intentions = d->setIntentions(angentID);
+	//agent_intentions = d->setIntentions(angentID);
 	for (int i = 0; i < agent_intentions.size(); i++) {
 		std::string a = agent_intentions[i]->name;
 		FString b(a.c_str());
@@ -93,6 +93,7 @@ bool UBDI_Agent::runAgentLoop()
 
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
 	// [...]
+	std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
@@ -109,5 +110,18 @@ bool UBDI_Agent::runAgentLoop()
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Agent %s is percieving the world"), *agentName));
 
 	return false;
+}
+
+void UBDI_Agent::setBDIManager(UActor_Manager* m)
+{
+	manager = m;
+}
+
+void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions)
+{
+	for (int i = 0; i < new_intentions.size(); i++) {
+
+	}
+
 }
 

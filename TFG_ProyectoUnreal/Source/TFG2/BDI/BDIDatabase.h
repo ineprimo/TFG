@@ -181,7 +181,7 @@ struct rule {
 
 	}
 
-	bool has(std::vector<Belief> b, std::vector<Desire> d) const {
+	bool has(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
@@ -192,12 +192,12 @@ struct rule {
 		return intention;
 	}
 
-	bool checkBeliefs(std::vector<Belief> b) const {
+	bool checkBeliefs(std::vector<std::shared_ptr<Belief>> b) const {
 		bool equal = true;
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
 			int i = 0;
-			while (i < b.size() && !beliefs[indx]->equal(b[i])) {
+			while (i < b.size() && !beliefs[indx]->equal(*b[i].get())) {
 				i++;
 			}
 			if (i > b.size()) equal = false;
@@ -205,12 +205,12 @@ struct rule {
 		return equal;
 	}
 
-	bool checkDesires(std::vector<Desire> d) const {
+	bool checkDesires(std::vector<std::shared_ptr<Desire>> d) const {
 		bool equal = true;
 		int indx = 0;
 		while (indx < desires.size() && equal) {
 			int i = 0;
-			while (i < d.size() && !desires[indx]->equal(d[i])) {
+			while (i < d.size() && !desires[indx]->equal(*d[i].get())) {
 				i++;
 			}
 			if (i > d.size()) equal = false;
@@ -310,5 +310,7 @@ public:
 	std::vector<std::shared_ptr<Intention>> setIntentions(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
-	rule getRule(std::vector<Belief> b, std::vector<Desire> d);
+	rule getRule(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d);
+
+	std::shared_ptr<Intention> getIntention(std::vector<std::shared_ptr<Belief>> b, std::shared_ptr<Desire> d);
 };

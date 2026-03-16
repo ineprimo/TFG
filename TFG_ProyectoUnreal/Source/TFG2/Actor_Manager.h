@@ -38,5 +38,7 @@ public:
 
 
 	void setAgents();
+
+	std::vector<std::shared_ptr<Intention>> checkIntentions(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d);
 		
 };
