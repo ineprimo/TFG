@@ -13,10 +13,10 @@ UActor_Manager::UActor_Manager()
 	PrimaryComponentTick.bCanEverTick = true;
 
 
-	database = BDIDatabase();
+	//database = BDIDatabase();
 
 
-	setAgents();
+	//setAgents();
 	// ...
 
 }
@@ -44,17 +44,17 @@ void UActor_Manager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 
 void UActor_Manager::setAgents()
 {
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agents.Num()));
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agents.Num()));
 
 
 	// agents nums es 0 no entiendo por que si estan bien puestos en editor :( dada heeseung....
-	for (int i = 0; i < agents.Num(); i++) {
+	//for (int i = 0; i < agents.Num(); i++) {
 
 
-		auto a = agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>(); // ->setBDI(database);
+	//	auto a = agents[i].GetDefaultObject()->FindComponentByClass<UBDI_Agent>(); // ->setBDI(database);
 		
-		a->setBDI(database);
-	}
+	//	a->setBDI(database);
+	//}
 
 }
 
