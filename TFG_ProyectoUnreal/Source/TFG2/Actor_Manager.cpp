@@ -4,7 +4,8 @@
 #include "Actor_Manager.h"
 #include "BDI/BDI_Agent.h"
 #include "Kismet/GameplayStatics.h"
-//#include "BDI/BDIDatabase.h"
+#include "GameFramework/GameStateBase.h"
+#include "BDI/BDIDatabase.h"
 
 // Sets default values for this component's properties
 UActor_Manager::UActor_Manager()
@@ -43,7 +44,6 @@ void UActor_Manager::setAgents()
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agents.Num()));
 
 
-	// agents nums es 0 no entiendo por que si estan bien puestos en editor :( dada heeseung....
 	for (int i = 0; i < agents.Num(); i++) {
 
 		auto a = agents[i]->FindComponentByClass<UBDI_Agent>(); // ->setBDI(database);
@@ -62,7 +62,7 @@ std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vec
 	// recorre sus deseos y busca las intenciones que cuadren segun las reglas
 	for (int i = 0; i < d.size(); i++) {
 		// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
-		std::shared_ptr<Intention> intent = database.get()->getIntention(b, d[i]);
+		std::shared_ptr<Intention> intent = database->getIntention(b, d[i]);
 		sol.push_back(intent);
 	}
 

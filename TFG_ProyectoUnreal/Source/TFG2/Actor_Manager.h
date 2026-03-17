@@ -2,13 +2,18 @@
 
 #pragma once
 
+#include <memory>
+#include <vector>
+
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-
-class UBDI_Agent;
-//class BDIDatabase;
-#include "BDI/BDIDatabase.h"
 #include "Actor_Manager.generated.h"
+
+struct Desire;
+struct Belief;
+struct Intention;
+class UBDI_Agent;
+class BDIDatabase;
 
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
@@ -20,24 +25,22 @@ public:
 	// Sets default values for this component's properties
 	UActor_Manager();
 
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+private:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<AActor*> agents;
 
 	std::unique_ptr<BDIDatabase> database;
-
 
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-
 	void setAgents();
+	BDIDatabase* getDatabase() const { return database.get(); }
 
 	std::vector<std::shared_ptr<Intention>> checkIntentions(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d);
 		

@@ -2,16 +2,13 @@
 
 #pragma once
 
-#include <map>
 #include <memory>
-
-#include "CoreMinimal.h"
-
-
-#include "BDI_Definitions.h"
 #include <vector>
 #include <string>
 #include <unordered_map>
+
+#include "CoreMinimal.h"
+#include "BDI_Definitions.h"
 
 
 // definicion de las clases base de cada parte del BDI, aqui hay que meter al enum si se quiere crear uno nuevo

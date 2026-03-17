@@ -6,9 +6,10 @@
 #include "Perception/AIPerceptionComponent.h"
 #include "../Actor_Manager.h"
 #include "Intentions/BDI_Intention.h"
+#include "BDI_Definitions.h"
 
 // Sets default values for this component's properties
-UBDI_Agent::UBDI_Agent()
+UBDI_Agent::UBDI_Agent(): agentID(), manager(nullptr)
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
@@ -54,7 +55,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 {
 
 	// settea sus beliefs iniciales
-	agent_beliefs = d->setBeliefs(angentID);
+	agent_beliefs = d->setBeliefs(agentID);
 	for (int i = 0; i < agent_beliefs.size(); i++) {
 		std::string a = agent_beliefs[i]->name;
 		FString b(a.c_str());
@@ -62,7 +63,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	}
 
 	// settea sus desires inicilaes
-	agent_desires = d->setDesires(angentID);
+	agent_desires = d->setDesires(agentID);
 	for (int i = 0; i < agent_desires.size(); i++) {
 		std::string a = agent_desires[i]->name;
 		FString b(a.c_str());
@@ -70,7 +71,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	}
 
 	// settea sus intentions iniciales
-	//agent_intentions = d->setIntentions(angentID);
+	//agent_intentions = d->setIntentions(agentID);
 	agent_intentions = std::vector<std::shared_ptr<Intention>>(); 
 	for (int i = 0; i < agent_intentions.size(); i++) {
 		std::string a = agent_intentions[i]->name;
@@ -128,7 +129,7 @@ void UBDI_Agent::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
 
 	if (const UBDI_Agent* otherAgent = Actor->FindComponentByClass<UBDI_Agent>())
 	{
-		AgentID SensedID = otherAgent->angentID;
+		AgentID SensedID = otherAgent->agentID;
 
 		// Generamos la creencia en ejecucion
 		std::string BeliefName = "i_see_" + std::to_string(static_cast<int>(SensedID));

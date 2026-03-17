@@ -2,20 +2,19 @@
 
 #pragma once
 
+#include <string>
+
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "../Actor_Manager.h"
+#include "BDI/BDIDatabase.h"
+#include "BDI_Agent.generated.h"
 
-
+enum class AgentID : uint8;
 struct FAIStimulus;
 class UBDI_Intention;
 class UBDI_DesireBase;
 class UBDI_Desire;
-
-#include "../Actor_Manager.h"
-#include "BDIDatabase.h"
-#include "BDI_Definitions.h"
-#include "BDI_Agent.generated.h"
-
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class TFG2_API UBDI_Agent : public UActorComponent
@@ -26,28 +25,32 @@ public:
 	// Sets default values for this component's properties
 	UBDI_Agent();
 
-	UPROPERTY(EditAnywhere, Category= "BDI")
+private:
+	UPROPERTY(EditAnywhere, Category= "BDI", meta = (AllowPrivateAccess = "true"))
 	FString agentName = TEXT("unknown");
 
-	UPROPERTY(EditAnywhere, Category = "BDI")
+	UPROPERTY(EditAnywhere, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	FText agentDialogue;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<TSubclassOf<UBDI_Intention>> Intentions;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<TSubclassOf<UBDI_Desire>> Desires;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TSubclassOf<UBDI_DesireBase> DesireBase;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
-	AgentID angentID;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	AgentID agentID;
 
 
 	std::vector<std::shared_ptr<Belief>> agent_beliefs;
 	std::vector<std::shared_ptr<Desire>> agent_desires;
 	std::vector<std::shared_ptr<Intention>> agent_intentions;
+
+	UPROPERTY()
+	UActor_Manager* manager;
 
 protected:
 	// Called when the game starts
@@ -96,10 +99,10 @@ public:
 	template<typename T, typename... Args>
 	void addBelief(std::string key, Args&&... args)
 	{
-		std::shared_ptr<Belief> belief = database->getBelief(key);
+		std::shared_ptr<Belief> belief = manager->getDatabase()->getBelief(key);
 		if (belief == nullptr)
 		{
-			belief = database->createBelief<T>(key, std::forward<Args>(args)...);
+			belief = manager->getDatabase()->createBelief<T>(key, std::forward<Args>(args)...);
 		}
 
 		if (!hasBelief(belief->name)) {
@@ -120,10 +123,4 @@ public:
 	bool hasBelief(const std::string& BeliefName) const;
 
 	void checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions);
-
-private:
-
-	BDIDatabase* database;
-	UActor_Manager* manager;
-
 };
