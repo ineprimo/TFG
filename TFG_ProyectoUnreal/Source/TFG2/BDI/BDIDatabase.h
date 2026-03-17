@@ -2,6 +2,7 @@
 
 #pragma once
 
+#include <map>
 #include <memory>
 
 #include "CoreMinimal.h"
@@ -10,9 +11,7 @@
 #include "BDI_Definitions.h"
 #include <vector>
 #include <string>
-
-
-
+#include <unordered_map>
 
 
 // definicion de las clases base de cada parte del BDI, aqui hay que meter al enum si se quiere crear uno nuevo
@@ -298,11 +297,37 @@ public:
 	beliefs_defs b_d;
 	desire_defs d_d;
 	intentions_defs i_d;
-	
+
+	std::unordered_map<std::string, std::shared_ptr<Belief>> beliefs;
 
 	void defineRules();
 	void createPlans();
 
+	/// <summary>
+	/// Crea un belief dado un nombre y los parametros de la constructora, lo guarda en la base de datos y lo devuelve
+	/// </summary>
+	/// <typeparam name="T">Tipo del belief a crear</typeparam>
+	/// <typeparam name="...Args">Argumentos de la constructora sin el nombre</typeparam>
+	/// <param name="key">Nombre del belief</param>
+	/// <param name="args">Argumentos de la constructora sin el nombre</param>
+	/// <returns>Belief creado</returns>
+	template <typename T, typename... Args>
+	std::shared_ptr<T> createBelief(const std::string& key, Args&&... args)
+	{
+		// Si no existe creamos uno nuevo que usaran mas agentes
+		auto newBelief = std::make_shared<T>(key, std::forward<Args>(args)...);
+
+		// Lo almacenamos en el mapa para la proxima vez
+		beliefs[key] = newBelief;
+
+		return newBelief;
+	}
+	/// <summary>
+	/// Coge un belief dado su nombre
+	/// </summary>
+	/// <param name="key">Nombre del belief</param>
+	/// <returns>Belief encontrado</returns>
+	std::shared_ptr<Belief> getBelief(const std::string& key);
 
 	//
 	std::vector<std::shared_ptr<Belief>> setRuPaulBeliefs();

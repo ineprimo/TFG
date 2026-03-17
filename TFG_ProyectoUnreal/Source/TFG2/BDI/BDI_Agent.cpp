@@ -131,39 +131,30 @@ void UBDI_Agent::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
 		AgentID SensedID = otherAgent->angentID;
 
 		// Generamos la creencia en ejecucion
-		std::string BeliefName = "Sees_Agent_" + std::to_string(static_cast<int>(SensedID));
+		std::string BeliefName = "i_see_" + std::to_string(static_cast<int>(SensedID));
 
 		// Se ve al otro agente
 		if (Stimulus.WasSuccessfullySensed())
 		{
-			if (!hasBelief(BeliefName)) {
-				addBelief(std::make_shared<BSees>(BeliefName, angentID, SensedID));
-			}
+			addBelief<BSees>(BeliefName, AgentID::Me, SensedID);
 		}
 		// Se pierde de vista
 		else
 		{
-			if (hasBelief(BeliefName)) {
-				removeBelief(BeliefName);
-			}
+			removeBelief(BeliefName);
 		}
-	}
-}
-
-void UBDI_Agent::addBelief(const std::shared_ptr<Belief>& newBelief)
-{
-	if (!hasBelief(newBelief->name)) {
-		agent_beliefs.push_back(newBelief);
-		// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
 	}
 }
 
 void UBDI_Agent::removeBelief(std::string beliefName)
 {
-	std::erase_if(agent_beliefs,
-	              [&beliefName](const std::shared_ptr<Belief>& b) {
-		              return b->name == beliefName;
-	              });
+	if (hasBelief(beliefName))
+	{
+		std::erase_if(agent_beliefs,
+					 [&beliefName](const std::shared_ptr<Belief>& b) {
+						 return b->name == beliefName;
+					 });
+	}
 }
 
 bool UBDI_Agent::hasBelief(const std::string& beliefName) const

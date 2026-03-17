@@ -107,6 +107,18 @@ void BDIDatabase::createPlans()
 	//TODO: crear planes a partir de las reglas del mundo
 }
 
+std::shared_ptr<Belief> BDIDatabase::getBelief(const std::string& key)
+{
+	auto it = beliefs.find(key);
+	if (it != beliefs.end())
+	{
+		// El belief ya existe
+		return it->second;
+	}
+
+	return nullptr;
+}
+
 std::vector<std::shared_ptr<Belief>> BDIDatabase::setRuPaulBeliefs()
 {
 	std::vector<std::shared_ptr<Belief>> a;

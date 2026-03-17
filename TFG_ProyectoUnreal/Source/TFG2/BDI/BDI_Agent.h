@@ -26,7 +26,6 @@ public:
 	// Sets default values for this component's properties
 	UBDI_Agent();
 
-
 	UPROPERTY(EditAnywhere, Category= "BDI")
 	FString agentName = TEXT("unknown");
 
@@ -63,26 +62,61 @@ public:
 	bool runAgentLoop();
 	void setBDIManager(UActor_Manager* m);
 
-	/*
-	 *Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
-	 *El parametro Actor es el actor que ha sido percibido o dejado de ser percibido, y el parametro Stimulus contiene informacion sobre la percepcion, como la intensidad de la señal, la ubicacion del actor, etc.
-	 *En esta funcion, el agente puede actualizar sus creencias en base a la nueva informacion recibida (de momento lo que ve)
-	 *
-	 *De momento esto sustituye a la funcion de actualizar creencias llamandose en cada tick,
-	 *ya que lo gestiona unreal directamente como un evento
-	 */
+	/// <summary>
+	/// Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
+	/// El parametro Actor es el actor que ha sido percibido o dejado de ser percibido, y el parametro Stimulus contiene informacion sobre la percepcion, como la intensidad de la señal, la ubicacion del actor, etc.
+	/// En esta funcion, el agente puede actualizar sus creencias en base a la nueva informacion recibida(de momento lo que ve)
+	/// 
+	/// De momento esto sustituye a la funcion de actualizar creencias llamandose en cada tick,
+	/// ya que lo gestiona unreal directamente como un evento
+	/// </summary>
+	/// <param name="Actor">Actor percibido</param>
+	/// <param name="Stimulus">Informacion del estimulo</param>
 	UFUNCTION()
 	void OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus);
+
 	/*
-	 *Estas funciones deberian llamarse a modo de "eventos"
-	 *Es decir, en vez de llamarlas en cada tick comprobando si ha cambiado algo
-	 *se llamaría a (por ejemplo) addBelief cuando el agente coge un arma desde el componente que haga que ha cogido un arma
-	 *He cogido un arma -> Se lo digo al cerebro
-	 *En vez de
-	 *Oye tengo un arma?
+	 Estas funciones deberian llamarse a modo de "eventos"
+	 Es decir, en vez de llamarlas en cada tick comprobando si ha cambiado algo
+	 se llamaría a (por ejemplo) addBelief cuando el agente coge un arma desde el componente que haga que ha cogido un arma
+	 He cogido un arma -> Se lo digo al cerebro
+	 En vez de
+	 ¿Oye tengo un arma?
 	 */
-	void addBelief(const std::shared_ptr<Belief>& NewBelief);
+
+	/// <summary>
+	/// Añade un belief al cerebro,
+	/// son necesarios los parametros de la constructora del belief
+	/// por si no existe en la base de datos
+	/// </summary>
+	/// <typeparam name="T">Tipo del Belief</typeparam>
+	/// <typeparam name="...Args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</typeparam>
+	/// <param name="key">Nombre del belief</param>
+	/// <param name="args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</param>
+	template<typename T, typename... Args>
+	void addBelief(std::string key, Args&&... args)
+	{
+		std::shared_ptr<Belief> belief = database->getBelief(key);
+		if (belief == nullptr)
+		{
+			belief = database->createBelief<T>(key, std::forward<Args>(args)...);
+		}
+
+		if (!hasBelief(belief->name)) {
+			agent_beliefs.push_back(belief);
+			// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
+		}
+	}
+	/// <summary>
+	/// Elimina un belief del cerebro, dado su nombre. Si el belief no existe, no hace nada
+	/// </summary>
+	/// <param name="BeliefName">Nombre del belief</param>
 	void removeBelief(std::string BeliefName);
+	/// <summary>
+	/// Comprueba si existe un belief con el nombre especificado
+	/// </summary>
+	/// <param name="BeliefName">Nombre del belief</param>
+	/// <returns>Devuelve true si existe un belief con ese nombre, de lo contrario devuelve false</returns>
 	bool hasBelief(const std::string& BeliefName) const;
 
 	void checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions);

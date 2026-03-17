@@ -13,6 +13,7 @@
 UENUM(BlueprintType)
 enum class AgentID : uint8 {
 	No_one,
+	Me,
 	Unknown,
 	RuPaul,
 	JYP
