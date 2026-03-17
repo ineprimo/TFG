@@ -35,7 +35,15 @@ struct Belief {
 };
 
 // ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
+// SEES
+struct BSees : Belief {
+	AgentID observer;
+	AgentID observed;
 
+	BSees(std::string n, AgentID o, AgentID s) : Belief(n), observer(o), observed(s) {
+		type = BeliefType::See;
+	}
+};
 // HAS
 struct BHas : Belief {
 	AgentID who;

@@ -3,6 +3,7 @@
 
 #include "BDI_Agent.h"
 #include "BDIDatabase.h"
+#include "Perception/AIPerceptionComponent.h"
 #include "../Actor_Manager.h"
 #include "Intentions/BDI_Intention.h"
 
@@ -22,9 +23,10 @@ void UBDI_Agent::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// ...
-
-
+	if (UAIPerceptionComponent* PerceptionComp = GetOwner()->FindComponentByClass<UAIPerceptionComponent>())
+	{
+		PerceptionComp->OnTargetPerceptionUpdated.AddDynamic(this, &UBDI_Agent::OnTargetPerceptionUpdated);
+	}
 }
 
 
@@ -86,7 +88,7 @@ void UBDI_Agent::huh()
 bool UBDI_Agent::runAgentLoop()
 {
 	// process/update Beliefs -> se actualizan sus creencias y deseos segun las intenciones ejecutadas?
-	// [...]
+	//updateBeliefs();
 
 	// check intentions/desires -> se replantea las cosas
 	// desires -> de momento los metemos a capon entiendo lolazo
@@ -116,6 +118,62 @@ bool UBDI_Agent::runAgentLoop()
 void UBDI_Agent::setBDIManager(UActor_Manager* m)
 {
 	manager = m;
+}
+
+void UBDI_Agent::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
+{
+	if (!Actor) return;
+
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Agent %s is percieving the world"), *agentName));
+
+	if (const UBDI_Agent* otherAgent = Actor->FindComponentByClass<UBDI_Agent>())
+	{
+		AgentID SensedID = otherAgent->angentID;
+
+		// Generamos la creencia en ejecucion
+		std::string BeliefName = "Sees_Agent_" + std::to_string(static_cast<int>(SensedID));
+
+		// Se ve al otro agente
+		if (Stimulus.WasSuccessfullySensed())
+		{
+			if (!hasBelief(BeliefName)) {
+				addBelief(std::make_shared<BSees>(BeliefName, angentID, SensedID));
+			}
+		}
+		// Se pierde de vista
+		else
+		{
+			if (hasBelief(BeliefName)) {
+				removeBelief(BeliefName);
+			}
+		}
+	}
+}
+
+void UBDI_Agent::addBelief(const std::shared_ptr<Belief>& newBelief)
+{
+	if (!hasBelief(newBelief->name)) {
+		agent_beliefs.push_back(newBelief);
+		// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
+	}
+}
+
+void UBDI_Agent::removeBelief(std::string beliefName)
+{
+	std::erase_if(agent_beliefs,
+	              [&beliefName](const std::shared_ptr<Belief>& b) {
+		              return b->name == beliefName;
+	              });
+}
+
+bool UBDI_Agent::hasBelief(const std::string& beliefName) const
+{
+	for (const auto& b : agent_beliefs) {
+		if (b->name == beliefName) {
+			return true;
+		}
+	}
+	return false;
 }
 
 void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions)

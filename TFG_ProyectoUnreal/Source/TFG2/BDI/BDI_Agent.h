@@ -6,6 +6,7 @@
 #include "Components/ActorComponent.h"
 
 
+struct FAIStimulus;
 class UBDI_Intention;
 class UBDI_DesireBase;
 class UBDI_Desire;
@@ -49,7 +50,6 @@ public:
 	std::vector<std::shared_ptr<Desire>> agent_desires;
 	std::vector<std::shared_ptr<Intention>> agent_intentions;
 
-
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -62,6 +62,28 @@ public:
 	void huh();
 	bool runAgentLoop();
 	void setBDIManager(UActor_Manager* m);
+
+	/*
+	 *Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
+	 *El parametro Actor es el actor que ha sido percibido o dejado de ser percibido, y el parametro Stimulus contiene informacion sobre la percepcion, como la intensidad de la señal, la ubicacion del actor, etc.
+	 *En esta funcion, el agente puede actualizar sus creencias en base a la nueva informacion recibida (de momento lo que ve)
+	 *
+	 *De momento esto sustituye a la funcion de actualizar creencias llamandose en cada tick,
+	 *ya que lo gestiona unreal directamente como un evento
+	 */
+	UFUNCTION()
+	void OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus);
+	/*
+	 *Estas funciones deberian llamarse a modo de "eventos"
+	 *Es decir, en vez de llamarlas en cada tick comprobando si ha cambiado algo
+	 *se llamaría a (por ejemplo) addBelief cuando el agente coge un arma desde el componente que haga que ha cogido un arma
+	 *He cogido un arma -> Se lo digo al cerebro
+	 *En vez de
+	 *Oye tengo un arma?
+	 */
+	void addBelief(const std::shared_ptr<Belief>& NewBelief);
+	void removeBelief(std::string BeliefName);
+	bool hasBelief(const std::string& BeliefName) const;
 
 	void checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions);
 
