@@ -73,8 +73,9 @@ std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vec
 
 UBDI_Intention* UActor_Manager::getIntention(Intention i)
 {
-	//UBDI_Intention* result = DuplicateObject();
+	//UObject* obj = DuplicateObject(intentions[(int)i.type], GetOuter());
 
+	
 	//return result;
 	return nullptr;
 }
