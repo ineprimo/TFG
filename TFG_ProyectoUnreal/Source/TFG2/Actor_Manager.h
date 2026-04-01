@@ -31,7 +31,7 @@ private:
 	TArray<AActor*> agents;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	TArray<UBDI_Intention*> intentions;
+	TArray<UObject*> intentions;
 
 	std::unique_ptr<BDIDatabase> database;
 

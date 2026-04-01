@@ -256,7 +256,7 @@ rule BDIDatabase::getRule(std::vector<std::shared_ptr<Belief>> b, std::vector<st
 	if (i < world.size()) return world[i];
 
 	// si no existe devuelve una regla vacia, invalida
-	return rule({}, {}, std::make_shared<Intention>("invalid"));
+	return rule({}, {}, std::make_shared<Intention>("invalid", AgentID::No_one, AgentID::No_one));
 }
 
 std::shared_ptr<Intention> BDIDatabase::getIntention(std::vector<std::shared_ptr<Belief>> b, std::shared_ptr<Desire> d)
