@@ -131,12 +131,12 @@ struct DKiss : Desire {
 // ----------------------------------------------------- INTENTIONS ----------------------------------------------
 
 struct Intention {
-	Intention(std::string n) : name(n) {
-		type = IntentionType::None;
-	}
 
 	IntentionType type;
 	std::string name;
+	Intention(std::string n) : name(n){
+		type = IntentionType::None;
+	}
 
 	bool equal(Intention i) const {
 		return i.type == type
@@ -147,23 +147,24 @@ struct Intention {
 // ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
 // KILL
 struct IKill : Intention {
-	AgentID who;
-	AgentID target;
+
 
 	IKill(std::string n, AgentID w, AgentID t) : Intention(n), who(w), target(t) {
 		type = IntentionType::Kill;
 	}
+	AgentID target;
+	AgentID who;
 
 };
 
 struct IKiss : Intention {
-	AgentID who;
-	AgentID target;
+
 
 	IKiss(std::string n, AgentID w, AgentID t) : Intention(n), who(w), target(t) {
 		type = IntentionType::Kiss;
 	}
-
+	AgentID target;
+	AgentID who;
 };
 
 

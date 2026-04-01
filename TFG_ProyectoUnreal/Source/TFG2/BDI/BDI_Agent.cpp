@@ -81,10 +81,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 }
 
-void UBDI_Agent::huh()
-{
 
-}
 
 bool UBDI_Agent::runAgentLoop()
 {
@@ -119,6 +116,25 @@ bool UBDI_Agent::runAgentLoop()
 void UBDI_Agent::setBDIManager(UActor_Manager* m)
 {
 	manager = m;
+}
+
+bool UBDI_Agent::addIntention(Intention i)
+{
+	// mira si los datos de la intencion estan bien
+
+
+	// si los datos estan bien busca el plan
+	if (true) {
+		// llama a la database de intenciones planificadas y busca el tipo
+		//manager->
+		// añade el plan
+
+		return true;
+	}
+
+	// si no lo encuentra no lo añade
+	return false;
+
 }
 
 void UBDI_Agent::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
@@ -180,8 +196,14 @@ void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_int
 		}
 
 		// si j ha llegado al final es porque no esta repe, se añade
-		if (j >= agent_intentions.size())
-			agent_intentions.push_back(new_intentions[i]);
+		if (j >= agent_intentions.size()) {
+
+
+			// mete las acciones si es que existe un plan definido
+			if(addIntention(*new_intentions[i].get()))
+				agent_intentions.push_back(new_intentions[i]);
+
+		}
 	}
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_intentions.size()));
 

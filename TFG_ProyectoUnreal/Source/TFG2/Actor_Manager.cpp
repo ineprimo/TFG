@@ -6,6 +6,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/GameStateBase.h"
 #include "BDI/BDIDatabase.h"
+#include "UObject/UObjectGlobals.h"
+#include "BDI/Intentions/BDI_Intention.h"
 
 // Sets default values for this component's properties
 UActor_Manager::UActor_Manager()
@@ -67,5 +69,13 @@ std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vec
 	}
 
 	return sol;
+}
+
+UBDI_Intention* UActor_Manager::getIntention(Intention i)
+{
+	//UBDI_Intention* result = DuplicateObject();
+
+	//return result;
+	return nullptr;
 }
 

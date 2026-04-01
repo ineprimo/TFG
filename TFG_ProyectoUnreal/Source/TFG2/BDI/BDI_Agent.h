@@ -61,9 +61,16 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	void setBDI(BDIDatabase* d);
-	void huh();
 	bool runAgentLoop();
 	void setBDIManager(UActor_Manager* m);
+
+
+	/// <summary>
+	/// Busca la intencion que se desee (desde las reglas ya que hay que pasarle el struct de las reglas) y genera un objeto con el plan de la intencion
+	/// para que se ejecute cuando toque
+	/// </summary>
+	/// <param name="i"></param>
+	bool addIntention(Intention i);
 
 	/// <summary>
 	/// Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma

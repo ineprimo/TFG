@@ -13,6 +13,7 @@ struct Desire;
 struct Belief;
 struct Intention;
 class UBDI_Agent;
+class UBDI_Intention;
 class BDIDatabase;
 
 
@@ -29,6 +30,9 @@ private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<AActor*> agents;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	TArray<UBDI_Intention*> intentions;
+
 	std::unique_ptr<BDIDatabase> database;
 
 protected:
@@ -43,5 +47,8 @@ public:
 	BDIDatabase* getDatabase() const { return database.get(); }
 
 	std::vector<std::shared_ptr<Intention>> checkIntentions(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d);
+
+	//
+	UBDI_Intention* getIntention(Intention i);
 		
 };
