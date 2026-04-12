@@ -6,6 +6,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/GameStateBase.h"
 #include "BDI/BDIDatabase.h"
+#include "Components/SceneComponent.h"
 #include "UObject/UObjectGlobals.h"
 #include "BDI/Intentions/BDI_Intention.h"
 
@@ -74,9 +75,40 @@ std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vec
 UBDI_Intention* UActor_Manager::getIntention(Intention i)
 {
 	//UObject* obj = DuplicateObject(intentions[(int)i.type], GetOuter());
-
 	
+	FVector Location(0.0f, 0.0f, 0.0f);
+	FRotator Rotation(0.0f, 0.0f, 0.0f);
+	UBDI_Intention* intention = GetWorld()->SpawnActor<UBDI_Intention>(
+		intentions[(int)i.type],
+		{0,0,0},
+		{0,0,0}
+		);
+	//UBDI_Intention* intention = GetWorld()->SpawnObject<UBDI_Intention>(intentions[(int)i.type]);
+
+	//UObject* a = StaticDuplicateObject(intentions[(int)i.type], GetOuter());
+	//TSubclassOf<UBDI_Intention>* sol = Cast<TSubclassOf<UBDI_Intention>>(a);
+
 	//return result;
-	return nullptr;
+	return intention;
 }
+
+AActor* UActor_Manager::getIntentionActor(Intention i)
+{
+	FVector Location(0.0f, 0.0f, 0.0f);
+	FRotator Rotation(0.0f, 0.0f, 0.0f);
+	AActor* intention = GetWorld()->SpawnActor<AActor>(
+		intentions[(int)i.type],
+		{ 0,0,0 },
+		{ 0,0,0 }
+	);
+	//UBDI_Intention* intention = GetWorld()->SpawnObject<UBDI_Intention>(intentions[(int)i.type]);
+
+	//UObject* a = StaticDuplicateObject(intentions[(int)i.type], GetOuter());
+	//TSubclassOf<UBDI_Intention>* sol = Cast<TSubclassOf<UBDI_Intention>>(a);
+
+	//return result;
+	return intention;
+}
+
+
 

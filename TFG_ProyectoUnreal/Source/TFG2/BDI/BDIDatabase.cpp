@@ -264,7 +264,6 @@ std::shared_ptr<Intention> BDIDatabase::getIntention(std::vector<std::shared_ptr
 	std::vector<std::shared_ptr<Desire>> dv;
 	dv.push_back(d);
 
-
 	rule r = getRule(b, dv);
 	return r.getIntention();
 }

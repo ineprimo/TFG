@@ -50,5 +50,6 @@ public:
 
 	//
 	UBDI_Intention* getIntention(Intention i);
+	AActor* getIntentionActor(Intention i);
 		
 };

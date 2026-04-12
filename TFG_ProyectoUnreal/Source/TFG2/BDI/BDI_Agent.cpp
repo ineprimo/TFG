@@ -5,6 +5,7 @@
 #include "BDIDatabase.h"
 #include "Perception/AIPerceptionComponent.h"
 #include "../Actor_Manager.h"
+#include "Templates/Casts.h"
 #include "Intentions/BDI_Intention.h"
 #include "BDI_Definitions.h"
 
@@ -97,10 +98,13 @@ bool UBDI_Agent::runAgentLoop()
 	checkIntentions(intents);
 
 	// process intentions if there are any
-	if (!Intentions.IsEmpty()) {
+	if (Intentions.Num() > 0 && !Intentions.IsEmpty()) {
 
-		UBDI_Intention* i = Intentions.begin()->GetDefaultObject();
-		bool success = i->runPlan();
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s first intention"), Intentions.begin()->GetDefaultObject()->intentionID));
+
+		AActor* i = Intentions[0];
+		bool success = false; //= i->runPlan();
 
 		if (success) {
 			Intentions.RemoveAt(0);
@@ -120,15 +124,13 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 
 bool UBDI_Agent::addIntention(Intention i)
 {
-	// mira si los datos de la intencion estan bien
-
-
-	// si los datos estan bien busca el plan
 	if (true) {
 		// llama a la database de intenciones planificadas y busca el tipo
-		//manager->
-		// añade el plan
-
+		//UBDI_Intention* a = manager->getIntention(i);
+		//TSubclassOf<UBDI_Intention> aa = Cast<TSubclassOf<UBDI_Intention>>(a);
+		
+		AActor* aa = manager->getIntentionActor(i);
+		Intentions.Push(aa);
 		return true;
 	}
 
