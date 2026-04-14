@@ -143,13 +143,13 @@ void BDIDatabase::createPlans()
 	//TODO: crear planes a partir de las reglas del mundo
 }
 
-std::shared_ptr<Belief> BDIDatabase::getBelief(const std::string& key)
+std::unique_ptr<Belief> BDIDatabase::getBelief(const std::string& key)
 {
 	auto it = beliefs.find(key);
 	if (it != beliefs.end())
 	{
 		// El belief ya existe
-		return it->second;
+		return it->second->clone();
 	}
 
 	return nullptr;

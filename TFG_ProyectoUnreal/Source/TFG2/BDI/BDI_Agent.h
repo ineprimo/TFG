@@ -45,9 +45,9 @@ private:
 	AgentID agentID;
 
 
-	std::vector<std::shared_ptr<Belief>> agent_beliefs = std::vector<std::shared_ptr<Belief>>();
-	std::vector<std::shared_ptr<Desire>> agent_desires = std::vector<std::shared_ptr<Desire>>();
-	std::vector<std::shared_ptr<Intention>> agent_intentions = std::vector<std::shared_ptr<Intention>>();
+	std::vector<std::unique_ptr<Belief>> agent_beliefs = std::vector<std::unique_ptr<Belief>>();
+	std::vector<std::unique_ptr<Desire>> agent_desires = std::vector<std::unique_ptr<Desire>>();
+	std::vector<std::unique_ptr<Intention>> agent_intentions = std::vector<std::unique_ptr<Intention>>();
 
 	UPROPERTY()
 	UActor_Manager* manager;
@@ -74,7 +74,7 @@ public:
 
 	/// <summary>
 	/// Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
-	/// El parametro Actor es el actor que ha sido percibido o dejado de ser percibido, y el parametro Stimulus contiene informacion sobre la percepcion, como la intensidad de la señal, la ubicacion del actor, etc.
+	/// El parametro Actor es el actor que ha sido percibido o dejado de ser percibido, y el parametro Stimulus contiene informacion sobre la percepcion, como la intensidad de la seï¿½al, la ubicacion del actor, etc.
 	/// En esta funcion, el agente puede actualizar sus creencias en base a la nueva informacion recibida(de momento lo que ve)
 	/// 
 	/// De momento esto sustituye a la funcion de actualizar creencias llamandose en cada tick,
@@ -88,14 +88,14 @@ public:
 	/*
 	 Estas funciones deberian llamarse a modo de "eventos"
 	 Es decir, en vez de llamarlas en cada tick comprobando si ha cambiado algo
-	 se llamaría a (por ejemplo) addBelief cuando el agente coge un arma desde el componente que haga que ha cogido un arma
+	 se llamarï¿½a a (por ejemplo) addBelief cuando el agente coge un arma desde el componente que haga que ha cogido un arma
 	 He cogido un arma -> Se lo digo al cerebro
 	 En vez de
-	 ¿Oye tengo un arma?
+	 ï¿½Oye tengo un arma?
 	 */
 
 	/// <summary>
-	/// Añade un belief al cerebro,
+	/// Aï¿½ade un belief al cerebro,
 	/// son necesarios los parametros de la constructora del belief
 	/// por si no existe en la base de datos
 	/// </summary>
@@ -106,7 +106,7 @@ public:
 	template<typename T, typename... Args>
 	void addBelief(std::string key, Args&&... args)
 	{
-		std::shared_ptr<Belief> belief = manager->getDatabase()->getBelief(key);
+		std::unique_ptr<Belief> belief = manager->getDatabase()->getBelief(key);
 		if (belief == nullptr)
 		{
 			belief = manager->getDatabase()->createBelief<T>(key, std::forward<Args>(args)...);

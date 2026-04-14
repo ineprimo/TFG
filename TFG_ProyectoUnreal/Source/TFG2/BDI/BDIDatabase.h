@@ -20,16 +20,18 @@ struct Belief {
 	Belief(std::string n) : name(n){
 		type = BeliefType::None;
 	}
+	virtual ~Belief() = default;
 
 	BeliefType type;
 	std::string name;
-
-	bool equal(Belief b) const {
-		return b.type == type 
-			&& b.name == name;
+	
+	bool equal(Belief* b) const {
+		return b->type == type 
+			&& b->name == name;
 	}
 
 	std::string getName() { return name; }
+	virtual std::unique_ptr<Belief> clone() const = 0;
 };
 
 // ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
@@ -41,6 +43,10 @@ struct BSees : Belief {
 	BSees(std::string n, AgentID o, AgentID s) : Belief(n), observer(o), observed(s) {
 		type = BeliefType::See;
 	}
+
+	std::unique_ptr<Belief> clone() const override {
+		return std::make_unique<BSees>(*this);
+	}
 };
 // HAS
 struct BHas : Belief {
@@ -51,6 +57,9 @@ struct BHas : Belief {
 		type = BeliefType::Has;
 	}
 
+	std::unique_ptr<Belief> clone() const override {
+		return std::make_unique<BHas>(*this);
+	}
 };
 // LOVE
 struct BLoves : Belief {
@@ -59,6 +68,10 @@ struct BLoves : Belief {
 
 	BLoves(std::string n, AgentID l, AgentID s) : Belief(n), lover(l), loved(s) {
 		type = BeliefType::Love;
+	}
+
+	std::unique_ptr<Belief> clone() const override {
+		return std::make_unique<BLoves>(*this);
 	}
 };
 // HATE
@@ -70,6 +83,9 @@ struct BHates : Belief {
 		type = BeliefType::Hate;
 	}
 
+	std::unique_ptr<Belief> clone() const override {
+		return std::make_unique<BHates>(*this);
+	}
 };
 // IS DEAD
 struct BIsDead : Belief {
@@ -80,6 +96,9 @@ struct BIsDead : Belief {
 		type = BeliefType::Hate;
 	}
 
+	std::unique_ptr<Belief> clone() const override {
+		return std::make_unique<BIsDead>(*this);
+	}
 };
 
 #pragma endregion
@@ -298,7 +317,7 @@ public:
 	desire_defs d_d;
 	intentions_defs i_d;
 
-	std::unordered_map<std::string, std::shared_ptr<Belief>> beliefs;
+	std::unordered_map<std::string, std::unique_ptr<Belief>> beliefs;
 
 	void defineRules();
 	void createPlans();
@@ -312,10 +331,10 @@ public:
 	/// <param name="args">Argumentos de la constructora sin el nombre</param>
 	/// <returns>Belief creado</returns>
 	template <typename T, typename... Args>
-	std::shared_ptr<T> createBelief(const std::string& key, Args&&... args)
+	std::unique_ptr<T> createBelief(const std::string& key, Args&&... args)
 	{
 		// Si no existe creamos uno nuevo que usaran mas agentes
-		auto newBelief = std::make_shared<T>(key, std::forward<Args>(args)...);
+		std::unique_ptr<T> newBelief = std::make_unique<T>(key, std::forward<Args>(args)...);
 
 		// Lo almacenamos en el mapa para la proxima vez
 		beliefs[key] = newBelief;
@@ -327,7 +346,7 @@ public:
 	/// </summary>
 	/// <param name="key">Nombre del belief</param>
 	/// <returns>Belief encontrado</returns>
-	std::shared_ptr<Belief> getBelief(const std::string& key);
+	std::unique_ptr<Belief> getBelief(const std::string& key);
 
 	//
 	std::vector<std::shared_ptr<Belief>> setRuPaulBeliefs();
