@@ -46,10 +46,10 @@ public:
 	void setAgents();
 	BDIDatabase* getDatabase() const { return database.get(); }
 
-	std::vector<std::shared_ptr<Intention>> checkIntentions(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d);
+	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
 	//
-	ABDI_Intention* getIntention(Intention i);
-	AActor* getIntentionActor(Intention i);
+	ABDI_Intention* getIntention(Intention* i);
+	AActor* getIntentionActor(Intention* i);
 		
 };

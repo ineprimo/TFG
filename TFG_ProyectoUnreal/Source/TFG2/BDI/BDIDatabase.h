@@ -111,14 +111,17 @@ struct Desire {
 	Desire(std::string n) : name(n) {
 		type = DesireType::None;
 	}
+	virtual ~Desire() = default;
 
 	DesireType type;
 	std::string name;
 
-	bool equal(Desire d) const {
-		return d.type == type
-			&& d.name == name;
+	bool equal(Desire* d) const {
+		return d->type == type
+			&& d->name == name;
 	}
+
+	virtual std::unique_ptr<Desire> clone() const = 0;
 };
 
 
@@ -132,6 +135,9 @@ struct DKill : Desire {
 		type = DesireType::Kill;
 	}
 
+	std::unique_ptr<Desire> clone() const override {
+		return std::make_unique<DKill>(*this);
+	}
 };
 
 // KISS
@@ -143,6 +149,9 @@ struct DKiss : Desire {
 		type = DesireType::Kiss;
 	}
 
+	std::unique_ptr<Desire> clone() const override {
+		return std::make_unique<DKiss>(*this);
+	}
 };
 
 
@@ -157,6 +166,7 @@ struct Intention {
 	Intention(std::string n, AgentID w, AgentID t) : name(n), who(w), target(t) {
 		type = IntentionType::None;
 	}
+	virtual ~Intention() = default;
 
 	IntentionType type;
 	std::string name;
@@ -164,10 +174,12 @@ struct Intention {
 	AgentID target;
 
 
-	bool equal(Intention i) const {
-		return i.type == type
-			&& i.name == name;
+	bool equal(Intention* i) const {
+		return i->type == type
+			&& i->name == name;
 	}
+
+	virtual std::unique_ptr<Intention> clone() const = 0;
 };
 
 // ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
@@ -179,12 +191,19 @@ struct IKill : Intention {
 		type = IntentionType::Kill;
 	}
 
+	std::unique_ptr<Intention> clone() const override {
+		return std::make_unique<IKill>(*this);
+	}
 };
 
 struct IKiss : Intention {
 
 	IKiss(std::string n, AgentID w, AgentID t) : Intention(n, w, t) {
 		type = IntentionType::Kiss;
+	}
+
+	std::unique_ptr<Intention> clone() const override {
+		return std::make_unique<IKiss>(*this);
 	}
 };
 
@@ -196,34 +215,34 @@ struct IKiss : Intention {
 // definimos conexiones/reglas
 struct rule {
 	// creencias
-	std::vector<std::shared_ptr<Belief>> beliefs;
+	std::vector<std::unique_ptr<Belief>> beliefs;
 	// deseos
-	std::vector<std::shared_ptr<Desire>> desires;
+	std::vector<std::unique_ptr<Desire>> desires;
 	// intencion
-	std::shared_ptr<Intention> intention;
+	std::unique_ptr<Intention> intention;
 
-	rule(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d, std::shared_ptr<Intention> i)
-		: beliefs(b), desires(d), intention(i) {
+	rule(std::vector<std::unique_ptr<Belief>> b, std::vector<std::unique_ptr<Desire>> d, std::unique_ptr<Intention> i)
+		: beliefs(b), desires(d), intention(i->clone()) {
 
 	}
 
-	bool has(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d) const {
+	bool has(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
 		return false;
 	}
 
-	std::shared_ptr<Intention> getIntention() const {
-		return intention;
+	std::unique_ptr<Intention> getIntention() const {
+		return intention->clone();
 	}
 
-	bool checkBeliefs(std::vector<std::shared_ptr<Belief>> b) const {
+	bool checkBeliefs(const std::vector<std::unique_ptr<Belief>>& b) const {
 		bool equal = true;
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
 			int i = 0;
-			while (i < b.size() && !beliefs[indx]->equal(*b[i].get())) {
+			while (i < b.size() && !beliefs[indx]->equal(b[i].get())) {
 				i++;
 			}
 			if (i > b.size()) equal = false;
@@ -231,12 +250,12 @@ struct rule {
 		return equal;
 	}
 
-	bool checkDesires(std::vector<std::shared_ptr<Desire>> d) const {
+	bool checkDesires(const std::vector<std::unique_ptr<Desire>>& d) const {
 		bool equal = true;
 		int indx = 0;
 		while (indx < desires.size() && equal) {
 			int i = 0;
-			while (i < d.size() && !desires[indx]->equal(*d[i].get())) {
+			while (i < d.size() && !desires[indx]->equal(d[i].get())) {
 				i++;
 			}
 			if (i > d.size()) equal = false;
@@ -249,43 +268,43 @@ struct rule {
 struct beliefs_defs {
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
-	std::shared_ptr<BHas> b_ruPaul_has_gun =
-		std::make_shared<BHas>("RuPaul has a gun", AgentID::RuPaul, "Gun");
+	std::unique_ptr<BHas> b_ruPaul_has_gun =
+		std::make_unique<BHas>("RuPaul has a gun", AgentID::RuPaul, "Gun");
 
-	std::shared_ptr<BHas> b_jyp_has_kissed_ruPaul =
-		std::make_shared<BHas>("JYP kissed RuPaul", AgentID::RuPaul, "Gun");
+	std::unique_ptr<BHas> b_jyp_has_kissed_ruPaul =
+		std::make_unique<BHas>("JYP kissed RuPaul", AgentID::RuPaul, "Gun");
 
 	// BELIEF LOVES
-	std::shared_ptr<BLoves> b_jyp_loves_ruPaul =
-		std::make_shared<BLoves>("JYP loves RuPaul", AgentID::JYP, AgentID::RuPaul);
+	std::unique_ptr<BLoves> b_jyp_loves_ruPaul =
+		std::make_unique<BLoves>("JYP loves RuPaul", AgentID::JYP, AgentID::RuPaul);
 
 	// BELIEF HATES
-	std::shared_ptr<BHates> b_ruPaul_hates_jyp =
-		std::make_shared<BHates>("RuPaul hates JYP", AgentID::RuPaul, AgentID::JYP);
+	std::unique_ptr<BHates> b_ruPaul_hates_jyp =
+		std::make_unique<BHates>("RuPaul hates JYP", AgentID::RuPaul, AgentID::JYP);
 
 	// BELIEF IS DEAD
-	std::shared_ptr<BHates> b_jyp_isDead =
-		std::make_shared<BHates>("RuPaul killed JYP", AgentID::JYP, AgentID::RuPaul);
+	std::unique_ptr<BHates> b_jyp_isDead =
+		std::make_unique<BHates>("RuPaul killed JYP", AgentID::JYP, AgentID::RuPaul);
 };
 
 struct desire_defs {
 	// --------------------------------- DESIRES ---------------------------------
-	std::shared_ptr<DKiss> d_jyp_kiss_ruPaul =
-		std::make_shared<DKiss>("JYP wants to kiss RuPaul", AgentID::JYP, AgentID::RuPaul);
+	std::unique_ptr<DKiss> d_jyp_kiss_ruPaul =
+		std::make_unique<DKiss>("JYP wants to kiss RuPaul", AgentID::JYP, AgentID::RuPaul);
 
-	std::shared_ptr<DKill> d_ruPaul_kill_jyp =
-		std::make_shared<DKill>("RuPaul wants to kill JYP", AgentID::RuPaul, AgentID::JYP);
+	std::unique_ptr<DKill> d_ruPaul_kill_jyp =
+		std::make_unique<DKill>("RuPaul wants to kill JYP", AgentID::RuPaul, AgentID::JYP);
 
 };
 
 
 struct intentions_defs {
 	//// --------------------------------- INTENTIONS --------------------------------
-	std::shared_ptr<IKiss> i_jyp_kiss_ruPaul =
-		std::make_shared<IKiss>("JYP kisses RuPaul", AgentID::JYP, AgentID::RuPaul);
+	std::unique_ptr<IKiss> i_jyp_kiss_ruPaul =
+		std::make_unique<IKiss>("JYP kisses RuPaul", AgentID::JYP, AgentID::RuPaul);
 
-	std::shared_ptr<IKill> i_ruPaul_kill_jyp =
-		std::make_shared<IKill>("RuPaul kills JYP", AgentID::RuPaul, AgentID::JYP);
+	std::unique_ptr<IKill> i_ruPaul_kill_jyp =
+		std::make_unique<IKill>("RuPaul kills JYP", AgentID::RuPaul, AgentID::JYP);
 
 };
 
@@ -349,20 +368,20 @@ public:
 	std::unique_ptr<Belief> getBelief(const std::string& key);
 
 	//
-	std::vector<std::shared_ptr<Belief>> setRuPaulBeliefs();
-	std::vector<std::shared_ptr<Belief>> setJYPBeliefs();
-	std::vector<std::shared_ptr<Belief>> setBeliefs(AgentID a);
+	std::vector<std::unique_ptr<Belief>> setRuPaulBeliefs();
+	std::vector<std::unique_ptr<Belief>> setJYPBeliefs();
+	std::vector<std::unique_ptr<Belief>> setBeliefs(AgentID a);
 
-	std::vector<std::shared_ptr<Desire>> setRuPaulDesires();
-	std::vector<std::shared_ptr<Desire>> setJYPDesires();
-	std::vector<std::shared_ptr<Desire>> setDesires(AgentID a);
+	std::vector<std::unique_ptr<Desire>> setRuPaulDesires();
+	std::vector<std::unique_ptr<Desire>> setJYPDesires();
+	std::vector<std::unique_ptr<Desire>> setDesires(AgentID a);
 
-	std::vector<std::shared_ptr<Intention>> setRuPaulIntentions();
-	std::vector<std::shared_ptr<Intention>> setJYPIntentions();
-	std::vector<std::shared_ptr<Intention>> setIntentions(AgentID a);
+	std::vector<std::unique_ptr<Intention>> setRuPaulIntentions();
+	std::vector<std::unique_ptr<Intention>> setJYPIntentions();
+	std::vector<std::unique_ptr<Intention>> setIntentions(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
-	rule getRule(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d);
+	rule getRule(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
-	std::shared_ptr<Intention> getIntention(std::vector<std::shared_ptr<Belief>> b, std::shared_ptr<Desire> d);
+	std::unique_ptr<Intention> getIntention(const std::vector<std::unique_ptr<Belief>>& b, const std::unique_ptr<Desire>& d);
 };

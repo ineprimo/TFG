@@ -73,7 +73,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 	// settea sus intentions iniciales
 	//agent_intentions = d->setIntentions(agentID);
-	agent_intentions = std::vector<std::shared_ptr<Intention>>(); 
+	agent_intentions = std::vector<std::unique_ptr<Intention>>();
 	for (int i = 0; i < agent_intentions.size(); i++) {
 		std::string a = agent_intentions[i]->name;
 		FString b(a.c_str());
@@ -97,7 +97,7 @@ bool UBDI_Agent::runAgentLoop()
 
 	/// ESTO PETA (creo que es por el sharedptr)
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
-	std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
+	std::vector<std::unique_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
 	//checkIntentions(intents);
 
 	/// ESTO PETA (creo que es por el sharedptr)
@@ -132,7 +132,7 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 	manager = m;
 }
 
-bool UBDI_Agent::addIntention(Intention i)
+bool UBDI_Agent::addIntention(Intention* i)
 {
 	if (false) {
 		// llama a la database de intenciones planificadas y busca el tipo
@@ -196,14 +196,14 @@ bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 	return false;
 }
 
-void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions)
+void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions)
 {
 	for (int i = 0; i < new_intentions.size(); i++) {
 		int j = 0;
 
 		// mientras sea distinto y haya
 		while (j<agent_intentions.size() 
-			&& !agent_intentions[j].get()->equal(*agent_intentions[j].get())) {
+			&& !agent_intentions[j].get()->equal(agent_intentions[j].get())) {
 			j++;
 		}
 
@@ -211,7 +211,7 @@ void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_int
 		if (j >= agent_intentions.size()) {
 
 			// mete las acciones si es que existe un plan definido
-			if(addIntention(*new_intentions[i].get()))
+			if(addIntention(new_intentions[i].get()))
 				agent_intentions.push_back(new_intentions[i]);
 
 		}

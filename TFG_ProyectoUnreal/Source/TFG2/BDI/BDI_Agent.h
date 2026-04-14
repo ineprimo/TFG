@@ -70,7 +70,7 @@ public:
 	/// para que se ejecute cuando toque
 	/// </summary>
 	/// <param name="i"></param>
-	bool addIntention(Intention i);
+	bool addIntention(Intention* i);
 
 	/// <summary>
 	/// Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
@@ -129,5 +129,5 @@ public:
 	/// <returns>Devuelve true si existe un belief con ese nombre, de lo contrario devuelve false</returns>
 	bool hasBelief(const std::string& BeliefName) const;
 
-	void checkIntentions(std::vector<std::shared_ptr<Intention>> new_intentions);
+	void checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions);
 };

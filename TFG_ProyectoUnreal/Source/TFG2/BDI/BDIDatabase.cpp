@@ -36,21 +36,21 @@ void BDIDatabase::defineRules() {
 	// kiss especifico no general
 	rule r_kiss = rule{
 		// beliefs
-		{b_d.b_jyp_loves_ruPaul},
+		{b_d.b_jyp_loves_ruPaul->clone()},
 		// desires
-		{d_d.d_jyp_kiss_ruPaul},
+		{d_d.d_jyp_kiss_ruPaul->clone()},
 		// intentions
-		{i_d.i_jyp_kiss_ruPaul}
+		{i_d.i_jyp_kiss_ruPaul->clone()}
 	};
 	world.push_back(r_kiss);
 
 	rule r_kill = rule{
 		// belief
-		{b_d.b_jyp_has_kissed_ruPaul, b_d.b_ruPaul_has_gun, b_d.b_ruPaul_hates_jyp},
+		{b_d.b_jyp_has_kissed_ruPaul->clone(), b_d.b_ruPaul_has_gun->clone(), b_d.b_ruPaul_hates_jyp->clone()},
 		// desire
-		{d_d.d_ruPaul_kill_jyp},
+		{d_d.d_ruPaul_kill_jyp->clone()},
 		// intention
-		{i_d.i_ruPaul_kill_jyp}
+		{i_d.i_ruPaul_kill_jyp->clone()}
 	};
 	world.push_back(r_kill);
 
@@ -155,34 +155,34 @@ std::unique_ptr<Belief> BDIDatabase::getBelief(const std::string& key)
 	return nullptr;
 }
 
-std::vector<std::shared_ptr<Belief>> BDIDatabase::setRuPaulBeliefs()
+std::vector<std::unique_ptr<Belief>> BDIDatabase::setRuPaulBeliefs()
 {
-	std::vector<std::shared_ptr<Belief>> a;
+	std::vector<std::unique_ptr<Belief>> a;
 
-	a.push_back(b_d.b_jyp_has_kissed_ruPaul);
-	a.push_back(b_d.b_ruPaul_hates_jyp);
+	a.push_back(b_d.b_jyp_has_kissed_ruPaul->clone());
+	a.push_back(b_d.b_ruPaul_hates_jyp->clone());
 
 	return a;
 }
 
-std::vector<std::shared_ptr<Belief>> BDIDatabase::setJYPBeliefs()
+std::vector<std::unique_ptr<Belief>> BDIDatabase::setJYPBeliefs()
 {
-	std::vector<std::shared_ptr<Belief>> a;
+	std::vector<std::unique_ptr<Belief>> a;
 
-	a.push_back(b_d.b_jyp_loves_ruPaul);
+	a.push_back(b_d.b_jyp_loves_ruPaul->clone());
 
 	return a;
 }
 
-std::vector<std::shared_ptr<Belief>> BDIDatabase::setBeliefs(AgentID a)
+std::vector<std::unique_ptr<Belief>> BDIDatabase::setBeliefs(AgentID a)
 {
 	switch (a)
 	{
 	case AgentID::No_one:
-		return std::vector<std::shared_ptr<Belief>>();
+		return std::vector<std::unique_ptr<Belief>>();
 		break;
 	case AgentID::Unknown:
-		return std::vector<std::shared_ptr<Belief>>();
+		return std::vector<std::unique_ptr<Belief>>();
 		break;
 	case AgentID::RuPaul:
 		return setRuPaulBeliefs();
@@ -191,39 +191,39 @@ std::vector<std::shared_ptr<Belief>> BDIDatabase::setBeliefs(AgentID a)
 		return setJYPBeliefs();
 		break;
 	default:
-		return std::vector<std::shared_ptr<Belief>>();
+		return std::vector<std::unique_ptr<Belief>>();
 		break;
 	}
 	
 }
 
-std::vector<std::shared_ptr<Desire>> BDIDatabase::setRuPaulDesires()
+std::vector<std::unique_ptr<Desire>> BDIDatabase::setRuPaulDesires()
 {
-	std::vector<std::shared_ptr<Desire>> a;
+	std::vector<std::unique_ptr<Desire>> a;
 
-	a.push_back(d_d.d_ruPaul_kill_jyp);
+	a.push_back(d_d.d_ruPaul_kill_jyp->clone());
 
 	return a;
 }
 
-std::vector<std::shared_ptr<Desire>> BDIDatabase::setJYPDesires()
+std::vector<std::unique_ptr<Desire>> BDIDatabase::setJYPDesires()
 {
-	std::vector<std::shared_ptr<Desire>> a;
+	std::vector<std::unique_ptr<Desire>> a;
 
-	a.push_back(d_d.d_jyp_kiss_ruPaul);
+	a.push_back(d_d.d_jyp_kiss_ruPaul->clone());
 
 	return a;
 }
 
-std::vector<std::shared_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
+std::vector<std::unique_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
 {
 	switch (a)
 	{
 	case AgentID::No_one:
-		return std::vector<std::shared_ptr<Desire>>();
+		return std::vector<std::unique_ptr<Desire>>();
 		break;
 	case AgentID::Unknown:
-		return std::vector<std::shared_ptr<Desire>>();
+		return std::vector<std::unique_ptr<Desire>>();
 		break;
 	case AgentID::RuPaul:
 		return setRuPaulDesires();
@@ -232,39 +232,39 @@ std::vector<std::shared_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
 		return setJYPDesires();
 		break;
 	default:
-		return std::vector<std::shared_ptr<Desire>>();
+		return std::vector<std::unique_ptr<Desire>>();
 		break;
 	}
 
 }
 
-std::vector<std::shared_ptr<Intention>> BDIDatabase::setRuPaulIntentions()
+std::vector<std::unique_ptr<Intention>> BDIDatabase::setRuPaulIntentions()
 {
-	std::vector<std::shared_ptr<Intention>> a;
+	std::vector<std::unique_ptr<Intention>> a;
 
-	a.push_back(i_d.i_ruPaul_kill_jyp);
+	a.push_back(i_d.i_ruPaul_kill_jyp->clone());
 
 	return a;
 }
 
-std::vector<std::shared_ptr<Intention>> BDIDatabase::setJYPIntentions()
+std::vector<std::unique_ptr<Intention>> BDIDatabase::setJYPIntentions()
 {
-	std::vector<std::shared_ptr<Intention>> a;
+	std::vector<std::unique_ptr<Intention>> a;
 
-	a.push_back(i_d.i_jyp_kiss_ruPaul);
+	a.push_back(i_d.i_jyp_kiss_ruPaul->clone());
 
 	return a;
 }
 
-std::vector<std::shared_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
+std::vector<std::unique_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
 {
 	switch (a)
 	{
 	case AgentID::No_one:
-		return std::vector<std::shared_ptr<Intention>>();
+		return std::vector<std::unique_ptr<Intention>>();
 		break;
 	case AgentID::Unknown:
-		return std::vector<std::shared_ptr<Intention>>();
+		return std::vector<std::unique_ptr<Intention>>();
 		break;
 	case AgentID::RuPaul:
 		return setRuPaulIntentions();
@@ -273,13 +273,13 @@ std::vector<std::shared_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
 		return setJYPIntentions();
 		break;
 	default:
-		return std::vector<std::shared_ptr<Intention>>();
+		return std::vector<std::unique_ptr<Intention>>();
 		break;
 	}
 
 }
 
-rule BDIDatabase::getRule(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d)
+rule BDIDatabase::getRule(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d)
 {
 	// busca la norma
 	bool found = false;
@@ -292,12 +292,12 @@ rule BDIDatabase::getRule(std::vector<std::shared_ptr<Belief>> b, std::vector<st
 	if (i < world.size()) return world[i];
 
 	// si no existe devuelve una regla vacia, invalida
-	return rule({}, {}, std::make_shared<Intention>("invalid", AgentID::No_one, AgentID::No_one));
+	return rule({}, {}, std::make_unique<Intention>("invalid", AgentID::No_one, AgentID::No_one));
 }
 
-std::shared_ptr<Intention> BDIDatabase::getIntention(std::vector<std::shared_ptr<Belief>> b, std::shared_ptr<Desire> d)
+std::unique_ptr<Intention> BDIDatabase::getIntention(const std::vector<std::unique_ptr<Belief>>& b, const std::unique_ptr<Desire>& d)
 {
-	std::vector<std::shared_ptr<Desire>> dv;
+	std::vector<std::unique_ptr<Desire>> dv;
 	dv.push_back(d);
 
 	rule r = getRule(b, dv);
