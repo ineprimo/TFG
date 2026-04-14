@@ -86,21 +86,25 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 bool UBDI_Agent::runAgentLoop()
 {
+	// TODO
 	// process/update Beliefs -> se actualizan sus creencias y deseos segun las intenciones ejecutadas?
 	//updateBeliefs();
 
+	// TODO
 	// check intentions/desires -> se replantea las cosas
 	// desires -> de momento los metemos a capon entiendo lolazo
 	// [...]
 
+	/// ESTO PETA (creo que es por el sharedptr)
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
-	//std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
+	std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
 	//checkIntentions(intents);
 
+	/// ESTO PETA (creo que es por el sharedptr)
 	//FString belief = FString(agent_beliefs[0].get()->getName().c_str());
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s, first is %s"), agent_beliefs.size(), *agentName, *belief));
 
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s"), agent_beliefs.size(), *agentName));
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s"), agent_beliefs.size(), *agentName));
 
 	// process intentions if there are any
 	if (Intentions.Num() > 0 && !Intentions.IsEmpty()) {
