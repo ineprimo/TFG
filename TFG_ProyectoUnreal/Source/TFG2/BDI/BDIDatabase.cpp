@@ -23,15 +23,15 @@ void BDIDatabase::defineRules() {
 	// RuPaul le mata
 
 
-	rule r_none = rule{
-		// beliefs
-		{},
-		// desires
-		{},
-		// intentions
-		{}
-	};
-	world.push_back(std::move(r_none));
+	//rule r_none = rule{
+	//	// beliefs
+	//	{},
+	//	// desires
+	//	{},
+	//	// intentions
+	//	{}
+	//};
+	//world.push_back(std::move(r_none));
 
 	// kiss especifico no general
 	rule r_kiss = rule{
@@ -40,7 +40,7 @@ void BDIDatabase::defineRules() {
 		// desires
 		{d_d.d_jyp_kiss_ruPaul.get()},
 		// intentions
-		{i_d.i_jyp_kiss_ruPaul.get()}
+		i_d.i_jyp_kiss_ruPaul.get()
 	};
 	world.push_back(std::move(r_kiss));
 
@@ -50,7 +50,7 @@ void BDIDatabase::defineRules() {
 		// desire
 		{d_d.d_ruPaul_kill_jyp.get()},
 		// intention
-		{i_d.i_ruPaul_kill_jyp.get()}
+		i_d.i_ruPaul_kill_jyp.get()
 	};
 	world.push_back(std::move(r_kill));
 

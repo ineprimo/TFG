@@ -232,11 +232,13 @@ struct rule {
 	rule(const std::vector<Belief*>& b, const std::vector<Desire*>& d, const Intention* i)
 	{
 		for (auto* belief : b) {
-			beliefs.push_back(belief->clone());
+			if (belief != nullptr)
+				beliefs.push_back(belief->clone());
 		}
 
 		for (auto* desire : d) {
-			desires.push_back(desire->clone());
+			if (desire != nullptr)
+				desires.push_back(desire->clone());
 		}
 
 		if (i != nullptr) {
@@ -244,7 +246,25 @@ struct rule {
 		}
 	}
 
-	rule(const rule&);
+	rule(const rule& other)
+	{
+		for (const auto& belief : other.beliefs) {
+			if (belief != nullptr)
+				beliefs.push_back(belief->clone());
+		}
+
+		for (const auto& desire : other.desires) {
+			if (desire != nullptr)
+				desires.push_back(desire->clone());
+		}
+
+		if (other.intention != nullptr) {
+			intention = other.intention->clone();
+		}
+	}
+
+	rule(rule&&) noexcept = default;
+	rule& operator=(rule&&) noexcept = default;
 
 	bool has(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
