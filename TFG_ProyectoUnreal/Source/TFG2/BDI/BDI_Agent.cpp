@@ -94,11 +94,17 @@ bool UBDI_Agent::runAgentLoop()
 	// [...]
 
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
-	std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
-	checkIntentions(intents);
+	//std::vector<std::shared_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
+	//checkIntentions(intents);
+
+	//FString belief = FString(agent_beliefs[0].get()->getName().c_str());
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s, first is %s"), agent_beliefs.size(), *agentName, *belief));
+
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s"), agent_beliefs.size(), *agentName));
 
 	// process intentions if there are any
 	if (Intentions.Num() > 0 && !Intentions.IsEmpty()) {
+
 
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s first intention"), Intentions.begin()->GetDefaultObject()->intentionID));
@@ -124,7 +130,7 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 
 bool UBDI_Agent::addIntention(Intention i)
 {
-	if (true) {
+	if (false) {
 		// llama a la database de intenciones planificadas y busca el tipo
 		//UBDI_Intention* a = manager->getIntention(i);
 		//TSubclassOf<UBDI_Intention> aa = Cast<TSubclassOf<UBDI_Intention>>(a);
@@ -199,7 +205,6 @@ void UBDI_Agent::checkIntentions(std::vector<std::shared_ptr<Intention>> new_int
 
 		// si j ha llegado al final es porque no esta repe, se añade
 		if (j >= agent_intentions.size()) {
-
 
 			// mete las acciones si es que existe un plan definido
 			if(addIntention(*new_intentions[i].get()))

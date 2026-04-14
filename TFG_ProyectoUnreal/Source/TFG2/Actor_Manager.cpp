@@ -60,7 +60,7 @@ void UActor_Manager::setAgents()
 
 std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vector<std::shared_ptr<Belief>> b, std::vector<std::shared_ptr<Desire>> d)
 {
-	std::vector<std::shared_ptr<Intention>> sol;
+	std::vector<std::shared_ptr<Intention>>sol = std::vector<std::shared_ptr<Intention>>();
 
 	// recorre sus deseos y busca las intenciones que cuadren segun las reglas
 	for (int i = 0; i < d.size(); i++) {
@@ -72,13 +72,13 @@ std::vector<std::shared_ptr<Intention>> UActor_Manager::checkIntentions(std::vec
 	return sol;
 }
 
-UBDI_Intention* UActor_Manager::getIntention(Intention i)
+ABDI_Intention* UActor_Manager::getIntention(Intention i)
 {
 	//UObject* obj = DuplicateObject(intentions[(int)i.type], GetOuter());
 	
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
-	UBDI_Intention* intention = GetWorld()->SpawnActor<UBDI_Intention>(
+	ABDI_Intention* intention = GetWorld()->SpawnActor<ABDI_Intention>(
 		intentions[(int)i.type],
 		{0,0,0},
 		{0,0,0}

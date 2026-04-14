@@ -20,7 +20,7 @@ public:
 	UIntentions_Manager();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
-	TArray<TSubclassOf<UBDI_Intention>> intentions;
+	TArray<TSubclassOf<ABDI_Intention>> intentions;
 
 
 protected:

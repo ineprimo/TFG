@@ -7,6 +7,7 @@
 class UBDI_Plan;
 #include "../BDIDatabase.h"
 #include "../BDI_Definitions.h"
+#include "GameFramework/Actor.h"
 
 #include "BDI_Intention.generated.h"
 
@@ -16,12 +17,12 @@ class UBDI_Plan;
  * 
  */
 UCLASS(BlueprintType, Blueprintable)
-class TFG2_API UBDI_Intention : public UObject
+class TFG2_API ABDI_Intention : public AActor
 {
 	GENERATED_BODY()
 public:
-	UBDI_Intention();
-	~UBDI_Intention();
+	ABDI_Intention();
+	~ABDI_Intention();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	FString intentionID;

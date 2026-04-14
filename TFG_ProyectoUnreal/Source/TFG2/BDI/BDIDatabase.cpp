@@ -23,6 +23,40 @@ void BDIDatabase::defineRules() {
 	// RuPaul le mata
 
 
+	rule r_none = rule{
+		// beliefs
+		{},
+		// desires
+		{},
+		// intentions
+		{}
+	};
+	world.push_back(r_none);
+
+	// kiss especifico no general
+	rule r_kiss = rule{
+		// beliefs
+		{b_d.b_jyp_loves_ruPaul},
+		// desires
+		{d_d.d_jyp_kiss_ruPaul},
+		// intentions
+		{i_d.i_jyp_kiss_ruPaul}
+	};
+	world.push_back(r_kiss);
+
+	rule r_kill = rule{
+		// belief
+		{b_d.b_jyp_has_kissed_ruPaul, b_d.b_ruPaul_has_gun, b_d.b_ruPaul_hates_jyp},
+		// desire
+		{d_d.d_ruPaul_kill_jyp},
+		// intention
+		{i_d.i_ruPaul_kill_jyp}
+	};
+	world.push_back(r_kill);
+
+#pragma region deprecated?
+
+
 	// --------------------------------- BELIEFS --------------------------------
 	// ---------------- BELIEF HAS
 	//belief::BHas b_ruPaul_has_gun = {"RuPaul has a gun", agent::Agent::RuPaul, "Gun"};
@@ -100,6 +134,8 @@ void BDIDatabase::defineRules() {
 
 	//world.push_back(r1);
 	//world.push_back(r2);
+
+#pragma endregion
 }
 
 void BDIDatabase::createPlans()

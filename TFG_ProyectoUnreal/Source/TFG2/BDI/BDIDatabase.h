@@ -28,6 +28,8 @@ struct Belief {
 		return b.type == type 
 			&& b.name == name;
 	}
+
+	std::string getName() { return name; }
 };
 
 // ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------

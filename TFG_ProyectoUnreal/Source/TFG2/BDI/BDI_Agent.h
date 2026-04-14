@@ -33,10 +33,10 @@ private:
 	FText agentDialogue;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	TArray<AActor*> Intentions;
+	TArray<AActor*> Intentions = TArray<AActor*>();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	TArray<TSubclassOf<UBDI_Desire>> Desires;
+	TArray<TSubclassOf<UBDI_Desire>> Desires = TArray<TSubclassOf<UBDI_Desire>>();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TSubclassOf<UBDI_DesireBase> DesireBase;
@@ -45,9 +45,9 @@ private:
 	AgentID agentID;
 
 
-	std::vector<std::shared_ptr<Belief>> agent_beliefs;
-	std::vector<std::shared_ptr<Desire>> agent_desires;
-	std::vector<std::shared_ptr<Intention>> agent_intentions;
+	std::vector<std::shared_ptr<Belief>> agent_beliefs = std::vector<std::shared_ptr<Belief>>();
+	std::vector<std::shared_ptr<Desire>> agent_desires = std::vector<std::shared_ptr<Desire>>();
+	std::vector<std::shared_ptr<Intention>> agent_intentions = std::vector<std::shared_ptr<Intention>>();
 
 	UPROPERTY()
 	UActor_Manager* manager;

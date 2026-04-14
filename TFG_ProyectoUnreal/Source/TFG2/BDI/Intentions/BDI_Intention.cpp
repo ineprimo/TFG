@@ -4,24 +4,24 @@
 #include "BDI_Intention.h"
 #include "BDI_Plan.h"
 
-UBDI_Intention::UBDI_Intention()
+ABDI_Intention::ABDI_Intention()
 {
 	
 }
 
-UBDI_Intention::~UBDI_Intention()
+ABDI_Intention::~ABDI_Intention()
 {
 }
 
-void UBDI_Intention::addPlan(UBDI_Plan* p)
+void ABDI_Intention::addPlan(UBDI_Plan* p)
 {
 }
 
-void UBDI_Intention::deletePlan()
+void ABDI_Intention::deletePlan()
 {
 }
 
-bool UBDI_Intention::runPlan()
+bool ABDI_Intention::runPlan()
 {
 	if (plan != nullptr) {
 		// llama al execute del plan

@@ -26,7 +26,7 @@ struct FConnection
 	DesireType_WIP type;
 
 	UPROPERTY(EditAnywhere)
-	TArray<TSubclassOf<UBDI_Intention>> intentions;
+	TArray<TSubclassOf<ABDI_Intention>> intentions;
 
 };
 
