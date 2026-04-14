@@ -226,6 +226,8 @@ struct rule {
 
 	}
 
+	rule(const rule&);
+
 	bool has(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
