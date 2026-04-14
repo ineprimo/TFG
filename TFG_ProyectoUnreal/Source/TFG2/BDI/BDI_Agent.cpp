@@ -180,7 +180,7 @@ void UBDI_Agent::removeBelief(std::string beliefName)
 	if (hasBelief(beliefName))
 	{
 		std::erase_if(agent_beliefs,
-					 [&beliefName](const std::shared_ptr<Belief>& b) {
+					 [&beliefName](const std::unique_ptr<Belief>& b) {
 						 return b->name == beliefName;
 					 });
 	}
@@ -212,7 +212,7 @@ void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_int
 
 			// mete las acciones si es que existe un plan definido
 			if(addIntention(new_intentions[i].get()))
-				agent_intentions.push_back(new_intentions[i]);
+				agent_intentions.push_back(new_intentions[i]->clone());
 
 		}
 	}

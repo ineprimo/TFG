@@ -65,8 +65,7 @@ std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const st
 	// recorre sus deseos y busca las intenciones que cuadren segun las reglas
 	for (int i = 0; i < d.size(); i++) {
 		// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
-		std::unique_ptr<Intention> intent = database->getIntention(b, d[i]->clone());
-		sol.push_back(intent);
+		sol.push_back(database->getIntention(b, d[i]->clone()));
 	}
 
 	return sol;

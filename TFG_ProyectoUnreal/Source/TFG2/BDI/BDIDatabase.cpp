@@ -31,28 +31,28 @@ void BDIDatabase::defineRules() {
 		// intentions
 		{}
 	};
-	world.push_back(r_none);
+	world.push_back(std::move(r_none));
 
 	// kiss especifico no general
 	rule r_kiss = rule{
 		// beliefs
-		{b_d.b_jyp_loves_ruPaul->clone()},
+		{b_d.b_jyp_loves_ruPaul.get()},
 		// desires
-		{d_d.d_jyp_kiss_ruPaul->clone()},
+		{d_d.d_jyp_kiss_ruPaul.get()},
 		// intentions
-		{i_d.i_jyp_kiss_ruPaul->clone()}
+		{i_d.i_jyp_kiss_ruPaul.get()}
 	};
-	world.push_back(r_kiss);
+	world.push_back(std::move(r_kiss));
 
 	rule r_kill = rule{
 		// belief
-		{b_d.b_jyp_has_kissed_ruPaul->clone(), b_d.b_ruPaul_has_gun->clone(), b_d.b_ruPaul_hates_jyp->clone()},
+		{b_d.b_jyp_has_kissed_ruPaul.get(), b_d.b_ruPaul_has_gun.get(), b_d.b_ruPaul_hates_jyp.get()},
 		// desire
-		{d_d.d_ruPaul_kill_jyp->clone()},
+		{d_d.d_ruPaul_kill_jyp.get()},
 		// intention
-		{i_d.i_ruPaul_kill_jyp->clone()}
+		{i_d.i_ruPaul_kill_jyp.get()}
 	};
-	world.push_back(r_kill);
+	world.push_back(std::move(r_kill));
 
 #pragma region deprecated?
 
@@ -292,13 +292,14 @@ rule BDIDatabase::getRule(const std::vector<std::unique_ptr<Belief>>& b, const s
 	if (i < world.size()) return world[i];
 
 	// si no existe devuelve una regla vacia, invalida
-	return rule({}, {}, std::make_unique<Intention>("invalid", AgentID::No_one, AgentID::No_one));
+	auto invalid_intent = std::make_unique<INone>("invalid", AgentID::No_one, AgentID::No_one);
+	return rule({}, {}, invalid_intent.get());
 }
 
 std::unique_ptr<Intention> BDIDatabase::getIntention(const std::vector<std::unique_ptr<Belief>>& b, const std::unique_ptr<Desire>& d)
 {
 	std::vector<std::unique_ptr<Desire>> dv;
-	dv.push_back(d);
+	dv.push_back(d->clone());
 
 	rule r = getRule(b, dv);
 	return r.getIntention();

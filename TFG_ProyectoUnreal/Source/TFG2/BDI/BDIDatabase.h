@@ -25,12 +25,12 @@ struct Belief {
 	BeliefType type;
 	std::string name;
 	
-	bool equal(Belief* b) const {
+	bool equal(const Belief* b) const {
 		return b->type == type 
 			&& b->name == name;
 	}
 
-	std::string getName() { return name; }
+	std::string getName() const { return name; }
 	virtual std::unique_ptr<Belief> clone() const = 0;
 };
 
@@ -116,7 +116,7 @@ struct Desire {
 	DesireType type;
 	std::string name;
 
-	bool equal(Desire* d) const {
+	bool equal(const Desire* d) const {
 		return d->type == type
 			&& d->name == name;
 	}
@@ -162,7 +162,6 @@ struct DKiss : Desire {
 
 struct Intention {
 
-
 	Intention(std::string n, AgentID w, AgentID t) : name(n), who(w), target(t) {
 		type = IntentionType::None;
 	}
@@ -173,8 +172,7 @@ struct Intention {
 	AgentID who;
 	AgentID target;
 
-
-	bool equal(Intention* i) const {
+	bool equal(const Intention* i) const {
 		return i->type == type
 			&& i->name == name;
 	}
@@ -183,6 +181,16 @@ struct Intention {
 };
 
 // ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
+struct INone : Intention {
+	INone(std::string n, AgentID w, AgentID t) : Intention(n, w, t) {
+		type = IntentionType::None;
+	}
+
+	std::unique_ptr<Intention> clone() const override {
+		return std::make_unique<INone>(*this);
+	}
+};
+
 // KILL
 struct IKill : Intention {
 
@@ -221,9 +229,19 @@ struct rule {
 	// intencion
 	std::unique_ptr<Intention> intention;
 
-	rule(std::vector<std::unique_ptr<Belief>> b, std::vector<std::unique_ptr<Desire>> d, std::unique_ptr<Intention> i)
-		: beliefs(b), desires(d), intention(i->clone()) {
+	rule(const std::vector<Belief*>& b, const std::vector<Desire*>& d, const Intention* i)
+	{
+		for (auto* belief : b) {
+			beliefs.push_back(belief->clone());
+		}
 
+		for (auto* desire : d) {
+			desires.push_back(desire->clone());
+		}
+
+		if (i != nullptr) {
+			intention = i->clone();
+		}
 	}
 
 	rule(const rule&);
@@ -352,15 +370,12 @@ public:
 	/// <param name="args">Argumentos de la constructora sin el nombre</param>
 	/// <returns>Belief creado</returns>
 	template <typename T, typename... Args>
-	std::unique_ptr<T> createBelief(const std::string& key, Args&&... args)
+	std::unique_ptr<Belief> createBelief(const std::string& key, Args&&... args)
 	{
 		// Si no existe creamos uno nuevo que usaran mas agentes
-		std::unique_ptr<T> newBelief = std::make_unique<T>(key, std::forward<Args>(args)...);
+		beliefs[key] = std::make_unique<T>(key, std::forward<Args>(args)...);
 
-		// Lo almacenamos en el mapa para la proxima vez
-		beliefs[key] = newBelief;
-
-		return newBelief;
+		return beliefs[key]->clone();
 	}
 	/// <summary>
 	/// Coge un belief dado su nombre

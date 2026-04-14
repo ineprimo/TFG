@@ -113,7 +113,7 @@ public:
 		}
 
 		if (!hasBelief(belief->name)) {
-			agent_beliefs.push_back(belief);
+			agent_beliefs.push_back(std::move(belief));
 			// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
 		}
 	}
