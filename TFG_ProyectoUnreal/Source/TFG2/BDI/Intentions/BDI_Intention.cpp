@@ -28,7 +28,8 @@ bool ABDI_Intention::runPlan()
 		UBDI_Plan* i = plan.GetDefaultObject();
 
 		// if the plan ended
-		if (i->run()) {
+		bool success = i->run();
+		if (success) {
 
 			i->setCurrentTask(0);
 			return true;

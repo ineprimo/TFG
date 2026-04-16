@@ -54,13 +54,14 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 
 void UBDI_Agent::setBDI(BDIDatabase* d)
 {
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
 
 	// settea sus beliefs iniciales
 	agent_beliefs = d->setBeliefs(agentID);
 	for (int i = 0; i < agent_beliefs.size(); i++) {
 		std::string a = agent_beliefs[i]->name;
 		FString b(a.c_str());
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 	}
 
 	// settea sus desires inicilaes
@@ -68,16 +69,21 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	for (int i = 0; i < agent_desires.size(); i++) {
 		std::string a = agent_desires[i]->name;
 		FString b(a.c_str());
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 	}
 
 	// settea sus intentions iniciales
 	//agent_intentions = d->setIntentions(agentID);
-	agent_intentions = std::vector<std::unique_ptr<Intention>>();
+	//agent_intentions = std::vector<std::unique_ptr<Intention>>();
+	agent_intentions = d->setIntentions(agentID);
+	FString omg(std::to_string(agent_intentions.size()).c_str());
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
 	for (int i = 0; i < agent_intentions.size(); i++) {
 		std::string a = agent_intentions[i]->name;
 		FString b(a.c_str());
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+		// mete la intencion definida en el obj de ue5 (para ejecutar los planes minimo)
+		addIntention(agent_intentions[i].get());
 	}
 
 }
@@ -110,11 +116,16 @@ bool UBDI_Agent::runAgentLoop()
 	if (Intentions.Num() > 0 && !Intentions.IsEmpty()) {
 
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s first intention"), Intentions.begin()->GetDefaultObject()->intentionID));
 
-		AActor* i = Intentions[0];
-		bool success = false; //= i->runPlan();
+		ABDI_Intention* i = Intentions[0];
+
+		//std::string msg = i->get;
+		UE_LOG(LogTemp, Warning, TEXT("lol"));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
+		bool success = false;
+		success = i->runPlan();
 
 		if (success) {
 			Intentions.RemoveAt(0);
@@ -134,16 +145,14 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 
 bool UBDI_Agent::addIntention(Intention* i)
 {
-	if (false) {
-		// llama a la database de intenciones planificadas y busca el tipo
-		//UBDI_Intention* a = manager->getIntention(i);
-		//TSubclassOf<UBDI_Intention> aa = Cast<TSubclassOf<UBDI_Intention>>(a);
-		
-		AActor* aa = manager->getIntentionActor(i);
-		Intentions.Push(aa);
+	if (true) {
+		// spawnea el actor con la intencion
+		ABDI_Intention* sol = manager->getIntention(i);
+		Intentions.Push(sol);
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
+
 		return true;
 	}
-
 	// si no lo encuentra no lo añade
 	return false;
 

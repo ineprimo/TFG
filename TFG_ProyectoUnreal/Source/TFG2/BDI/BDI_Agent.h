@@ -33,7 +33,10 @@ private:
 	FText agentDialogue;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	TArray<AActor*> Intentions = TArray<AActor*>();
+	TArray<TSubclassOf<ABDI_Intention>> Intentions_ = TArray<TSubclassOf<ABDI_Intention>>();
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	TArray<ABDI_Intention*> Intentions = TArray<ABDI_Intention*>();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<TSubclassOf<UBDI_Desire>> Desires = TArray<TSubclassOf<UBDI_Desire>>();

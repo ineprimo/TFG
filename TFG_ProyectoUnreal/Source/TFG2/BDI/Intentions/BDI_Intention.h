@@ -33,7 +33,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	IntentionType type;
 
+
 	void addPlan(UBDI_Plan* p);
+
+
 	void deletePlan();
 
 	bool runPlan();
