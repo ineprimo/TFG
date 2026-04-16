@@ -174,7 +174,9 @@ struct Intention {
 
 	bool equal(const Intention* i) const {
 		return i->type == type
-			&& i->name == name;
+			&& i->name == name
+			&& i->who == who
+			&& i->target == target;
 	}
 
 	virtual std::unique_ptr<Intention> clone() const = 0;

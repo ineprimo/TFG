@@ -37,18 +37,6 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, agentName);
-	// ...
-
-
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_beliefs.size()));
-
-	//for (int i = 0; i < agent_intentions.size(); i++) {
-	//	std::string a = agent_intentions[i]->name;
-	//	FString b(a.c_str());
-	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
-	//}
-
 	runAgentLoop();
 }
 
@@ -121,9 +109,8 @@ bool UBDI_Agent::runAgentLoop()
 
 		ABDI_Intention* i = Intentions[0];
 
-		//std::string msg = i->get;
-		UE_LOG(LogTemp, Warning, TEXT("lol"));
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
+			
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
 		bool success = false;
 		success = i->runPlan();
 

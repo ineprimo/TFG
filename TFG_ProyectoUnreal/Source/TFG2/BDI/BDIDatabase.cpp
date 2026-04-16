@@ -242,7 +242,7 @@ std::vector<std::unique_ptr<Intention>> BDIDatabase::setRuPaulIntentions()
 {
 	std::vector<std::unique_ptr<Intention>> a;
 
-	a.push_back(i_d.i_ruPaul_kill_jyp->clone());
+	//a.push_back(i_d.i_ruPaul_kill_jyp->clone());
 
 	return a;
 }
