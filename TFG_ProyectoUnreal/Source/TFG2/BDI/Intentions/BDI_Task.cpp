@@ -21,3 +21,9 @@ void UBDI_Task::setAgents(AActor* w, AActor* t)
 	who = w;
 	target = t;
 }
+
+void UBDI_Task::ThrowUpdateEvent()
+{
+}
+
+

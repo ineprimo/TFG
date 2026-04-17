@@ -49,10 +49,12 @@ public:
 
 	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
+	// mete un evento a la cola
+	void addEvent();
+	
 	//
 	ABDI_Intention* getIntention(Intention* i);
 	AActor* getIntentionActor(Intention* i);
-
 	AActor* getActorByID(AgentID id);
 		
 };

@@ -14,7 +14,7 @@ UBDI_Plan::~UBDI_Plan()
 {
 }
 
-bool UBDI_Plan::run(AActor* who, AActor* target) {
+bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 
 	if (tasks.IsValidIndex(current_task)) {
@@ -32,6 +32,10 @@ bool UBDI_Plan::run(AActor* who, AActor* target) {
 			return true;
 		}
 
+		// llama al evento si es que tiene
+		i->ThrowUpdateEvent();
+
+		// pasa al siguiente task
 		nextTask();
 
 		return false;

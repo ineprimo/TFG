@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "../BDI_Definitions.h"
+#include "../Actor_Manager.h"
 class UBDI_Task;
 
 
@@ -26,7 +27,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<TSubclassOf<UBDI_Task>> tasks;
 
-	bool run(AActor* who, AActor* target);
+	bool run(AActor* who, AActor* target, UActor_Manager* m);
 
 	void nextTask();
 	void cancelPlan();

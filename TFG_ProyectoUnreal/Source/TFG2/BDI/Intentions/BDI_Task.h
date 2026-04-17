@@ -34,5 +34,7 @@ public:
 
 	void setAgents(AActor* w, AActor* t);
 
+	void ThrowUpdateEvent();
+
 
 };

@@ -42,8 +42,6 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 
 void UBDI_Agent::setBDI(BDIDatabase* d)
 {
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
-
 	// settea sus beliefs iniciales
 	agent_beliefs = d->setBeliefs(agentID);
 	for (int i = 0; i < agent_beliefs.size(); i++) {
@@ -61,8 +59,6 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	}
 
 	// settea sus intentions iniciales
-	//agent_intentions = d->setIntentions(agentID);
-	//agent_intentions = std::vector<std::unique_ptr<Intention>>();
 	agent_intentions = d->setIntentions(agentID);
 	FString omg(std::to_string(agent_intentions.size()).c_str());
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
@@ -98,8 +94,6 @@ bool UBDI_Agent::runAgentLoop()
 	//FString belief = FString(agent_beliefs[0].get()->getName().c_str());
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s, first is %s"), agent_beliefs.size(), *agentName, *belief));
 
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s"), agent_beliefs.size(), *agentName));
-
 	// process intentions if there are any
 	if (Intentions.Num() > 0 && !Intentions.IsEmpty()) {
 
@@ -111,15 +105,12 @@ bool UBDI_Agent::runAgentLoop()
 
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
 		bool success = false;
-		success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()));
+		success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()), manager);
 
 		if (success) {
 			Intentions.RemoveAt(0);
 		}
 	}
-
-	// debug
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Agent %s is percieving the world"), *agentName));
 
 	return false;
 }
@@ -131,7 +122,7 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 
 bool UBDI_Agent::addIntention(Intention* i)
 {
-	if (true) {
+	if (i != nullptr) {
 		// spawnea el actor con la intencion
 		ABDI_Intention* sol = manager->getIntention(i);
 		Intentions.Push(sol);
@@ -211,8 +202,5 @@ void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_int
 
 		}
 	}
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agent_intentions.size()));
-
-
 }
 

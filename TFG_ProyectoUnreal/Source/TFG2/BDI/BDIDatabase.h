@@ -306,7 +306,6 @@ struct rule {
 	}
 };
 
-
 struct beliefs_defs {
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
@@ -339,7 +338,6 @@ struct desire_defs {
 
 };
 
-
 struct intentions_defs {
 	//// --------------------------------- INTENTIONS --------------------------------
 	std::unique_ptr<IKiss> i_jyp_kiss_ruPaul =
@@ -350,21 +348,6 @@ struct intentions_defs {
 
 };
 
-
-
-//// ---------------------------------- RULES -----------------------------------
-//// definiendo reglas
-//rule r1 = rule{
-//	{b_jyp_loves_ruPaul},			// si jyp ama a rupaul
-//	{d_jyp_kiss_ruPaul},			// si jyp quiere besar a rupaul
-//	i_jyp_kiss_ruPaul				// 
-//};
-//
-//rule r2 = rule{
-//	{b_ruPaul_has_gun, b_jyp_has_kissed_ruPaul, b_ruPaul_hates_jyp},	// ruPaul tiene una pistola, fue besado por jyp y le odia
-//	{d_ruPaul_kill_jyp},												// rupaul quiere matar a jyp
-//	i_ruPaul_kill_jyp
-//};
 
 
 class TFG2_API BDIDatabase

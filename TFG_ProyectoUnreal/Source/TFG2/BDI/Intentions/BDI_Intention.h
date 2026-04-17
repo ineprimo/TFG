@@ -7,6 +7,7 @@
 class UBDI_Plan;
 #include "../BDIDatabase.h"
 #include "../BDI_Definitions.h"
+#include "../Actor_Manager.h"
 #include "GameFramework/Actor.h"
 
 #include "BDI_Intention.generated.h"
@@ -57,7 +58,7 @@ public:
 
 	void deletePlan();
 
-	bool runPlan(AActor* who, AActor* target);
+	bool runPlan(AActor* who, AActor* target, UActor_Manager* m);
 
 	void setAgents(AgentID w, AgentID t);
 
