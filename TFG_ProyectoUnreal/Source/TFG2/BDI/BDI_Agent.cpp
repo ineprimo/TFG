@@ -109,10 +109,9 @@ bool UBDI_Agent::runAgentLoop()
 
 		ABDI_Intention* i = Intentions[0];
 
-			
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
 		bool success = false;
-		success = i->runPlan();
+		success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()));
 
 		if (success) {
 			Intentions.RemoveAt(0);
@@ -136,7 +135,7 @@ bool UBDI_Agent::addIntention(Intention* i)
 		// spawnea el actor con la intencion
 		ABDI_Intention* sol = manager->getIntention(i);
 		Intentions.Push(sol);
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s to add them"), Intentions.Num(), *agentName));
 
 		return true;
 	}

@@ -12,6 +12,18 @@ class UBDI_Plan;
 #include "BDI_Intention.generated.h"
 
 
+USTRUCT(BlueprintType, Blueprintable)
+struct FBeliefCaused
+{
+	GENERATED_BODY()
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	AgentID who;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	AgentID target;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	BeliefType type;
+};
 
 /**
  * 
@@ -33,11 +45,28 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	IntentionType type;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	TArray<FBeliefCaused> beliefs;
+
+	AgentID whoID;
+	AgentID targetID;
+
 
 	void addPlan(UBDI_Plan* p);
 
 
 	void deletePlan();
 
-	bool runPlan();
+	bool runPlan(AActor* who, AActor* target);
+
+	void setAgents(AgentID w, AgentID t);
+
+	/// <summary>
+	/// devuelve el agente que hace la accion (generalmente será el propio actor)
+	/// </summary>
+	/// <returns></returns>
+	AgentID getWho();
+	AgentID getTarget();
 };
+
+

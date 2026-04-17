@@ -21,14 +21,14 @@ void ABDI_Intention::deletePlan()
 {
 }
 
-bool ABDI_Intention::runPlan()
+bool ABDI_Intention::runPlan(AActor* w, AActor* t)
 {
 	if (plan != nullptr) {
 		// llama al execute del plan
 		UBDI_Plan* i = plan.GetDefaultObject();
 
 		// if the plan ended
-		bool success = i->run();
+		bool success = i->run(w, t);
 		if (success) {
 
 			i->setCurrentTask(0);
@@ -36,4 +36,21 @@ bool ABDI_Intention::runPlan()
 		}
 	}
 	return false;
+}
+
+void ABDI_Intention::setAgents(AgentID w, AgentID t)
+{
+	whoID = w;
+	targetID = t;
+}
+
+
+AgentID ABDI_Intention::getWho()
+{
+	return whoID;
+}
+
+AgentID ABDI_Intention::getTarget()
+{
+	return targetID;
 }

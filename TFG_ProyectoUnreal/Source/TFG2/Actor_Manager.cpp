@@ -73,8 +73,7 @@ std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const st
 
 ABDI_Intention* UActor_Manager::getIntention(Intention* i)
 {
-	//UObject* obj = DuplicateObject(intentions[(int)i.type], GetOuter());
-	
+	// instancia la nueva intencion
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	ABDI_Intention* intention = GetWorld()->SpawnActor<ABDI_Intention>(
@@ -82,10 +81,9 @@ ABDI_Intention* UActor_Manager::getIntention(Intention* i)
 		{0,0,0},
 		{0,0,0}
 		);
-	//UBDI_Intention* intention = GetWorld()->SpawnObject<UBDI_Intention>(intentions[(int)i.type]);
 
-	//UObject* a = StaticDuplicateObject(intentions[(int)i.type], GetOuter());
-	//TSubclassOf<UBDI_Intention>* sol = Cast<TSubclassOf<UBDI_Intention>>(a);
+	// settea los agentes involucrados
+	intention->setAgents(i->who, i->target);
 
 	//return result;
 	return intention;
@@ -107,6 +105,11 @@ AActor* UActor_Manager::getIntentionActor(Intention* i)
 
 	//return result;
 	return intention;
+}
+
+AActor* UActor_Manager::getActorByID(AgentID id)
+{
+	return agents[(int)id - 3];
 }
 
 

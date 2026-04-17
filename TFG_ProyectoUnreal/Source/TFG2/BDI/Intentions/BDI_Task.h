@@ -22,10 +22,17 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool succesful = false;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	AActor* who = nullptr;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	AActor* target = nullptr;
+
 	UFUNCTION(BlueprintImplementableEvent)
 	void ExecTask();
 
 	bool wasSuccesfull();
+
+	void setAgents(AActor* w, AActor* t);
 
 
 };

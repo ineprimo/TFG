@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "../BDI_Definitions.h"
 class UBDI_Task;
 
 
@@ -25,7 +26,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<TSubclassOf<UBDI_Task>> tasks;
 
-	bool run();
+	bool run(AActor* who, AActor* target);
 
 	void nextTask();
 	void cancelPlan();

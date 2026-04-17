@@ -25,7 +25,9 @@ enum class BeliefType: uint8 {
 	Has,
 	Hate,
 	Love,
-	See
+	See,
+	Dead,
+	Kissed
 };
 
 UENUM(BlueprintType)

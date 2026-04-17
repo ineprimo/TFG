@@ -15,3 +15,9 @@ bool UBDI_Task::wasSuccesfull()
 {
 	return succesful;
 }
+
+void UBDI_Task::setAgents(AActor* w, AActor* t)
+{
+	who = w;
+	target = t;
+}

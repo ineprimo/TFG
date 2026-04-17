@@ -14,12 +14,17 @@ UBDI_Plan::~UBDI_Plan()
 {
 }
 
-bool UBDI_Plan::run() {
+bool UBDI_Plan::run(AActor* who, AActor* target) {
 
 
 	if (tasks.IsValidIndex(current_task)) {
-
+		// coge el objeto
 		UBDI_Task* i = tasks[current_task].GetDefaultObject();
+
+		// settea quien y el target
+		i->setAgents(who, target);
+
+		// ejecuta la accion
 		i->ExecTask();
 
 		// si no se ha completado la tarea bien, ha habido un problema, se acaba el plan

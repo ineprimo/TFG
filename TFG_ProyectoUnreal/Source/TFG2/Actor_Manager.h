@@ -7,6 +7,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "BDI/BDI_Definitions.h"
 #include "Actor_Manager.generated.h"
 
 struct Desire;
@@ -51,5 +52,7 @@ public:
 	//
 	ABDI_Intention* getIntention(Intention* i);
 	AActor* getIntentionActor(Intention* i);
+
+	AActor* getActorByID(AgentID id);
 		
 };
