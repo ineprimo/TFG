@@ -31,13 +31,11 @@ public:
 /**
  * 
  */
-UCLASS(BlueprintType, Blueprintable)
-class TFG2_API UBDI_Event : public UObject
+class TFG2_API BDI_Event 
 {
-	GENERATED_BODY()
 public:
-	UBDI_Event();
-	~UBDI_Event();
+	BDI_Event();
+	~BDI_Event();
 
 	std::vector<int> beliefs_updates;
 };

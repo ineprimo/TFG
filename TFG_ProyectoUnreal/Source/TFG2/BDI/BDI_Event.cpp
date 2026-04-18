@@ -3,10 +3,10 @@
 
 #include "BDI/BDI_Event.h"
 
-UBDI_Event::UBDI_Event()
+BDI_Event::BDI_Event()
 {
 }
 
-UBDI_Event::~UBDI_Event()
+BDI_Event::~BDI_Event()
 {
 }
