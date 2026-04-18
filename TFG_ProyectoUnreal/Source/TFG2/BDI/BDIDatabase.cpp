@@ -304,3 +304,11 @@ std::unique_ptr<Intention> BDIDatabase::getIntention(const std::vector<std::uniq
 	rule r = getRule(b, dv);
 	return r.getIntention();
 }
+
+std::unique_ptr<Belief> BDIDatabase::createNewBelief(BeliefType t, std::string id, AgentID who, AgentID target)
+{
+	//std::unique_ptr<Belief> newBelif =
+	//	std::make_unique<Belief>(id, who,target);
+
+	return std::unique_ptr<Belief>();
+}

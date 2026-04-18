@@ -127,5 +127,25 @@ public:
 	/// <returns>Devuelve true si existe un belief con ese nombre, de lo contrario devuelve false</returns>
 	bool hasBelief(const std::string& BeliefName) const;
 
+
 	void checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions);
+
+	
+	/// <summary>
+	/// procesa los eventos
+	/// </summary>
+	void processEvents();
+
+	/// <summary>
+	/// comprueba si este agente esta viendo al indicado
+	/// </summary>
+	/// <param name="id"></param>
+	/// <returns></returns>
+	bool isSeeingAgent(AgentID id);
+
+	/// <summary>
+	/// devuelve todos los beliefs del mismo tipo (arreglable con otra estructura de datos lolazo maximoooooooooooooo)
+	/// </summary>
+	/// <returns></returns>
+	std::vector<Belief*> getBeliefsByType(BeliefType t);
 };

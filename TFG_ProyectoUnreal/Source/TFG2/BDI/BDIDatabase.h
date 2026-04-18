@@ -406,4 +406,7 @@ public:
 	rule getRule(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
 	std::unique_ptr<Intention> getIntention(const std::vector<std::unique_ptr<Belief>>& b, const std::unique_ptr<Desire>& d);
+
+	std::unique_ptr<Belief> createNewBelief(BeliefType t, std::string id, AgentID who, AgentID target);
+
 };

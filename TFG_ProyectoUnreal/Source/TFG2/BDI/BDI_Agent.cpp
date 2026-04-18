@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
-
 #include "BDI_Agent.h"
+#include <vector>
 #include "BDIDatabase.h"
 #include "Perception/AIPerceptionComponent.h"
 #include "../Actor_Manager.h"
@@ -208,4 +208,64 @@ void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_int
 		}
 	}
 }
+
+void UBDI_Agent::processEvents()
+{
+	// recoge el siguiente evento del manager
+	FBDI_UpdateEvent event = manager->getNextEvent();
+
+	// si no es valido sale
+	if (event.beliefTypesToUpdate.IsEmpty()) 
+		return;
+	
+	// si esta viendo al target o al who entonces sigue 
+	if (!(isSeeingAgent(event.who) || isSeeingAgent(event.target)))
+		return;
+	
+	// como les estamos viendo buscamos si tenemos el belief
+	for (int i = 0; i < event.beliefTypesToUpdate.Num(); i++) {
+		BeliefType t = event.beliefTypesToUpdate[0];
+
+		// recoge todos los beliefs del tipo t del evento
+		std::vector<Belief*> b = getBeliefsByType(t);
+
+		for (int j = 0; j < b.size(); j++) {
+
+			// si coinciden los agentes involucrados se crea un nuevo belief igual
+			
+
+
+			// se le mete el belief
+			agent_beliefs.push_back(nullptr);
+		}
+	}
+	
+}
+
+bool UBDI_Agent::isSeeingAgent(AgentID id)
+{
+	// si es el propio agente devuelve true
+	if (id == agentID)
+		return true;
+
+	// id de ver 
+	std::string BeliefName = "i_see_" + std::to_string(static_cast<int>(id));
+
+	return hasBelief(BeliefName);
+}
+
+std::vector<Belief*> UBDI_Agent::getBeliefsByType(BeliefType t)
+{
+	std::vector<Belief*> sol = std::vector<Belief*>();
+
+	// recorre todos los beliefs del agente para encontrar los del mismo tipo
+	for (int i = 0; i < agent_beliefs.size(); i++) {
+		Belief* b = agent_beliefs[i].get();
+		if (b->type == t)
+			sol.push_back(b);
+	}
+
+	return sol;
+}
+
 
