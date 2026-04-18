@@ -71,6 +71,32 @@ std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const st
 	return sol;
 }
 
+void UActor_Manager::addEvent(FBDI_UpdateEvent event)
+{
+	pendingEvents.push(event);
+}
+
+std::queue<FBDI_UpdateEvent> UActor_Manager::getPendingEvents()
+{
+	return pendingEvents;
+}
+
+FBDI_UpdateEvent UActor_Manager::getNextEvent()
+{
+	if (pendingEvents.empty())
+		return FBDI_UpdateEvent();
+
+	agentsForCurrentPendingEvent++;
+	FBDI_UpdateEvent event = pendingEvents.front();
+	
+	// si se le ha dado a todos agentes se reinicia el contador y se quita el evento 
+	if (agentsForCurrentPendingEvent > agents.Num()) {
+		agentsForCurrentPendingEvent = 0;
+		pendingEvents.pop();
+	}
+	return event;
+}
+
 ABDI_Intention* UActor_Manager::getIntention(Intention* i)
 {
 	// instancia la nueva intencion

@@ -40,6 +40,11 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 	runAgentLoop();
 }
 
+AgentID UBDI_Agent::getAgentID()
+{
+	return agentID;
+}
+
 void UBDI_Agent::setBDI(BDIDatabase* d)
 {
 	// settea sus beliefs iniciales
@@ -78,7 +83,7 @@ bool UBDI_Agent::runAgentLoop()
 {
 	// TODO
 	// process/update Beliefs -> se actualizan sus creencias y deseos segun las intenciones ejecutadas?
-	//updateBeliefs();
+	// updateBeliefs();
 
 	// TODO
 	// check intentions/desires -> se replantea las cosas

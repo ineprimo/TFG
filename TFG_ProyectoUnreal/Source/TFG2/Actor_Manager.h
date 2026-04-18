@@ -4,10 +4,12 @@
 
 #include <memory>
 #include <vector>
+#include <queue>
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "BDI/BDI_Definitions.h"
+#include "BDI/BDI_Event.h"
 #include "Actor_Manager.generated.h"
 
 struct Desire;
@@ -34,6 +36,9 @@ private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<TSubclassOf<ABDI_Intention>> intentions;
 
+	std::queue<FBDI_UpdateEvent> pendingEvents;
+	int agentsForCurrentPendingEvent = 0;
+
 	std::unique_ptr<BDIDatabase> database;
 
 protected:
@@ -50,7 +55,9 @@ public:
 	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
 	// mete un evento a la cola
-	void addEvent();
+	void addEvent(FBDI_UpdateEvent event);
+	std::queue<FBDI_UpdateEvent> getPendingEvents();
+	FBDI_UpdateEvent getNextEvent();
 	
 	//
 	ABDI_Intention* getIntention(Intention* i);

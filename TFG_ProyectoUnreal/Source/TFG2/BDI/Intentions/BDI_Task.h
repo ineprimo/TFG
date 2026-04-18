@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 
 //#include "BDI_TaskType.h"
-
+#include "../BDI_Event.h"
 #include "BDI_Task.generated.h"
 
 /**
@@ -27,6 +27,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AActor* target = nullptr;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FBDI_UpdateEvent event;
+
 	UFUNCTION(BlueprintImplementableEvent)
 	void ExecTask();
 
@@ -34,7 +37,7 @@ public:
 
 	void setAgents(AActor* w, AActor* t);
 
-	void ThrowUpdateEvent();
+	FBDI_UpdateEvent ThrowUpdateEvent();
 
 
 };

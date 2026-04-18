@@ -33,7 +33,8 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		}
 
 		// llama al evento si es que tiene
-		i->ThrowUpdateEvent();
+		FBDI_UpdateEvent event = i->ThrowUpdateEvent();
+		m->addEvent(event);
 
 		// pasa al siguiente task
 		nextTask();

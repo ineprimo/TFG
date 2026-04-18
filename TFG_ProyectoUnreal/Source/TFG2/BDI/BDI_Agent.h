@@ -57,6 +57,7 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	AgentID getAgentID();
 	void setBDI(BDIDatabase* d);
 	bool runAgentLoop();
 	void setBDIManager(UActor_Manager* m);
