@@ -241,6 +241,8 @@ void UBDI_Agent::processEvents()
 		// recoge todos los beliefs del tipo t del evento
 		std::vector<Belief*> b = getBeliefsByType(t);
 
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
+
 		for (int j = 0; j < b.size(); j++) {
 
 			// si coinciden los agentes involucrados se crea un nuevo belief igual

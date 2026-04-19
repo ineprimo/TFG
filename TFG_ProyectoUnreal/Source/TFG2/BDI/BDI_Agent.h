@@ -132,8 +132,6 @@ public:
 	bool hasBelief(const std::string& BeliefName) const;
 
 
-	void checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions);
-
 	
 	/// <summary>
 	/// procesa los eventos
