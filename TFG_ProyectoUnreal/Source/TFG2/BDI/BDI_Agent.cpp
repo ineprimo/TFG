@@ -62,7 +62,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	// settea sus beliefs iniciales
 	agent_beliefs = d->setBeliefs(agentID);
 	for (int i = 0; i < agent_beliefs.size(); i++) {
-		std::string a = agent_beliefs[i]->name;
+		std::string a = agent_beliefs[i].name;
 		FString b(a.c_str());
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 	}
@@ -168,7 +168,7 @@ void UBDI_Agent::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
 		// Se ve al otro agente
 		if (Stimulus.WasSuccessfullySensed())
 		{
-			addBelief<BSees>(BeliefName, AgentID::Me, SensedID);
+			addBelief(BeliefName, BeliefType::See, AgentID::Me, SensedID);
 		}
 		// Se pierde de vista
 		else
@@ -182,17 +182,17 @@ void UBDI_Agent::removeBelief(std::string beliefName)
 {
 	if (hasBelief(beliefName))
 	{
-		std::erase_if(agent_beliefs,
+		/*std::erase_if(agent_beliefs,
 					 [&beliefName](const std::unique_ptr<Belief>& b) {
 						 return b->name == beliefName;
-					 });
+					 });*/
 	}
 }
 
 bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 {
 	for (const auto& b : agent_beliefs) {
-		if (b->name == beliefName) {
+		if (b.name == beliefName) {
 			return true;
 		}
 	}
@@ -239,7 +239,7 @@ void UBDI_Agent::processEvents()
 		BeliefType t = event.beliefTypesToUpdate[0];
 
 		// recoge todos los beliefs del tipo t del evento
-		std::vector<Belief*> b = getBeliefsByType(t);
+		std::vector<Belief> b = getBeliefsByType(t);
 
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
 
@@ -250,7 +250,7 @@ void UBDI_Agent::processEvents()
 
 
 			// se le mete el belief
-			agent_beliefs.push_back(nullptr);
+			//agent_beliefs.push_back();
 		}
 	}
 	
@@ -268,14 +268,14 @@ bool UBDI_Agent::isSeeingAgent(AgentID id)
 	return hasBelief(BeliefName);
 }
 
-std::vector<Belief*> UBDI_Agent::getBeliefsByType(BeliefType t)
+std::vector<Belief> UBDI_Agent::getBeliefsByType(BeliefType t)
 {
-	std::vector<Belief*> sol = std::vector<Belief*>();
+	std::vector<Belief> sol = std::vector<Belief>();
 
 	// recorre todos los beliefs del agente para encontrar los del mismo tipo
 	for (int i = 0; i < agent_beliefs.size(); i++) {
-		Belief* b = agent_beliefs[i].get();
-		if (b->type == t)
+		Belief b = agent_beliefs[i];
+		if (b.type == t)
 			sol.push_back(b);
 	}
 
@@ -387,7 +387,7 @@ FString UBDI_Agent::beliefsToText() const
 	FString ContextText = "";
 	for (const auto& belief : agent_beliefs)
 	{
-		ContextText += FString(belief->getName().c_str()) + ". ";
+		ContextText += FString(belief.getName().c_str()) + ". ";
 	}
 	return ContextText;
 }

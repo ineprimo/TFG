@@ -58,15 +58,16 @@ void UActor_Manager::setAgents()
 
 }
 
-std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d)
+std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d)
 {
-	std::vector<std::unique_ptr<Intention>>sol = std::vector<std::unique_ptr<Intention>>();
+	std::vector<std::unique_ptr<Intention>> sol = std::vector<std::unique_ptr<Intention>>();
 
+	// esto hace que pete lol
 	// recorre sus deseos y busca las intenciones que cuadren segun las reglas
-	for (int i = 0; i < d.size(); i++) {
-		// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
-		sol.push_back(database->getIntention(b, d[i]->clone()));
-	}
+	//for (int i = 0; i < d.size(); i++) {
+	//	// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
+	//	sol.push_back(database->getIntention(b, d[i]->clone()));
+	//}
 
 	return sol;
 }

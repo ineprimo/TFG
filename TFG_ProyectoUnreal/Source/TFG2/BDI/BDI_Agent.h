@@ -47,7 +47,7 @@ private:
 	AgentID agentID;
 
 
-	std::vector<std::unique_ptr<Belief>> agent_beliefs = std::vector<std::unique_ptr<Belief>>();
+	std::vector<Belief> agent_beliefs = std::vector<Belief>();
 	std::vector<std::unique_ptr<Desire>> agent_desires = std::vector<std::unique_ptr<Desire>>();
 	std::vector<std::unique_ptr<Intention>> agent_intentions = std::vector<std::unique_ptr<Intention>>();
 
@@ -105,20 +105,21 @@ public:
 	/// <typeparam name="...Args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</typeparam>
 	/// <param name="key">Nombre del belief</param>
 	/// <param name="args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</param>
-	template<typename T, typename... Args>
-	void addBelief(std::string key, Args&&... args)
+	template<typename... Args>
+	void addBelief(std::string key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
 	{
-		std::unique_ptr<Belief> belief = manager->getDatabase()->getBelief(key);
-		if (belief == nullptr)
+		Belief belief = manager->getDatabase()->getBelief(key);
+		if (belief.type != BeliefType::None)
 		{
-			belief = manager->getDatabase()->createBelief<T>(key, std::forward<Args>(args)...);
+			belief = manager->getDatabase()->createBelief(key, ty, w, t, o);
 		}
 
-		if (!hasBelief(belief->name)) {
-			agent_beliefs.push_back(std::move(belief));
+		if (!hasBelief(belief.name)) {
+			agent_beliefs.push_back(belief);
 			// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
 		}
 	}
+	std::unique_ptr<Belief> getNewBelief(BeliefType ty, AgentID w, AgentID t, std::string o);
 	/// <summary>
 	/// Elimina un belief del cerebro, dado su nombre. Si el belief no existe, no hace nada
 	/// </summary>
@@ -149,7 +150,7 @@ public:
 	/// devuelve todos los beliefs del mismo tipo (arreglable con otra estructura de datos lolazo maximoooooooooooooo)
 	/// </summary>
 	/// <returns></returns>
-	std::vector<Belief*> getBeliefsByType(BeliefType t);
+	std::vector<Belief> getBeliefsByType(BeliefType t);
 	/// <summary>
 	/// Pide al llm desires segun los beliefs.\n
 	/// Se conecta al servidor local del llm y ejecuta la llamada rest que le da los deseos a partir de los beliefs parseados
@@ -174,3 +175,5 @@ private:
 	/// <returns>Beliefs en formato de texto</returns>
 	FString beliefsToText() const;
 };
+
+

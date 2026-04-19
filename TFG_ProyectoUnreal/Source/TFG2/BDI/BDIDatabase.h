@@ -17,87 +17,46 @@
 // ----------------------------------------------------- BELIEFS ----------------------------------------------
 
 struct Belief {
-	Belief(std::string n) : name(n){
+	Belief() {
+		name = "invalid";
 		type = BeliefType::None;
+		object = "None";
+		who = AgentID::No_one;
+		target = AgentID::No_one;
+	}
+	Belief(std::string n, BeliefType ty, AgentID w, AgentID t, std::string o) : type(ty), name(n), who(w), target(t), object(o) { }
+	Belief(std::string n, BeliefType ty, AgentID w, AgentID t) : type(ty), name(n), who(w), target(t){
+		object = "None";
+	}
+	Belief(std::string n, BeliefType ty, AgentID w, std::string o) : type(ty), name(n), who(w), object(o) {
+		target = AgentID::No_one;
 	}
 	virtual ~Belief() = default;
 
 	BeliefType type;
 	std::string name;
+	AgentID who;
+	AgentID target;
+
+	std::string object;
 	
-	bool equal(const Belief* b) const {
-		return b->type == type 
-			&& b->name == name;
+	bool equal(const Belief& b) const {
+		if(object == "None")
+			return b.type == type 
+			&& b.name == name 
+			&& b.target == target 
+			&& b.who == who;
+		else
+			return b.type == type
+			&& b.name == name
+			&& b.target == target
+			&& b.object == object;
 	}
 
 	std::string getName() const { return name; }
-	virtual std::unique_ptr<Belief> clone() const = 0;
-};
 
-// ---------------------------------------------------- CUSTOM BELIEFS --------------------------------------------------
-// SEES
-struct BSees : Belief {
-	AgentID observer;
-	AgentID observed;
-
-	BSees(std::string n, AgentID o, AgentID s) : Belief(n), observer(o), observed(s) {
-		type = BeliefType::See;
-	}
-
-	std::unique_ptr<Belief> clone() const override {
-		return std::make_unique<BSees>(*this);
-	}
-};
-// HAS
-struct BHas : Belief {
-	AgentID who;
-	std::string object;
-
-	BHas(std::string n, AgentID w, std::string o) : Belief(n), who(w), object(o){
-		type = BeliefType::Has;
-	}
-
-	std::unique_ptr<Belief> clone() const override {
-		return std::make_unique<BHas>(*this);
-	}
-};
-// LOVE
-struct BLoves : Belief {
-	AgentID lover;
-	AgentID loved;
-
-	BLoves(std::string n, AgentID l, AgentID s) : Belief(n), lover(l), loved(s) {
-		type = BeliefType::Love;
-	}
-
-	std::unique_ptr<Belief> clone() const override {
-		return std::make_unique<BLoves>(*this);
-	}
-};
-// HATE
-struct BHates : Belief {
-	AgentID hater;
-	AgentID hated;
-
-	BHates(std::string n, AgentID l, AgentID s) : Belief(n), hater(l), hated(s) {
-		type = BeliefType::Hate;
-	}
-
-	std::unique_ptr<Belief> clone() const override {
-		return std::make_unique<BHates>(*this);
-	}
-};
-// IS DEAD
-struct BIsDead : Belief {
-	AgentID dead;
-	AgentID killer;
-
-	BIsDead(std::string n, AgentID d, AgentID k) : Belief(n), dead(d), killer(k) {
-		type = BeliefType::Hate;
-	}
-
-	std::unique_ptr<Belief> clone() const override {
-		return std::make_unique<BIsDead>(*this);
+	std::unique_ptr<Belief> clone() const {
+		return std::make_unique<Belief>(*this);
 	}
 };
 
@@ -238,17 +197,17 @@ struct IKiss : Intention {
 // definimos conexiones/reglas
 struct rule {
 	// creencias
-	std::vector<std::unique_ptr<Belief>> beliefs;
+	std::vector<Belief> beliefs;
 	// deseos
 	std::vector<std::unique_ptr<Desire>> desires;
 	// intencion
 	std::unique_ptr<Intention> intention;
 
-	rule(const std::vector<Belief*>& b, const std::vector<Desire*>& d, const Intention* i)
+	rule(const std::vector<Belief>& b, const std::vector<Desire*>& d, const Intention* i)
 	{
-		for (auto* belief : b) {
-			if (belief != nullptr)
-				beliefs.push_back(belief->clone());
+		for (auto belief : b) {
+			if (&belief != nullptr)
+				beliefs.push_back(belief);
 		}
 
 		for (auto* desire : d) {
@@ -263,9 +222,8 @@ struct rule {
 
 	rule(const rule& other)
 	{
-		for (const auto& belief : other.beliefs) {
-			if (belief != nullptr)
-				beliefs.push_back(belief->clone());
+		for (const auto belief : other.beliefs) {
+				beliefs.push_back(belief);
 		}
 
 		for (const auto& desire : other.desires) {
@@ -281,7 +239,7 @@ struct rule {
 	rule(rule&&) noexcept = default;
 	rule& operator=(rule&&) noexcept = default;
 
-	bool has(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d) const {
+	bool has(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
@@ -292,12 +250,12 @@ struct rule {
 		return intention->clone();
 	}
 
-	bool checkBeliefs(const std::vector<std::unique_ptr<Belief>>& b) const {
+	bool checkBeliefs(const std::vector<Belief>& b) const {
 		bool equal = true;
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
 			int i = 0;
-			while (i < b.size() && !beliefs[indx]->equal(b[i].get())) {
+			while (i < b.size() && !beliefs[indx].equal(b[i])) {
 				i++;
 			}
 			if (i > b.size()) equal = false;
@@ -322,23 +280,18 @@ struct rule {
 struct beliefs_defs {
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
-	std::unique_ptr<BHas> b_ruPaul_has_gun =
-		std::make_unique<BHas>("RuPaul has a gun", AgentID::RuPaul, "Gun");
+	Belief b_ruPaul_has_gun = Belief("RuPaul has a gun", BeliefType::Has, AgentID::RuPaul, "Gun");
 
-	std::unique_ptr<BHas> b_jyp_has_kissed_ruPaul =
-		std::make_unique<BHas>("JYP kissed RuPaul", AgentID::RuPaul, "Gun");
+	Belief b_jyp_has_kissed_ruPaul = Belief("JYP kissed RuPaul", BeliefType::Has, AgentID::RuPaul, "Gun");
 
 	// BELIEF LOVES
-	std::unique_ptr<BLoves> b_jyp_loves_ruPaul =
-		std::make_unique<BLoves>("JYP loves RuPaul", AgentID::JYP, AgentID::RuPaul);
+	Belief b_jyp_loves_ruPaul = Belief("JYP loves RuPaul", BeliefType::Love, AgentID::JYP, AgentID::RuPaul);
 
 	// BELIEF HATES
-	std::unique_ptr<BHates> b_ruPaul_hates_jyp =
-		std::make_unique<BHates>("RuPaul hates JYP", AgentID::RuPaul, AgentID::JYP);
+	Belief b_ruPaul_hates_jyp = Belief("RuPaul hates JYP", BeliefType::Hate, AgentID::RuPaul, AgentID::JYP);
 
 	// BELIEF IS DEAD
-	std::unique_ptr<BHates> b_jyp_isDead =
-		std::make_unique<BHates>("RuPaul killed JYP", AgentID::JYP, AgentID::RuPaul);
+	Belief b_jyp_isDead = Belief("RuPaul killed JYP", BeliefType::Dead, AgentID::JYP, AgentID::RuPaul);
 };
 
 struct desire_defs {
@@ -374,7 +327,7 @@ public:
 	desire_defs d_d;
 	intentions_defs i_d;
 
-	std::unordered_map<std::string, std::unique_ptr<Belief>> beliefs;
+	std::unordered_map<std::string, Belief> beliefs;
 
 	void defineRules();
 	void createPlans();
@@ -383,29 +336,25 @@ public:
 	/// Crea un belief dado un nombre y los parametros de la constructora, lo guarda en la base de datos y lo devuelve
 	/// </summary>
 	/// <typeparam name="T">Tipo del belief a crear</typeparam>
-	/// <typeparam name="...Args">Argumentos de la constructora sin el nombre</typeparam>
 	/// <param name="key">Nombre del belief</param>
-	/// <param name="args">Argumentos de la constructora sin el nombre</param>
 	/// <returns>Belief creado</returns>
-	template <typename T, typename... Args>
-	std::unique_ptr<Belief> createBelief(const std::string& key, Args&&... args)
+	Belief createBelief(const std::string& key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
 	{
-		// Si no existe creamos uno nuevo que usaran mas agentes
-		beliefs[key] = std::make_unique<T>(key, std::forward<Args>(args)...);
-
-		return beliefs[key]->clone();
+		Belief newBelief = Belief(key, ty, w, t, o);
+		beliefs[key] = newBelief;
+		return newBelief;
 	}
 	/// <summary>
-	/// Coge un belief dado su nombre
+	/// Coge un belief dado su nombre, si no existe el beliefe devuelve un belief invalido
 	/// </summary>
 	/// <param name="key">Nombre del belief</param>
 	/// <returns>Belief encontrado</returns>
-	std::unique_ptr<Belief> getBelief(const std::string& key);
+	Belief getBelief(const std::string& key);
 
 	//
-	std::vector<std::unique_ptr<Belief>> setRuPaulBeliefs();
-	std::vector<std::unique_ptr<Belief>> setJYPBeliefs();
-	std::vector<std::unique_ptr<Belief>> setBeliefs(AgentID a);
+	std::vector<Belief> setRuPaulBeliefs();
+	std::vector<Belief> setJYPBeliefs();
+	std::vector<Belief> setBeliefs(AgentID a);
 
 	std::vector<std::unique_ptr<Desire>> setRuPaulDesires();
 	std::vector<std::unique_ptr<Desire>> setJYPDesires();
@@ -416,10 +365,7 @@ public:
 	std::vector<std::unique_ptr<Intention>> setIntentions(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
-	rule getRule(const std::vector<std::unique_ptr<Belief>>& b, const std::vector<std::unique_ptr<Desire>>& d);
+	rule getRule(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
-	std::unique_ptr<Intention> getIntention(const std::vector<std::unique_ptr<Belief>>& b, const std::unique_ptr<Desire>& d);
-
-	std::unique_ptr<Belief> createNewBelief(BeliefType t, std::string id, AgentID who, AgentID target);
-
+	std::unique_ptr<Intention> getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d);
 };
