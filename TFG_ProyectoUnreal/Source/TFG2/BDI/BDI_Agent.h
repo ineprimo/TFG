@@ -108,7 +108,7 @@ public:
 	void addBelief(std::string key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
 	{
 		Belief belief = manager->getDatabase()->getBelief(key);
-		if (belief.type != BeliefType::None)
+		if (belief.type == BeliefType::None)
 		{
 			belief = manager->getDatabase()->createBelief(key, ty, w, t, o);
 		}

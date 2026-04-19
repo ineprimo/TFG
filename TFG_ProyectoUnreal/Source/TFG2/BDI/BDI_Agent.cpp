@@ -242,26 +242,21 @@ void UBDI_Agent::processEvents()
 	
 	// como les estamos viendo buscamos si tenemos el belief
 	for (int i = 0; i < event.beliefTypesToUpdate.Num(); i++) {
-		BeliefType t = event.beliefTypesToUpdate[0];
+		BeliefType t = event.beliefTypesToUpdate[i];
 
 		// recoge todos los beliefs del tipo t del evento
-		std::vector<Belief> b = getBeliefsByType(t);
+		//std::vector<Belief> b = getBeliefsByType(t);
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
+		addBelief("whtvr", event.beliefTypesToUpdate[i], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
 
-		for (int j = 0; j < b.size(); j++) {
+		/*bool a = hasBelief("whtvr");
+		if (a)
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("LO TENEMOS")));
+		else
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("no lo tenemos....")));*/
 
-			// mete el belief
-			addBelief("whtvr", event.beliefTypesToUpdate[j], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
 
-			bool a = hasBelief("whtvr");
-			if(a)
-				GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("LO TENEMOS")));
-			else
-				GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("no lo tenemos....")));
-
-			
-		}
 	}
 	
 }
