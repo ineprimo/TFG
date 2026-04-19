@@ -98,30 +98,30 @@ FBDI_UpdateEvent UActor_Manager::getNextEvent()
 	return event;
 }
 
-ABDI_Intention* UActor_Manager::getIntention(Intention* i)
+ABDI_Intention* UActor_Manager::getIntention(Intention i)
 {
 	// instancia la nueva intencion
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	ABDI_Intention* intention = GetWorld()->SpawnActor<ABDI_Intention>(
-		intentions[(int)i->type],
+		intentions[(int)i.type],
 		{0,0,0},
 		{0,0,0}
 		);
 
 	// settea los agentes involucrados
-	intention->setAgents(i->who, i->target);
+	intention->setAgents(i.who, i.target);
 
 	//return result;
 	return intention;
 }
 
-AActor* UActor_Manager::getIntentionActor(Intention* i)
+AActor* UActor_Manager::getIntentionActor(Intention i)
 {
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
 	AActor* intention = GetWorld()->SpawnActor<AActor>(
-		intentions[(int)i->type],
+		intentions[(int)i.type],
 		{ 0,0,0 },
 		{ 0,0,0 }
 	);

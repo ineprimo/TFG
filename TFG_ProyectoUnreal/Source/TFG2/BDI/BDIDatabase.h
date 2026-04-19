@@ -133,64 +133,29 @@ struct DKiss : Desire {
 // ----------------------------------------------------- INTENTIONS ----------------------------------------------
 
 struct Intention {
-
-	Intention(std::string n, AgentID w, AgentID t) : name(n), who(w), target(t) {
+	Intention() {
 		type = IntentionType::None;
+		name = "None";
+		who = AgentID::No_one;
+		target = AgentID::No_one;
+	}
+	Intention(std::string n, IntentionType ty, AgentID w, AgentID t) : name(n), type(ty), who(w), target(t) {
 	}
 	virtual ~Intention() = default;
 
-	IntentionType type;
 	std::string name;
+	IntentionType type;
 	AgentID who;
 	AgentID target;
 
-	bool equal(const Intention* i) const {
-		return i->type == type
-			&& i->name == name
-			&& i->who == who
-			&& i->target == target;
+	bool equal(const Intention& i) const {
+		return i.type == type
+			&& i.name == name
+			&& i.who == who
+			&& i.target == target;
 	}
 
-	virtual std::unique_ptr<Intention> clone() const = 0;
 };
-
-// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
-struct INone : Intention {
-	INone(std::string n, AgentID w, AgentID t) : Intention(n, w, t) {
-		type = IntentionType::None;
-	}
-
-	std::unique_ptr<Intention> clone() const override {
-		return std::make_unique<INone>(*this);
-	}
-};
-
-// KILL
-struct IKill : Intention {
-
-
-	IKill(std::string n, AgentID w, AgentID t) : Intention(n, w, t) {
-		type = IntentionType::Kill;
-	}
-
-	std::unique_ptr<Intention> clone() const override {
-		return std::make_unique<IKill>(*this);
-	}
-};
-
-struct IKiss : Intention {
-
-	IKiss(std::string n, AgentID w, AgentID t) : Intention(n, w, t) {
-		type = IntentionType::Kiss;
-	}
-
-	std::unique_ptr<Intention> clone() const override {
-		return std::make_unique<IKiss>(*this);
-	}
-};
-
-
-
 #pragma endregion
 
 
@@ -201,9 +166,9 @@ struct rule {
 	// deseos
 	std::vector<std::unique_ptr<Desire>> desires;
 	// intencion
-	std::unique_ptr<Intention> intention;
+	Intention intention;
 
-	rule(const std::vector<Belief>& b, const std::vector<Desire*>& d, const Intention* i)
+	rule(const std::vector<Belief>& b, const std::vector<Desire*>& d, const Intention i)
 	{
 		for (auto belief : b) {
 			if (&belief != nullptr)
@@ -215,9 +180,7 @@ struct rule {
 				desires.push_back(desire->clone());
 		}
 
-		if (i != nullptr) {
-			intention = i->clone();
-		}
+		intention = i;
 	}
 
 	rule(const rule& other)
@@ -231,9 +194,7 @@ struct rule {
 				desires.push_back(desire->clone());
 		}
 
-		if (other.intention != nullptr) {
-			intention = other.intention->clone();
-		}
+		intention = other.intention;
 	}
 
 	rule(rule&&) noexcept = default;
@@ -246,8 +207,8 @@ struct rule {
 		return false;
 	}
 
-	std::unique_ptr<Intention> getIntention() const {
-		return intention->clone();
+	Intention getIntention() const {
+		return intention;
 	}
 
 	bool checkBeliefs(const std::vector<Belief>& b) const {
@@ -306,11 +267,9 @@ struct desire_defs {
 
 struct intentions_defs {
 	//// --------------------------------- INTENTIONS --------------------------------
-	std::unique_ptr<IKiss> i_jyp_kiss_ruPaul =
-		std::make_unique<IKiss>("JYP kisses RuPaul", AgentID::JYP, AgentID::RuPaul);
+	Intention i_jyp_kiss_ruPaul = Intention("JYP kisses RuPaul", IntentionType::Kiss, AgentID::JYP, AgentID::RuPaul);
 
-	std::unique_ptr<IKill> i_ruPaul_kill_jyp =
-		std::make_unique<IKill>("RuPaul kills JYP", AgentID::RuPaul, AgentID::JYP);
+	Intention i_ruPaul_kill_jyp = Intention("RuPaul kills JYP", IntentionType::Kill, AgentID::RuPaul, AgentID::JYP);
 
 };
 
@@ -360,12 +319,12 @@ public:
 	std::vector<std::unique_ptr<Desire>> setJYPDesires();
 	std::vector<std::unique_ptr<Desire>> setDesires(AgentID a);
 
-	std::vector<std::unique_ptr<Intention>> setRuPaulIntentions();
-	std::vector<std::unique_ptr<Intention>> setJYPIntentions();
-	std::vector<std::unique_ptr<Intention>> setIntentions(AgentID a);
+	std::vector<Intention> setRuPaulIntentions();
+	std::vector<Intention> setJYPIntentions();
+	std::vector<Intention> setIntentions(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d);
 
-	std::unique_ptr<Intention> getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d);
+	Intention getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d);
 };

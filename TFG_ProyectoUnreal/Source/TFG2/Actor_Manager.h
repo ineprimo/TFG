@@ -60,8 +60,8 @@ public:
 	FBDI_UpdateEvent getNextEvent();
 	
 	//
-	ABDI_Intention* getIntention(Intention* i);
-	AActor* getIntentionActor(Intention* i);
+	ABDI_Intention* getIntention(Intention i);
+	AActor* getIntentionActor(Intention i);
 	AActor* getActorByID(AgentID id);
 		
 };

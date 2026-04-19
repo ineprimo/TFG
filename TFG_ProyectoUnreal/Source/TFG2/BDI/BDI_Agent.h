@@ -49,7 +49,7 @@ private:
 
 	std::vector<Belief> agent_beliefs = std::vector<Belief>();
 	std::vector<std::unique_ptr<Desire>> agent_desires = std::vector<std::unique_ptr<Desire>>();
-	std::vector<std::unique_ptr<Intention>> agent_intentions = std::vector<std::unique_ptr<Intention>>();
+	std::vector<Intention> agent_intentions = std::vector<Intention>();
 
 	UPROPERTY()
 	UActor_Manager* manager;
@@ -72,7 +72,7 @@ public:
 	/// para que se ejecute cuando toque
 	/// </summary>
 	/// <param name="i"></param>
-	bool addIntention(Intention* i);
+	bool addIntention(Intention i);
 
 	/// <summary>
 	/// Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
@@ -157,7 +157,7 @@ public:
 	/// </summary>
 	void requestDesiresFromLLM();
 
-	void checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions);
+	void checkIntentions(std::vector<Intention> new_intentions);
 
 private:
 	/// <summary>

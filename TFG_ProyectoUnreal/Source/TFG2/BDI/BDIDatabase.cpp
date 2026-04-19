@@ -40,7 +40,7 @@ void BDIDatabase::defineRules() {
 		// desires
 		{d_d.d_jyp_kiss_ruPaul.get()},
 		// intentions
-		i_d.i_jyp_kiss_ruPaul.get()
+		i_d.i_jyp_kiss_ruPaul
 	};
 	world.push_back(std::move(r_kiss));
 
@@ -50,7 +50,7 @@ void BDIDatabase::defineRules() {
 		// desire
 		{d_d.d_ruPaul_kill_jyp.get()},
 		// intention
-		i_d.i_ruPaul_kill_jyp.get()
+		i_d.i_ruPaul_kill_jyp
 	};
 	world.push_back(std::move(r_kill));
 
@@ -238,33 +238,33 @@ std::vector<std::unique_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
 
 }
 
-std::vector<std::unique_ptr<Intention>> BDIDatabase::setRuPaulIntentions()
+std::vector<Intention> BDIDatabase::setRuPaulIntentions()
 {
-	std::vector<std::unique_ptr<Intention>> a;
+	std::vector<Intention> a = std::vector<Intention>();
 
-	//a.push_back(i_d.i_ruPaul_kill_jyp->clone());
+	//a.push_back(i_d.i_ruPaul_kill_jyp);
 
 	return a;
 }
 
-std::vector<std::unique_ptr<Intention>> BDIDatabase::setJYPIntentions()
+std::vector<Intention> BDIDatabase::setJYPIntentions()
 {
-	std::vector<std::unique_ptr<Intention>> a;
+	std::vector<Intention> a = std::vector<Intention>();
 
-	a.push_back(i_d.i_jyp_kiss_ruPaul->clone());
+	a.push_back(i_d.i_jyp_kiss_ruPaul);
 
 	return a;
 }
 
-std::vector<std::unique_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
+std::vector<Intention> BDIDatabase::setIntentions(AgentID a)
 {
 	switch (a)
 	{
 	case AgentID::No_one:
-		return std::vector<std::unique_ptr<Intention>>();
+		return std::vector<Intention>();
 		break;
 	case AgentID::Unknown:
-		return std::vector<std::unique_ptr<Intention>>();
+		return std::vector<Intention>();
 		break;
 	case AgentID::RuPaul:
 		return setRuPaulIntentions();
@@ -273,7 +273,7 @@ std::vector<std::unique_ptr<Intention>> BDIDatabase::setIntentions(AgentID a)
 		return setJYPIntentions();
 		break;
 	default:
-		return std::vector<std::unique_ptr<Intention>>();
+		return std::vector<Intention>();
 		break;
 	}
 
@@ -292,11 +292,11 @@ rule BDIDatabase::getRule(const std::vector<Belief>& b, const std::vector<std::u
 	if (i < world.size()) return world[i];
 
 	// si no existe devuelve una regla vacia, invalida
-	auto invalid_intent = std::make_unique<INone>("invalid", AgentID::No_one, AgentID::No_one);
-	return rule({}, {}, invalid_intent.get());
+	auto invalid_intent = Intention("invalid", IntentionType::None, AgentID::No_one, AgentID::No_one);
+	return rule({}, {}, invalid_intent);
 }
 
-std::unique_ptr<Intention> BDIDatabase::getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d)
+Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d)
 {
 	std::vector<std::unique_ptr<Desire>> dv;
 	dv.push_back(d->clone());

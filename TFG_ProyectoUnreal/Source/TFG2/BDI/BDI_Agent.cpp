@@ -78,13 +78,14 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	// settea sus intentions iniciales
 	agent_intentions = d->setIntentions(agentID);
 	FString omg(std::to_string(agent_intentions.size()).c_str());
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("setting initial intentions for %s")), *agentName);
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
 	for (int i = 0; i < agent_intentions.size(); i++) {
-		std::string a = agent_intentions[i]->name;
+		std::string a = agent_intentions[i].name;
 		FString b(a.c_str());
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 		// mete la intencion definida en el obj de ue5 (para ejecutar los planes minimo)
-		addIntention(agent_intentions[i].get());
+		addIntention(agent_intentions[i]);
 	}
 
 }
@@ -137,9 +138,11 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 	manager = m;
 }
 
-bool UBDI_Agent::addIntention(Intention* i)
+bool UBDI_Agent::addIntention(Intention i)
 {
-	if (i != nullptr) {
+	if (i.type != IntentionType::None) {
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, TEXT("huh"));
+
 		// spawnea el actor con la intencion
 		ABDI_Intention* sol = manager->getIntention(i);
 		Intentions.Push(sol);
@@ -147,6 +150,7 @@ bool UBDI_Agent::addIntention(Intention* i)
 
 		return true;
 	}
+
 	// si no lo encuentra no lo a�ade
 	return false;
 
@@ -199,14 +203,14 @@ bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 	return false;
 }
 
-void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions)
+void UBDI_Agent::checkIntentions(std::vector<Intention> new_intentions)
 {
 	for (int i = 0; i < new_intentions.size(); i++) {
 		int j = 0;
 
 		// mientras sea distinto y haya
 		while (j<agent_intentions.size() 
-			&& !agent_intentions[j].get()->equal(agent_intentions[j].get())) {
+			&& !agent_intentions[j].equal(agent_intentions[j])) {
 			j++;
 		}
 
@@ -214,8 +218,8 @@ void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_int
 		if (j >= agent_intentions.size()) {
 
 			// mete las acciones si es que existe un plan definido
-			if(addIntention(new_intentions[i].get()))
-				agent_intentions.push_back(new_intentions[i]->clone());
+			if(addIntention(new_intentions[i]))
+				agent_intentions.push_back(new_intentions[i]);
 
 		}
 	}
