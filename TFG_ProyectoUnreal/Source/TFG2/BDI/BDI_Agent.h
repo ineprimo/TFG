@@ -105,7 +105,6 @@ public:
 	/// <typeparam name="...Args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</typeparam>
 	/// <param name="key">Nombre del belief</param>
 	/// <param name="args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</param>
-	template<typename... Args>
 	void addBelief(std::string key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
 	{
 		Belief belief = manager->getDatabase()->getBelief(key);

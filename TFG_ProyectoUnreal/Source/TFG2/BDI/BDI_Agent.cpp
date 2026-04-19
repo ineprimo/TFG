@@ -103,6 +103,8 @@ bool UBDI_Agent::runAgentLoop()
 	// desires -> de momento los metemos a capon entiendo lolazo
 	// [...]
 
+	processEvents();
+
 	/// ESTO PETA (creo que es por el sharedptr)
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
 	std::vector<std::unique_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
@@ -233,7 +235,7 @@ void UBDI_Agent::processEvents()
 	// si no es valido sale
 	if (event.beliefTypesToUpdate.IsEmpty()) 
 		return;
-	
+
 	// si esta viendo al target o al who entonces sigue 
 	if (!(isSeeingAgent(event.who) || isSeeingAgent(event.target)))
 		return;
@@ -245,16 +247,20 @@ void UBDI_Agent::processEvents()
 		// recoge todos los beliefs del tipo t del evento
 		std::vector<Belief> b = getBeliefsByType(t);
 
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
 
 		for (int j = 0; j < b.size(); j++) {
 
-			// si coinciden los agentes involucrados se crea un nuevo belief igual
+			// mete el belief
+			addBelief("whtvr", event.beliefTypesToUpdate[j], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
+
+			bool a = hasBelief("whtvr");
+			if(a)
+				GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("LO TENEMOS")));
+			else
+				GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("no lo tenemos....")));
+
 			
-
-
-			// se le mete el belief
-			//agent_beliefs.push_back();
 		}
 	}
 	
