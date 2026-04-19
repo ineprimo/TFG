@@ -5,9 +5,14 @@
 #include <string>
 
 #include "CoreMinimal.h"
+
 #include "Components/ActorComponent.h"
+
 #include "../Actor_Manager.h"
 #include "BDI/BDIDatabase.h"
+
+#include "Interfaces/IHttpRequest.h"
+
 #include "BDI_Agent.generated.h"
 
 enum class AgentID : uint8;
@@ -61,7 +66,6 @@ public:
 	void setBDI(BDIDatabase* d);
 	bool runAgentLoop();
 	void setBDIManager(UActor_Manager* m);
-
 
 	/// <summary>
 	/// Busca la intencion que se desee (desde las reglas ya que hay que pasarle el struct de las reglas) y genera un objeto con el plan de la intencion
@@ -127,5 +131,27 @@ public:
 	/// <returns>Devuelve true si existe un belief con ese nombre, de lo contrario devuelve false</returns>
 	bool hasBelief(const std::string& BeliefName) const;
 
+	/// <summary>
+	/// Pide al llm desires segun los beliefs.\n
+	/// Se conecta al servidor local del llm y ejecuta la llamada rest que le da los deseos a partir de los beliefs parseados
+	/// </summary>
+	void requestDesiresFromLLM();
+
 	void checkIntentions(std::vector<std::unique_ptr<Intention>> new_intentions);
+
+private:
+	/// <summary>
+	/// Funcion que parsea los desires que le devuelve el llm y los convierte en objetos de tipo Desire para que el agente los tenga.\n
+	/// Se ejecuta cuando el servidor del llm responde a la peticion de deseos
+	/// </summary>
+	/// <param name="Request">La solicitud HTTP enviada al servidor del llm</param>
+	/// <param name="Response">La respuesta recibida del servidor del llm</param>
+	/// <param name="bWasSuccessful">Indica si la solicitud fue exitosa</param>
+	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, bool bWasSuccessful);
+
+	/// <summary>
+	/// Funcion de apoyo que parsea los beliefs a texto comun
+	/// </summary>
+	/// <returns>Beliefs en formato de texto</returns>
+	FString beliefsToText() const;
 };

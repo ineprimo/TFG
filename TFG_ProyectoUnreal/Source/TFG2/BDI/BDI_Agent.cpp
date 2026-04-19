@@ -2,12 +2,24 @@
 
 
 #include "BDI_Agent.h"
+
 #include "BDIDatabase.h"
-#include "Perception/AIPerceptionComponent.h"
-#include "../Actor_Manager.h"
-#include "Templates/Casts.h"
 #include "Intentions/BDI_Intention.h"
 #include "BDI_Definitions.h"
+#include "../Actor_Manager.h"
+
+#include "Perception/AIPerceptionComponent.h"
+
+#include "Templates/Casts.h"
+#include "UObject/Class.h"
+
+#include "Serialization/JsonSerializer.h"
+#include "Dom/JsonObject.h"
+#include "Dom/JsonValue.h"
+#include "Serialization/JsonWriter.h"
+
+#include "HttpModule.h"
+#include "Interfaces/IHttpResponse.h"
 
 // Sets default values for this component's properties
 UBDI_Agent::UBDI_Agent(): agentID(), manager(nullptr)
@@ -207,5 +219,115 @@ void UBDI_Agent::checkIntentions(std::vector<std::unique_ptr<Intention>> new_int
 
 		}
 	}
+}
+
+void UBDI_Agent::requestDesiresFromLLM()
+{
+	FHttpModule* Http = &FHttpModule::Get();
+	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
+
+	Request->OnProcessRequestComplete().BindUObject(this, &UBDI_Agent::onLLMResponseReceived);
+
+	// Funcion de python que procesa el llm
+	Request->SetURL("http://127.0.0.1:5000/evaluar_deseo");
+	Request->SetVerb("POST");
+	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+
+	TSharedPtr<FJsonObject> JsonPayloadObj = MakeShareable(new FJsonObject());
+
+	JsonPayloadObj->SetStringField(TEXT("beliefs"), beliefsToText()); // Texto comun para el llm
+
+	TArray<TSharedPtr<FJsonValue>> TargetsArray;
+	const UEnum* AgentEnum = StaticEnum<AgentID>();
+	if (AgentEnum)
+	{
+		for (int32 i = 0; i < AgentEnum->NumEnums() - 1; ++i)
+		{
+			FString EnumName = AgentEnum->GetNameStringByIndex(i);
+			TargetsArray.Add(MakeShareable(new FJsonValueString(EnumName)));
+		}
+	}
+	JsonPayloadObj->SetArrayField(TEXT("agents"), TargetsArray); // Lista de agentes para el llm
+
+	// Mandamos los beliefs
+	FString JsonPayloadStr;
+	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&JsonPayloadStr);
+	FJsonSerializer::Serialize(JsonPayloadObj.ToSharedRef(), Writer);
+
+	Request->SetContentAsString(JsonPayloadStr);
+	Request->ProcessRequest();
+}
+
+void UBDI_Agent::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
+{
+	if (!bWasSuccessful || !Response.IsValid())
+	{
+		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
+
+		return;
+	}
+
+
+	TSharedPtr<FJsonObject> JsonObject;
+	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
+
+	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
+	{
+		// LLM devuelve un desire de un tipo
+		FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
+		FString WhoStrg = JsonObject->GetStringField(TEXT("who"));
+		FString TargetStr = JsonObject->GetStringField(TEXT("target"));
+
+		// Sacamos los ids
+		AgentID TargetID = AgentID::Unknown;
+		AgentID WhoID = AgentID::Unknown;
+		const UEnum* AgentEnum = StaticEnum<AgentID>();
+		if (AgentEnum)
+		{
+			int64 TargetValue = AgentEnum->GetValueByNameString(TargetStr);
+			if (TargetValue != INDEX_NONE)
+			{
+				TargetID = static_cast<AgentID>(TargetValue);
+			}
+			int64 WhoValue = AgentEnum->GetValueByNameString(WhoStrg);
+			if (WhoValue != INDEX_NONE)
+			{
+				WhoID = static_cast<AgentID>(WhoValue);
+			}
+		}
+
+		// Parseo
+		if (DesireStr == TEXT("Kill"))
+		{
+			const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStrg, *TargetStr);
+
+			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
+
+			agent_desires.push_back(std::make_unique<DKill>(std::string(TCHAR_TO_UTF8(*DesireNameFString)), WhoID, TargetID));
+		}
+		else if (DesireStr == TEXT("Kiss"))
+		{
+			const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStrg, *TargetStr);
+
+			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
+
+			agent_desires.push_back(std::make_unique<DKiss>(std::string(TCHAR_TO_UTF8(*DesireNameFString)), WhoID, TargetID));
+		}
+		else
+		{
+			const FString DesireNameFString = FString::Printf(TEXT("%s has no specific desire (None)."), *agentName);
+			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, DesireNameFString);
+		}
+	}
+}
+
+FString UBDI_Agent::beliefsToText() const
+{
+	FString ContextText = "";
+	for (const auto& belief : agent_beliefs)
+	{
+		ContextText += FString(belief->getName().c_str()) + ". ";
+	}
+	return ContextText;
 }
 
