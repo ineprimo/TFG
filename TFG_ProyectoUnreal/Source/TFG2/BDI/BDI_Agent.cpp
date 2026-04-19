@@ -244,10 +244,15 @@ void UBDI_Agent::processEvents()
 	for (int i = 0; i < event.beliefTypesToUpdate.Num(); i++) {
 		BeliefType t = event.beliefTypesToUpdate[i];
 
-		// recoge todos los beliefs del tipo t del evento
-		//std::vector<Belief> b = getBeliefsByType(t);
+		std::string tar = "";
+		// separacion de obj y target
+		if (event.target == AgentID::No_one)
+			tar = std::string(TCHAR_TO_UTF8(*event.object));
+		else
+			tar = enum_to_agent(event.target);
 
-		addBelief("whtvr", event.beliefTypesToUpdate[i], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
+		std::string id = enum_to_agent(event.who) + "_" + enum_to_belief(event.beliefTypesToUpdate[i]) + "_" + tar;
+		addBelief(id, event.beliefTypesToUpdate[i], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
 
 		/*bool a = hasBelief("whtvr");
 		if (a)

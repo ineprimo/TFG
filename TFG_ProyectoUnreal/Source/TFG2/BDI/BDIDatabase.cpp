@@ -305,3 +305,4 @@ Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const std::uni
 	return r.getIntention();
 }
 
+

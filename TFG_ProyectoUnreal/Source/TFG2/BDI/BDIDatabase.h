@@ -31,6 +31,21 @@ struct Belief {
 	Belief(std::string n, BeliefType ty, AgentID w, std::string o) : type(ty), name(n), who(w), object(o) {
 		target = AgentID::No_one;
 	}
+	Belief(BeliefType ty, AgentID w, std::string o) : type(ty), who(w), object(o) {
+		std::string sw = enum_to_agent(w);
+		std::string sb = enum_to_belief(ty);
+		name = sw + "_" + sb + "_" + o;
+		target = AgentID::No_one;
+	}
+	Belief(BeliefType ty, AgentID w, AgentID t) : type(ty), who(w), target(t) {
+		std::string sw = enum_to_agent(w);
+		std::string sb = enum_to_belief(ty);
+		std::string st = enum_to_agent(t);
+		name = sw + "_" + sb + "_" + st;
+		object = "None";
+	}
+
+
 	virtual ~Belief() = default;
 
 	BeliefType type;
@@ -155,9 +170,9 @@ struct Intention {
 			&& i.target == target;
 	}
 
+
 };
 #pragma endregion
-
 
 // definimos conexiones/reglas
 struct rule {
@@ -241,18 +256,18 @@ struct rule {
 struct beliefs_defs {
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
-	Belief b_ruPaul_has_gun = Belief("RuPaul has a gun", BeliefType::Has, AgentID::RuPaul, "Gun");
+	Belief b_ruPaul_has_gun = Belief(BeliefType::Has, AgentID::RuPaul, "Gun");
 
-	Belief b_jyp_has_kissed_ruPaul = Belief("JYP kissed RuPaul", BeliefType::Has, AgentID::RuPaul, "Gun");
+	Belief b_jyp_has_kissed_ruPaul = Belief(BeliefType::Has, AgentID::RuPaul, "Gun");
 
 	// BELIEF LOVES
-	Belief b_jyp_loves_ruPaul = Belief("JYP loves RuPaul", BeliefType::Love, AgentID::JYP, AgentID::RuPaul);
+	Belief b_jyp_loves_ruPaul = Belief(BeliefType::Love, AgentID::JYP, AgentID::RuPaul);
 
 	// BELIEF HATES
-	Belief b_ruPaul_hates_jyp = Belief("RuPaul hates JYP", BeliefType::Hate, AgentID::RuPaul, AgentID::JYP);
+	Belief b_ruPaul_hates_jyp = Belief(BeliefType::Hate, AgentID::RuPaul, AgentID::JYP);
 
 	// BELIEF IS DEAD
-	Belief b_jyp_isDead = Belief("RuPaul killed JYP", BeliefType::Dead, AgentID::JYP, AgentID::RuPaul);
+	Belief b_jyp_isDead = Belief(BeliefType::Dead, AgentID::JYP, AgentID::RuPaul);
 };
 
 struct desire_defs {
