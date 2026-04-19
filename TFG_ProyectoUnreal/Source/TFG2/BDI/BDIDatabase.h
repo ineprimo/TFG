@@ -126,6 +126,19 @@ struct Desire {
 
 
 // ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
+struct DNone : Desire {
+	AgentID who;
+	AgentID target;
+
+	DNone(std::string n, AgentID w, AgentID t) : Desire(n), who(w), target(t) {
+		type = DesireType::None;
+	}
+
+	std::unique_ptr<Desire> clone() const override {
+		return std::make_unique<DNone>(*this);
+	}
+};
+
 // KILL
 struct DKill : Desire {
 	AgentID who;

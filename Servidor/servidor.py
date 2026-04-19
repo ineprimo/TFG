@@ -58,6 +58,39 @@ def generar_personaje():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+@app.route('/evaluar_deseo', methods=['POST'])
+def evaluar_deseo():
+    datos_recibidos = request.get_json()
+
+    # Ahora requerimos que Unreal nos pase tanto los beliefs como los targets válidos
+    if not datos_recibidos or 'beliefs' not in datos_recibidos or 'agents' not in datos_recibidos:
+        return jsonify({"error": "Faltan datos"}), 400
+        
+    beliefs_texto = datos_recibidos['beliefs']
+    agentes_validos = datos_recibidos['agents']
+    
+    prompt_bdi = f"You are an AI agent. Your current beliefs are: {beliefs_texto}. Based on these beliefs, what is your main action and who is the target?"
+
+    try:
+        with guidance.user():
+            lm = llm + prompt_bdi
+
+        with guidance.assistant():
+            lm += "{\n"
+            lm += '  "desire-type": "' + select(["Kill", "Kiss", "None"], name="action") + '",\n'
+            lm += '  "who": "' + select(agentes_validos, name="who") + '"\n'
+            lm += '  "target": "' + select(agentes_validos, name="target") + '"\n'
+            lm += "}"
+
+        return jsonify({
+            "desire-type": lm["action"],
+            "who": lm["who"],
+            "target": lm["target"]
+        }), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 # Arrancar el servidor Flask
 if __name__ == '__main__':
     # host='0.0.0.0' permite que se conecten otros equipos de la red local
