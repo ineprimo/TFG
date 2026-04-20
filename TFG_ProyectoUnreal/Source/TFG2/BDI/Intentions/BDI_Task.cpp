@@ -6,6 +6,7 @@
 
 UBDI_Task::UBDI_Task()
 {
+	succesful = false;
 }
 
 UBDI_Task::~UBDI_Task()
@@ -15,6 +16,11 @@ UBDI_Task::~UBDI_Task()
 bool UBDI_Task::wasSuccesfull()
 {
 	return succesful;
+}
+
+bool UBDI_Task::hasEnded()
+{
+	return ended;
 }
 
 bool UBDI_Task::wasCancelled()
@@ -35,6 +41,11 @@ void UBDI_Task::setAgents(AActor* w, AActor* t)
 		event.target = target->GetComponentByClass<UBDI_Agent>()->getAgentID();
 	else
 		event.target = AgentID::No_one;
+}
+
+void UBDI_Task::resetSuccessful()
+{
+	succesful = false;
 }
 
 FBDI_UpdateEvent UBDI_Task::ThrowUpdateEvent()

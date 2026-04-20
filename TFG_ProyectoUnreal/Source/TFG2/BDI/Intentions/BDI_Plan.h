@@ -26,10 +26,12 @@ public:
 	int current_task = -1;		
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<TSubclassOf<UBDI_Task>> tasks;
-
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool ended = false;
-
 	bool next = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool processingTask = false;
 
 	bool run(AActor* who, AActor* target, UActor_Manager* m);
 

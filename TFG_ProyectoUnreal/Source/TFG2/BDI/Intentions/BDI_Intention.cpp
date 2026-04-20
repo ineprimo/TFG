@@ -33,6 +33,12 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 		// if the plan ended
 		bool success = false;
 		success = i->run(w, t, m);
+		if(success)
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("plan was true")));
+		else
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("plan was false")));
+
+
 		if (success) {
 
 			i->setCurrentTask(0);

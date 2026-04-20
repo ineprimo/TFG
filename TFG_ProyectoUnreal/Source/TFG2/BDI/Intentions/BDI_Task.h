@@ -23,6 +23,10 @@ public:
 	bool succesful = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool cancelled = false;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool ended = false;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool started = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AActor* who = nullptr;
@@ -36,9 +40,11 @@ public:
 	void ExecTask();
 
 	bool wasSuccesfull();
+	bool hasEnded();
 	bool wasCancelled();
 
 	void setAgents(AActor* w, AActor* t);
+	void resetSuccessful();
 
 	FBDI_UpdateEvent ThrowUpdateEvent();
 
