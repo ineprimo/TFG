@@ -52,7 +52,7 @@ public:
 	void setAgents();
 	BDIDatabase* getDatabase() const { return database.get(); }
 
-	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d);
+	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d);
 
 	// mete un evento a la cola
 	void addEvent(FBDI_UpdateEvent event);

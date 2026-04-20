@@ -48,7 +48,7 @@ private:
 
 
 	std::vector<Belief> agent_beliefs = std::vector<Belief>();
-	std::vector<std::unique_ptr<Desire>> agent_desires = std::vector<std::unique_ptr<Desire>>();
+	std::vector<Desire> agent_desires = std::vector<Desire>();
 	std::vector<Intention> agent_intentions = std::vector<Intention>();
 
 	UPROPERTY()
@@ -131,7 +131,23 @@ public:
 	/// <returns>Devuelve true si existe un belief con ese nombre, de lo contrario devuelve false</returns>
 	bool hasBelief(const std::string& BeliefName) const;
 
-
+	/// <summary>
+	/// A�ade un belief al cerebro,
+	/// son necesarios los parametros de la constructora del belief
+	/// por si no existe en la base de datos
+	/// </summary>
+	void addDesire(DesireType ty, AgentID w, AgentID t);
+	/// <summary>
+	/// Elimina un desire del cerebro, dado su nombre. Si el desire no existe, no hace nada
+	/// </summary>
+	/// <param name="DesireName">Nombre del desire</param>
+	void removeDesire(const std::string& DesireName);
+	/// <summary>
+	/// Comprueba si existe un desire con el nombre especificado
+	/// </summary>
+	/// <param name="DesireName">Nombre del desire</param>
+	/// <returns>Devuelve true si existe un desire con ese nombre, de lo contrario devuelve false</returns>
+	bool hasDesire(const std::string& DesireName) const;
 	
 	/// <summary>
 	/// procesa los eventos

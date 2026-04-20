@@ -70,7 +70,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 	// settea sus desires inicilaes
 	agent_desires = d->setDesires(agentID);
 	for (int i = 0; i < agent_desires.size(); i++) {
-		std::string a = agent_desires[i]->name;
+		std::string a = agent_desires[i].name;
 		FString b(a.c_str());
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 	}
@@ -199,6 +199,34 @@ bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 {
 	for (const auto& b : agent_beliefs) {
 		if (b.name == beliefName) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
+{
+	Desire desire = manager->getDatabase()->getDesire(enum_to_agent(w) + "_" + enum_to_desire(ty) + "_" + enum_to_agent(t));
+	if (desire.type == DesireType::None)
+	{
+		desire = manager->getDatabase()->createDesire(ty, w, t);
+	}
+
+	if (!hasDesire(desire.name)) {
+		agent_desires.push_back(desire);
+		// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
+	}
+}
+
+void UBDI_Agent::removeDesire(const std::string& DesireName)
+{
+}
+
+bool UBDI_Agent::hasDesire(const std::string& DesireName) const
+{
+	for (const auto& d : agent_desires) {
+		if (d.name == DesireName) {
 			return true;
 		}
 	}
@@ -371,18 +399,16 @@ void UBDI_Agent::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpRespo
 		if (DesireStr == TEXT("Kill"))
 		{
 			const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStrg, *TargetStr);
-
 			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
 
-			agent_desires.push_back(std::make_unique<DKill>(std::string(TCHAR_TO_UTF8(*DesireNameFString)), WhoID, TargetID));
+			addDesire(DesireType::Kill, WhoID, TargetID);
 		}
 		else if (DesireStr == TEXT("Kiss"))
 		{
 			const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStrg, *TargetStr);
-
 			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
 
-			agent_desires.push_back(std::make_unique<DKiss>(std::string(TCHAR_TO_UTF8(*DesireNameFString)), WhoID, TargetID));
+			addDesire(DesireType::Kiss, WhoID, TargetID);
 		}
 		else
 		{

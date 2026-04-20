@@ -38,7 +38,7 @@ void BDIDatabase::defineRules() {
 		// beliefs
 		{b_d.b_jyp_loves_ruPaul},
 		// desires
-		{d_d.d_jyp_kiss_ruPaul.get()},
+		{d_d.d_jyp_kiss_ruPaul},
 		// intentions
 		i_d.i_jyp_kiss_ruPaul
 	};
@@ -48,7 +48,7 @@ void BDIDatabase::defineRules() {
 		// belief
 		{b_d.b_jyp_has_kissed_ruPaul, b_d.b_ruPaul_has_gun, b_d.b_ruPaul_hates_jyp},
 		// desire
-		{d_d.d_ruPaul_kill_jyp.get()},
+		{d_d.d_ruPaul_kill_jyp},
 		// intention
 		i_d.i_ruPaul_kill_jyp
 	};
@@ -155,7 +155,26 @@ Belief BDIDatabase::getBelief(const std::string& key)
 	return Belief();
 }
 
-std::vector<Belief> BDIDatabase::setRuPaulBeliefs()
+Desire BDIDatabase::createDesire(const DesireType ty, const AgentID w, const AgentID t)
+{
+	Desire newDesire = Desire(ty, w, t);
+	desires[newDesire.name] = newDesire;
+	return desires[newDesire.name];
+}
+
+Desire BDIDatabase::getDesire(const std::string& key)
+{
+	auto it = desires.find(key);
+	if (it != desires.end())
+	{
+		// El desire ya existe
+		return it->second;
+	}
+
+	return Desire();
+}
+
+std::vector<Belief> BDIDatabase::setRuPaulBeliefs() const
 {
 	std::vector<Belief> a;
 
@@ -165,7 +184,7 @@ std::vector<Belief> BDIDatabase::setRuPaulBeliefs()
 	return a;
 }
 
-std::vector<Belief> BDIDatabase::setJYPBeliefs()
+std::vector<Belief> BDIDatabase::setJYPBeliefs() const
 {
 	std::vector<Belief> a;
 
@@ -174,7 +193,7 @@ std::vector<Belief> BDIDatabase::setJYPBeliefs()
 	return a;
 }
 
-std::vector<Belief> BDIDatabase::setBeliefs(AgentID a)
+std::vector<Belief> BDIDatabase::setBeliefs(AgentID a) const
 {
 	switch (a)
 	{
@@ -197,33 +216,33 @@ std::vector<Belief> BDIDatabase::setBeliefs(AgentID a)
 	
 }
 
-std::vector<std::unique_ptr<Desire>> BDIDatabase::setRuPaulDesires()
+std::vector<Desire> BDIDatabase::setRuPaulDesires() const
 {
-	std::vector<std::unique_ptr<Desire>> a;
+	std::vector<Desire> a;
 
-	a.push_back(d_d.d_ruPaul_kill_jyp->clone());
+	a.push_back(d_d.d_ruPaul_kill_jyp);
 
 	return a;
 }
 
-std::vector<std::unique_ptr<Desire>> BDIDatabase::setJYPDesires()
+std::vector<Desire> BDIDatabase::setJYPDesires() const
 {
-	std::vector<std::unique_ptr<Desire>> a;
+	std::vector<Desire> a;
 
-	a.push_back(d_d.d_jyp_kiss_ruPaul->clone());
+	a.push_back(d_d.d_jyp_kiss_ruPaul);
 
 	return a;
 }
 
-std::vector<std::unique_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
+std::vector<Desire> BDIDatabase::setDesires(AgentID a) const
 {
 	switch (a)
 	{
 	case AgentID::No_one:
-		return std::vector<std::unique_ptr<Desire>>();
+		return std::vector<Desire>();
 		break;
 	case AgentID::Unknown:
-		return std::vector<std::unique_ptr<Desire>>();
+		return std::vector<Desire>();
 		break;
 	case AgentID::RuPaul:
 		return setRuPaulDesires();
@@ -232,7 +251,7 @@ std::vector<std::unique_ptr<Desire>> BDIDatabase::setDesires(AgentID a)
 		return setJYPDesires();
 		break;
 	default:
-		return std::vector<std::unique_ptr<Desire>>();
+		return std::vector<Desire>();
 		break;
 	}
 
@@ -279,7 +298,7 @@ std::vector<Intention> BDIDatabase::setIntentions(AgentID a)
 
 }
 
-rule BDIDatabase::getRule(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d)
+rule BDIDatabase::getRule(const std::vector<Belief>& b, const std::vector<Desire>& d)
 {
 	// busca la norma
 	bool found = false;
@@ -296,10 +315,10 @@ rule BDIDatabase::getRule(const std::vector<Belief>& b, const std::vector<std::u
 	return rule({}, {}, invalid_intent);
 }
 
-Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d)
+Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const Desire& d)
 {
-	std::vector<std::unique_ptr<Desire>> dv;
-	dv.push_back(d->clone());
+	std::vector<Desire> dv;
+	dv.push_back(d);
 
 	rule r = getRule(b, dv);
 	return r.getIntention();

@@ -58,7 +58,7 @@ void UActor_Manager::setAgents()
 
 }
 
-std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d)
+std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d)
 {
 	std::vector<std::unique_ptr<Intention>> sol = std::vector<std::unique_ptr<Intention>>();
 

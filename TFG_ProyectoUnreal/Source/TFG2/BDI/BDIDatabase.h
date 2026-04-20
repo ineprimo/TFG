@@ -69,10 +69,6 @@ struct Belief {
 	}
 
 	std::string getName() const { return name; }
-
-	std::unique_ptr<Belief> clone() const {
-		return std::make_unique<Belief>(*this);
-	}
 };
 
 #pragma endregion
@@ -82,65 +78,37 @@ struct Belief {
 ///
 
 struct Desire {
-	Desire(std::string n) : name(n) {
-		type = DesireType::None;
+	Desire() :
+		type(DesireType::None),
+		name("None"),
+		who(AgentID::No_one),
+		target(AgentID::No_one)
+	{}
+	Desire(const DesireType d, const AgentID w, const AgentID t) :
+		type(d),
+		who(w), 
+		target(t) 
+	{
+		std::string sd = enum_to_desire(d);
+		std::string sw = enum_to_agent(w);
+		std::string st = enum_to_agent(t);
+
+		name = sw + "_" + sd + "_" + st;
 	}
 	virtual ~Desire() = default;
 
 	DesireType type;
 	std::string name;
-
-	bool equal(const Desire* d) const {
-		return d->type == type
-			&& d->name == name;
-	}
-
-	virtual std::unique_ptr<Desire> clone() const = 0;
-};
-
-
-// ---------------------------------------------------- CUSTOM DESIRES --------------------------------------------------
-struct DNone : Desire {
 	AgentID who;
 	AgentID target;
 
-	DNone(std::string n, AgentID w, AgentID t) : Desire(n), who(w), target(t) {
-		type = DesireType::None;
-	}
-
-	std::unique_ptr<Desire> clone() const override {
-		return std::make_unique<DNone>(*this);
-	}
-};
-
-// KILL
-struct DKill : Desire {
-	AgentID who;
-	AgentID target;
-
-	DKill(std::string n, AgentID w, AgentID t) : Desire(n), who(w), target(t) {
-		type = DesireType::Kill;
-	}
-
-	std::unique_ptr<Desire> clone() const override {
-		return std::make_unique<DKill>(*this);
+	bool equal(const Desire& d) const {
+		return d.type == type
+			&& d.name == name
+			&& d.who == who
+			&& d.target == target;
 	}
 };
-
-// KISS
-struct DKiss : Desire {
-	AgentID who;
-	AgentID target;
-
-	DKiss(std::string n, AgentID w, AgentID t) : Desire(n), who(w), target(t) {
-		type = DesireType::Kiss;
-	}
-
-	std::unique_ptr<Desire> clone() const override {
-		return std::make_unique<DKiss>(*this);
-	}
-};
-
 
 #pragma endregion
 
@@ -179,43 +147,24 @@ struct rule {
 	// creencias
 	std::vector<Belief> beliefs;
 	// deseos
-	std::vector<std::unique_ptr<Desire>> desires;
+	std::vector<Desire> desires;
 	// intencion
 	Intention intention;
 
-	rule(const std::vector<Belief>& b, const std::vector<Desire*>& d, const Intention i)
+	rule(const std::vector<Belief>& b, const std::vector<Desire>& d, const Intention i)
 	{
-		for (auto belief : b) {
-			if (&belief != nullptr)
-				beliefs.push_back(belief);
+		for (const auto belief : b) {
+			beliefs.push_back(belief);
 		}
 
-		for (auto* desire : d) {
-			if (desire != nullptr)
-				desires.push_back(desire->clone());
+		for (const auto desire : d) {
+			desires.push_back(desire);
 		}
 
 		intention = i;
 	}
 
-	rule(const rule& other)
-	{
-		for (const auto belief : other.beliefs) {
-				beliefs.push_back(belief);
-		}
-
-		for (const auto& desire : other.desires) {
-			if (desire != nullptr)
-				desires.push_back(desire->clone());
-		}
-
-		intention = other.intention;
-	}
-
-	rule(rule&&) noexcept = default;
-	rule& operator=(rule&&) noexcept = default;
-
-	bool has(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d) const {
+	bool has(const std::vector<Belief>& b, const std::vector<Desire>& d) const {
 		if (checkBeliefs(b) && checkDesires(d)){ 
 			return true;
 		}
@@ -239,12 +188,12 @@ struct rule {
 		return equal;
 	}
 
-	bool checkDesires(const std::vector<std::unique_ptr<Desire>>& d) const {
+	bool checkDesires(const std::vector<Desire>& d) const {
 		bool equal = true;
 		int indx = 0;
 		while (indx < desires.size() && equal) {
 			int i = 0;
-			while (i < d.size() && !desires[indx]->equal(d[i].get())) {
+			while (i < d.size() && !desires[indx].equal(d[i])) {
 				i++;
 			}
 			if (i > d.size()) equal = false;
@@ -272,11 +221,9 @@ struct beliefs_defs {
 
 struct desire_defs {
 	// --------------------------------- DESIRES ---------------------------------
-	std::unique_ptr<DKiss> d_jyp_kiss_ruPaul =
-		std::make_unique<DKiss>("JYP wants to kiss RuPaul", AgentID::JYP, AgentID::RuPaul);
+	Desire d_jyp_kiss_ruPaul = Desire(DesireType::Kiss, AgentID::JYP, AgentID::RuPaul);
 
-	std::unique_ptr<DKill> d_ruPaul_kill_jyp =
-		std::make_unique<DKill>("RuPaul wants to kill JYP", AgentID::RuPaul, AgentID::JYP);
+	Desire d_ruPaul_kill_jyp = Desire(DesireType::Kill, AgentID::RuPaul, AgentID::JYP);
 
 };
 
@@ -296,16 +243,19 @@ public:
 	BDIDatabase();
 	~BDIDatabase();
 
+private:
 	std::vector<rule> world;
 	beliefs_defs b_d;
 	desire_defs d_d;
 	intentions_defs i_d;
 
 	std::unordered_map<std::string, Belief> beliefs;
+	std::unordered_map<std::string, Desire> desires;
 
 	void defineRules();
 	void createPlans();
 
+public:
 	/// <summary>
 	/// Crea un belief dado un nombre y los parametros de la constructora, lo guarda en la base de datos y lo devuelve
 	/// </summary>
@@ -315,8 +265,8 @@ public:
 	Belief createBelief(const std::string& key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
 	{
 		Belief newBelief = Belief(key, ty, w, t, o);
-		beliefs[key] = newBelief;
-		return newBelief;
+		beliefs[newBelief.name] = newBelief;
+		return beliefs[newBelief.name];
 	}
 	/// <summary>
 	/// Coge un belief dado su nombre, si no existe el beliefe devuelve un belief invalido
@@ -325,21 +275,39 @@ public:
 	/// <returns>Belief encontrado</returns>
 	Belief getBelief(const std::string& key);
 
-	//
-	std::vector<Belief> setRuPaulBeliefs();
-	std::vector<Belief> setJYPBeliefs();
-	std::vector<Belief> setBeliefs(AgentID a);
+	/// <summary>
+	/// Crea un desire dados sus parametros, lo guarda en la base de datos y lo devuelve
+	/// </summary>
+	/// <param name="ty">Tipo del desire</param>
+	/// <param name="w">Primer agente involucrado</param>
+	/// <param name="t">Segundo agente involucrado</param>
+	/// <returns>Desire creado</returns>
+	Desire createDesire(const DesireType ty, const AgentID w, const AgentID t);
 
-	std::vector<std::unique_ptr<Desire>> setRuPaulDesires();
-	std::vector<std::unique_ptr<Desire>> setJYPDesires();
-	std::vector<std::unique_ptr<Desire>> setDesires(AgentID a);
+	/// <summary>
+	/// Coge un desire dado su nombre, si no existe el desire devuelve un desire vacio
+	/// </summary>
+	/// <param name="key">Nombre del desire</param>
+	/// <returns>Desire encontrado</returns>
+	Desire getDesire(const std::string& key);
+
+	std::vector<Belief> setBeliefs(AgentID a) const;
+	std::vector<Desire> setDesires(AgentID a) const;
+	std::vector<Intention> setIntentions(AgentID a);
+	
+private:
+	//
+	std::vector<Belief> setRuPaulBeliefs() const;
+	std::vector<Belief> setJYPBeliefs() const;
+
+	std::vector<Desire> setRuPaulDesires() const;
+	std::vector<Desire> setJYPDesires() const;
 
 	std::vector<Intention> setRuPaulIntentions();
 	std::vector<Intention> setJYPIntentions();
-	std::vector<Intention> setIntentions(AgentID a);
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
-	rule getRule(const std::vector<Belief>& b, const std::vector<std::unique_ptr<Desire>>& d);
+	rule getRule(const std::vector<Belief>& b, const std::vector<Desire>& d);
 
-	Intention getIntention(const std::vector<Belief>& b, const std::unique_ptr<Desire>& d);
+	Intention getIntention(const std::vector<Belief>& b, const Desire& d);
 };
