@@ -43,6 +43,8 @@ public:
 	bool hasEnded();
 	bool wasCancelled();
 
+	void reset();
+
 	void setAgents(AActor* w, AActor* t);
 	void resetSuccessful();
 

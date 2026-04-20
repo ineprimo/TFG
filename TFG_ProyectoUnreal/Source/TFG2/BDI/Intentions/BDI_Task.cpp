@@ -27,6 +27,13 @@ bool UBDI_Task::wasCancelled()
 {
 	return cancelled;
 }
+void UBDI_Task::reset()
+{
+	succesful = false;
+	cancelled = false;
+	ended = false;
+	started = false;
+}
 
 void UBDI_Task::setAgents(AActor* w, AActor* t)
 {

@@ -34,10 +34,10 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 	i->ExecTask();
 
 	if (i->wasCancelled()) {
-		ended = true;
 
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("task cancelada")));
-
+		
+		i->reset();
 		return true;
 	}
 		
@@ -56,7 +56,7 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		else {
 			ended = true;
 			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("nos hemos quedado sin tasks")));
-
+			i->reset();
 			return true;
 
 		}
@@ -64,53 +64,6 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 	return false;
 
-
-	//if(next)
-	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("NEXT IS TRUE")));
-	//else
-	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("bruh")));
-
-
-	//if (tasks.IsValidIndex(current_task)) {
-	//	// coge el objeto
-	//	UBDI_Task* i = tasks[current_task].GetDefaultObject();
-
-	//	// si esta en proceso salta
-	//	if (i->started && !i->ended)
-	//		return false;
-
-	//	// settea quien y el target
-	//	i->setAgents(who, target);
-	//	i->resetSuccessful();
-	//	next = false;
-	//	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO, %d"), tasks.Num()));
-
-	//	// ejecuta la accion
-	//	i->ExecTask();
-
-	//	// si no se ha completado la tarea bien, ha habido un problema, se acaba el plan
-	//	if (i->wasCancelled()) {
-	//		return true;
-	//	}
-	//	if(!i->succesful)
-	//		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
-
-	//	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
-	//	if (i->wasSuccesfull()) {
-	//		// pasa al siguiente task
-	//		nextTask();
-
-	//		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("Ha entrado en successful")));
-
-	//		// llama al evento si es que tiene
-	//		FBDI_UpdateEvent event = i->ThrowUpdateEvent();
-	//		m->addEvent(event);
-
-	//		if (current_task >= tasks.Num())
-	//			return true;
-	//	}
-	//}
-	//return false;
 }
 
 void UBDI_Plan::nextTask()
