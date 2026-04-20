@@ -104,7 +104,8 @@ struct Intention {
 		who = AgentID::No_one;
 		target = AgentID::No_one;
 	}
-	Intention(std::string n, IntentionType ty, AgentID w, AgentID t) : name(n), type(ty), who(w), target(t) {
+	Intention(IntentionType ty, AgentID w, AgentID t) : type(ty), who(w), target(t) {
+		name = build_intention_name(ty, w, t);
 	}
 	virtual ~Intention() = default;
 
@@ -211,9 +212,11 @@ struct desire_defs {
 
 struct intentions_defs {
 	//// --------------------------------- INTENTIONS --------------------------------
-	Intention i_jyp_kiss_ruPaul = Intention("JYP kisses RuPaul", IntentionType::Kiss, AgentID::JYP, AgentID::RuPaul);
+	Intention i_jyp_kiss_ruPaul = Intention(IntentionType::Kiss, AgentID::JYP, AgentID::RuPaul);
 
-	Intention i_ruPaul_kill_jyp = Intention("RuPaul kills JYP", IntentionType::Kill, AgentID::RuPaul, AgentID::JYP);
+	Intention i_jyp_dances = Intention(IntentionType::Dance, AgentID::JYP, AgentID::RuPaul);
+
+	Intention i_ruPaul_kill_jyp = Intention(IntentionType::Kill, AgentID::RuPaul, AgentID::JYP);
 
 };
 

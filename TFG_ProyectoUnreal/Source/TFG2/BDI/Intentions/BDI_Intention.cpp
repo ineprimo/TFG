@@ -23,12 +23,16 @@ void ABDI_Intention::deletePlan()
 
 bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 {
+	if (w == nullptr)
+		return false;
+
 	if (plan != nullptr) {
 		// llama al execute del plan
 		UBDI_Plan* i = plan.GetDefaultObject();
 
 		// if the plan ended
-		bool success = i->run(w, t, m);
+		bool success = false;
+		success = i->run(w, t, m);
 		if (success) {
 
 			i->setCurrentTask(0);

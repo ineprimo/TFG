@@ -21,8 +21,15 @@ void UBDI_Task::setAgents(AActor* w, AActor* t)
 {
 	who = w;
 	target = t;
-	event.who = who->GetComponentByClass<UBDI_Agent>()->getAgentID();
-	event.target = target->GetComponentByClass<UBDI_Agent>()->getAgentID();
+	if (w != nullptr)
+		event.who = who->GetComponentByClass<UBDI_Agent>()->getAgentID();
+	else
+		event.who = AgentID::No_one;
+
+	if (t != nullptr)
+		event.target = target->GetComponentByClass<UBDI_Agent>()->getAgentID();
+	else
+		event.target = AgentID::No_one;
 }
 
 FBDI_UpdateEvent UBDI_Task::ThrowUpdateEvent()

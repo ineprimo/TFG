@@ -89,7 +89,8 @@ UENUM(BlueprintType)
 enum class IntentionType : uint8 {
 	None,
 	Kiss,
-	Kill
+	Kill,
+	Dance
 };
 
 static std::string enum_to_intention(const IntentionType& a) {
@@ -97,9 +98,15 @@ static std::string enum_to_intention(const IntentionType& a) {
 	case IntentionType::None: return "None";
 	case IntentionType::Kiss: return "Kiss";
 	case IntentionType::Kill: return "Kill";
+	case IntentionType::Dance: return "Dance";
 	}
 	return "None";
 };
+
+static std::string build_intention_name(IntentionType type, AgentID who, AgentID target)
+{
+	return enum_to_agent(who) + "_" + enum_to_intention(type) + "_" + enum_to_agent(target);
+}
 
 struct ids {
 	std::vector<std::string> beliefs_id = {

@@ -270,7 +270,9 @@ std::vector<Intention> BDIDatabase::setJYPIntentions()
 {
 	std::vector<Intention> a = std::vector<Intention>();
 
+	
 	a.push_back(i_d.i_jyp_kiss_ruPaul);
+	a.push_back(i_d.i_jyp_dances);
 
 	return a;
 }
@@ -310,8 +312,8 @@ rule BDIDatabase::getRule(const std::vector<Belief>& b, const std::vector<Desire
 
 	if (i < world.size()) return world[i];
 
-	// si no existe devuelve una regla vacia, invalida
-	auto invalid_intent = Intention("invalid", IntentionType::None, AgentID::No_one, AgentID::No_one);
+	// si no existe devuelve una regla vacia, invalidad
+	auto invalid_intent = Intention(IntentionType::None, AgentID::No_one, AgentID::No_one);
 	return rule({}, {}, invalid_intent);
 }
 

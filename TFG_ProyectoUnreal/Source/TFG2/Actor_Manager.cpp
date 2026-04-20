@@ -136,6 +136,8 @@ AActor* UActor_Manager::getIntentionActor(Intention i)
 
 AActor* UActor_Manager::getActorByID(AgentID id)
 {
+	if (id == AgentID::No_one || id == AgentID::Unknown || id == AgentID::Me)
+		return nullptr;
 	return agents[(int)id - 3];
 }
 
