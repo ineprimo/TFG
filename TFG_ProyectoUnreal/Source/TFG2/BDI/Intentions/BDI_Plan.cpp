@@ -16,6 +16,8 @@ UBDI_Plan::~UBDI_Plan()
 
 bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current task %d"), current_task));
+
 	if (tasks.IsValidIndex(current_task)) {
 		// coge el objeto
 		UBDI_Task* i = tasks[current_task].GetDefaultObject();
@@ -23,27 +25,27 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		// settea quien y el target
 		i->setAgents(who, target);
 
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO, %d"), tasks.Num()));
+
 		// ejecuta la accion
 		i->ExecTask();
 
 		// si no se ha completado la tarea bien, ha habido un problema, se acaba el plan
 		if (i->wasCancelled()) {
-			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
 			return true;
 		}
 
-		// pasa al siguiente task
-		nextTask();
-
-		// llama al evento si es que tiene
-		FBDI_UpdateEvent event = i->ThrowUpdateEvent();
-		m->addEvent(event);
 
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
-
-
 		if (i->wasSuccesfull()) {
-			return true;
+			// pasa al siguiente task
+			nextTask();
+
+			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
+
+			// llama al evento si es que tiene
+			FBDI_UpdateEvent event = i->ThrowUpdateEvent();
+			m->addEvent(event);
 		}
 
 		return false;
@@ -54,6 +56,9 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 void UBDI_Plan::nextTask()
 {
 	current_task++;
+
+	if (current_task >= tasks.Num())
+		ended = true;
 }
 
 void UBDI_Plan::cancelPlan()

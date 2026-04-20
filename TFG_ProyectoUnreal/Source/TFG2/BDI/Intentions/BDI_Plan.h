@@ -27,6 +27,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<TSubclassOf<UBDI_Task>> tasks;
 
+	bool ended = false;
+
+	bool next = true;
+
 	bool run(AActor* who, AActor* target, UActor_Manager* m);
 
 	void nextTask();

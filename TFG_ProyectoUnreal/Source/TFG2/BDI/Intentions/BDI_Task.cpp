@@ -39,8 +39,6 @@ void UBDI_Task::setAgents(AActor* w, AActor* t)
 
 FBDI_UpdateEvent UBDI_Task::ThrowUpdateEvent()
 {
-	
-
 	return event;
 }
 

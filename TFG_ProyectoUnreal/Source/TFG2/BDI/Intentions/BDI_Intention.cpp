@@ -36,7 +36,9 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 		if (success) {
 
 			i->setCurrentTask(0);
-			return true;
+
+			if(i->ended)
+				return true;
 		}
 	}
 	return false;
