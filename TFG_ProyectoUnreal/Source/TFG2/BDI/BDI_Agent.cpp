@@ -151,6 +151,7 @@ bool UBDI_Agent::addIntention(Intention i)
 	if (i.type != IntentionType::None) {
 		// spawnea el actor con la intencion
 		ABDI_Intention* sol = manager->getIntention(i);
+		sol->reset();
 		Intentions.Push(sol);
 		return true;
 	}

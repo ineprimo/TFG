@@ -133,12 +133,7 @@ AActor* UActor_Manager::getIntentionActor(Intention i)
 		{ 0,0,0 },
 		{ 0,0,0 }
 	);
-	//UBDI_Intention* intention = GetWorld()->SpawnObject<UBDI_Intention>(intentions[(int)i.type]);
-
-	//UObject* a = StaticDuplicateObject(intentions[(int)i.type], GetOuter());
-	//TSubclassOf<UBDI_Intention>* sol = Cast<TSubclassOf<UBDI_Intention>>(a);
-
-	//return result;
+	
 	return intention;
 }
 
