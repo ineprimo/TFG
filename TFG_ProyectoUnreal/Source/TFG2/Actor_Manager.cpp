@@ -3,6 +3,7 @@
 
 #include "Actor_Manager.h"
 #include "BDI/BDI_Agent.h"
+#include "Engine/Engine.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/GameStateBase.h"
 #include "BDI/BDIDatabase.h"
@@ -27,8 +28,9 @@ void UActor_Manager::BeginPlay()
 
 	database = std::make_unique<BDIDatabase>();
 
-
 	setAgents();
+	resetIntentions();
+
 }
 
 
@@ -55,6 +57,14 @@ void UActor_Manager::setAgents()
 		a->setBDI(database.get());
 	}
 
+}
+
+void UActor_Manager::resetIntentions()
+{
+	for (int i = 0; i < intentions.Num(); i++)
+	{
+		intentions[i].GetDefaultObject()->reset();
+	}
 }
 
 std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d)
@@ -107,7 +117,6 @@ ABDI_Intention* UActor_Manager::getIntention(Intention i)
 		{0,0,0},
 		{0,0,0}
 		);
-
 	// settea los agentes involucrados
 	intention->setAgents(i.who, i.target);
 

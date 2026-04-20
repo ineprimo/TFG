@@ -14,12 +14,12 @@ class UBDI_Task;
  * 
  */
 UCLASS(Blueprintable)
-class TFG2_API UBDI_Plan : public UObject
+class TFG2_API ABDI_Plan : public AActor
 {
 	GENERATED_BODY()
 public:
-	UBDI_Plan();
-	~UBDI_Plan();
+	ABDI_Plan();
+	~ABDI_Plan();
 
 	// index de la tarea siendo ejecutada, si es -1 no se esta ejecutando nada
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -33,10 +33,14 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool processingTask = false;
 
+
+
 	bool run(AActor* who, AActor* target, UActor_Manager* m);
 
 	void nextTask();
 	void cancelPlan();
 	bool planEnded();
 	void setCurrentTask(int i);
+
+	void reset();
 };

@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 
-class UBDI_Plan;
+class ABDI_Plan;
 #include "../BDIDatabase.h"
 #include "../BDI_Definitions.h"
 #include "../Actor_Manager.h"
@@ -41,7 +41,7 @@ public:
 	FString intentionID;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
-	TSubclassOf<UBDI_Plan> plan;
+	TSubclassOf<ABDI_Plan> plan;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	IntentionType type;
@@ -53,7 +53,7 @@ public:
 	AgentID targetID;
 
 
-	void addPlan(UBDI_Plan* p);
+	void addPlan(ABDI_Plan* p);
 
 
 	void deletePlan();
@@ -61,6 +61,7 @@ public:
 	bool runPlan(AActor* who, AActor* target, UActor_Manager* m);
 
 	void setAgents(AgentID w, AgentID t);
+	void reset();
 
 	/// <summary>
 	/// devuelve el agente que hace la accion (generalmente será el propio actor)

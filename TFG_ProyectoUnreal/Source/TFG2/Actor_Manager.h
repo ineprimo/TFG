@@ -50,6 +50,7 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
 	void setAgents();
+	void resetIntentions();
 	BDIDatabase* getDatabase() const { return database.get(); }
 
 	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d);
