@@ -24,29 +24,14 @@ struct Belief {
 		who = AgentID::No_one;
 		target = AgentID::No_one;
 	}
-	Belief(std::string n, BeliefType ty, AgentID w, AgentID t, std::string o) : type(ty), name(n), who(w), target(t), object(o) { }
-	Belief(std::string n, BeliefType ty, AgentID w, AgentID t) : type(ty), name(n), who(w), target(t){
-		object = "None";
-	}
-	Belief(std::string n, BeliefType ty, AgentID w, std::string o) : type(ty), name(n), who(w), object(o) {
-		target = AgentID::No_one;
-	}
 	Belief(BeliefType ty, AgentID w, std::string o) : type(ty), who(w), object(o) {
-		std::string sw = enum_to_agent(w);
-		std::string sb = enum_to_belief(ty);
-		name = sw + "_" + sb + "_" + o;
+		name = build_belief_name(ty, w, o);
 		target = AgentID::No_one;
 	}
 	Belief(BeliefType ty, AgentID w, AgentID t) : type(ty), who(w), target(t) {
-		std::string sw = enum_to_agent(w);
-		std::string sb = enum_to_belief(ty);
-		std::string st = enum_to_agent(t);
-		name = sw + "_" + sb + "_" + st;
+		name = build_belief_name(ty, w, t);
 		object = "None";
 	}
-
-
-	virtual ~Belief() = default;
 
 	BeliefType type;
 	std::string name;
@@ -67,8 +52,6 @@ struct Belief {
 			&& b.target == target
 			&& b.object == object;
 	}
-
-	std::string getName() const { return name; }
 };
 
 #pragma endregion
@@ -95,7 +78,6 @@ struct Desire {
 
 		name = sw + "_" + sd + "_" + st;
 	}
-	virtual ~Desire() = default;
 
 	DesireType type;
 	std::string name;
@@ -259,12 +241,12 @@ public:
 	/// <summary>
 	/// Crea un belief dado un nombre y los parametros de la constructora, lo guarda en la base de datos y lo devuelve
 	/// </summary>
-	/// <typeparam name="T">Tipo del belief a crear</typeparam>
-	/// <param name="key">Nombre del belief</param>
+	/// <typeparam name="...Args">Argumentos de la constructora del belief</typeparam>
 	/// <returns>Belief creado</returns>
-	Belief createBelief(const std::string& key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
+	template<typename... Args>
+	Belief createBelief(Args&&... args)
 	{
-		Belief newBelief = Belief(key, ty, w, t, o);
+		Belief newBelief = Belief(std::forward<Args>(args)...);
 		beliefs[newBelief.name] = newBelief;
 		return beliefs[newBelief.name];
 	}

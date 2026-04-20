@@ -54,6 +54,21 @@ static std::string enum_to_belief(const BeliefType& a) {
 	return "None";
 };
 
+static std::string build_belief_name()
+{
+	return "invalid";
+}
+
+static std::string build_belief_name(BeliefType type, AgentID agent, const std::string& object)
+{
+	return enum_to_agent(agent) + "_" + enum_to_belief(type) + "_" + object;
+}
+
+static std::string build_belief_name(BeliefType type, AgentID agent, AgentID targetAgent)
+{
+	return enum_to_agent(agent) + "_" + enum_to_belief(type) + "_" + enum_to_agent(targetAgent);
+}
+
 UENUM(BlueprintType)
 enum class DesireType : uint8 {
 	None,

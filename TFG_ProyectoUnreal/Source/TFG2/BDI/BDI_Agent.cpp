@@ -168,18 +168,15 @@ void UBDI_Agent::OnTargetPerceptionUpdated(AActor* Actor, FAIStimulus Stimulus)
 	{
 		AgentID SensedID = otherAgent->agentID;
 
-		// Generamos la creencia en ejecucion
-		std::string BeliefName = "i_see_" + std::to_string(static_cast<int>(SensedID));
-
 		// Se ve al otro agente
 		if (Stimulus.WasSuccessfullySensed())
 		{
-			addBelief(BeliefName, BeliefType::See, AgentID::Me, SensedID);
+			addBelief(BeliefType::See, agentID, SensedID);
 		}
 		// Se pierde de vista
 		else
 		{
-			removeBelief(BeliefName);
+			//removeBelief(BeliefName);
 		}
 	}
 }
@@ -213,9 +210,9 @@ void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 		desire = manager->getDatabase()->createDesire(ty, w, t);
 	}
 
-	if (!hasDesire(desire.name)) {
+	if (!hasDesire(desire.name)) 
+	{
 		agent_desires.push_back(desire);
-		// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
 	}
 }
 
@@ -275,12 +272,17 @@ void UBDI_Agent::processEvents()
 		std::string tar = "";
 		// separacion de obj y target
 		if (event.target == AgentID::No_one)
+		{
 			tar = std::string(TCHAR_TO_UTF8(*event.object));
+			addBelief(event.beliefTypesToUpdate[i], event.who, tar);
+		}
 		else
-			tar = enum_to_agent(event.target);
+		{
+			addBelief(event.beliefTypesToUpdate[i], event.who, event.target);
+		}
 
-		std::string id = enum_to_agent(event.who) + "_" + enum_to_belief(event.beliefTypesToUpdate[i]) + "_" + tar;
-		addBelief(id, event.beliefTypesToUpdate[i], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
+		//std::string id = enum_to_agent(event.who) + "_" + enum_to_belief(event.beliefTypesToUpdate[i]) + "_" + tar;
+		//addBelief(id, event.beliefTypesToUpdate[i], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
 
 		/*bool a = hasBelief("whtvr");
 		if (a)
@@ -423,7 +425,7 @@ FString UBDI_Agent::beliefsToText() const
 	FString ContextText = "";
 	for (const auto& belief : agent_beliefs)
 	{
-		ContextText += FString(belief.getName().c_str()) + ". ";
+		ContextText += FString(belief.name.c_str()) + ". ";
 	}
 	return ContextText;
 }

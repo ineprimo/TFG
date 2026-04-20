@@ -101,21 +101,21 @@ public:
 	/// son necesarios los parametros de la constructora del belief
 	/// por si no existe en la base de datos
 	/// </summary>
-	/// <typeparam name="T">Tipo del Belief</typeparam>
-	/// <typeparam name="...Args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</typeparam>
-	/// <param name="key">Nombre del belief</param>
-	/// <param name="args">Argumentos de la constructora del belief (sin el nombre), en caso de que no exista</param>
-	void addBelief(std::string key, BeliefType ty, AgentID w, AgentID t = AgentID::No_one, std::string o = "None")
+	/// <typeparam name="...Args">Argumentos de la constructora del belief</typeparam>
+	/// <param name="args">Argumentos de la constructora del belief</param>
+	template<typename... Args>
+	void addBelief(Args&&... args)
 	{
+		std::string key = build_belief_name(args...);
 		Belief belief = manager->getDatabase()->getBelief(key);
 		if (belief.type == BeliefType::None)
 		{
-			belief = manager->getDatabase()->createBelief(key, ty, w, t, o);
+			belief = manager->getDatabase()->createBelief(std::forward<Args>(args)...);
 		}
 
-		if (!hasBelief(belief.name)) {
+		if (!hasBelief(belief.name)) 
+		{
 			agent_beliefs.push_back(belief);
-			// GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Cyan, FString::Printf(TEXT("Nueva creencia adquirida: %s"), *FString(NewBelief->name.c_str())));
 		}
 	}
 	std::unique_ptr<Belief> getNewBelief(BeliefType ty, AgentID w, AgentID t, std::string o);
@@ -166,6 +166,7 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	std::vector<Belief> getBeliefsByType(BeliefType t);
+
 	/// <summary>
 	/// Pide al llm desires segun los beliefs.\n
 	/// Se conecta al servidor local del llm y ejecuta la llamada rest que le da los deseos a partir de los beliefs parseados
