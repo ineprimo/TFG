@@ -21,6 +21,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool succesful = false;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	bool cancelled = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AActor* who = nullptr;
@@ -34,6 +36,7 @@ public:
 	void ExecTask();
 
 	bool wasSuccesfull();
+	bool wasCancelled();
 
 	void setAgents(AActor* w, AActor* t);
 

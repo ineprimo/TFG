@@ -27,7 +27,6 @@ void UActor_Manager::BeginPlay()
 
 	database = std::make_unique<BDIDatabase>();
 
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::FromInt(agents.Num()));
 
 	setAgents();
 }

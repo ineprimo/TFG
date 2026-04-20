@@ -17,6 +17,11 @@ bool UBDI_Task::wasSuccesfull()
 	return succesful;
 }
 
+bool UBDI_Task::wasCancelled()
+{
+	return cancelled;
+}
+
 void UBDI_Task::setAgents(AActor* w, AActor* t)
 {
 	who = w;

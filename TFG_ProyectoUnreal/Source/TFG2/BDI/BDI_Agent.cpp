@@ -77,12 +77,12 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 	// settea sus intentions iniciales
 	agent_intentions = d->setIntentions(agentID);
-	FString omg(std::to_string(agent_intentions.size()).c_str());
+	//FString omg(std::to_string(agent_intentions.size()).c_str());
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("setting initial intentions for %s")), *agentName);
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
 	for (int i = 0; i < agent_intentions.size(); i++) {
-		std::string a = agent_intentions[i].name;
-		FString b(a.c_str());
+		//std::string a = agent_intentions[i].name;
+		//FString b(a.c_str());
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 		// mete la intencion definida en el obj de ue5 (para ejecutar los planes minimo)
 		addIntention(agent_intentions[i]);
@@ -123,7 +123,7 @@ bool UBDI_Agent::runAgentLoop()
 
 		ABDI_Intention* i = Intentions[0];
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
 		bool success = false;
 		success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()), manager);
 
@@ -143,13 +143,9 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 bool UBDI_Agent::addIntention(Intention i)
 {
 	if (i.type != IntentionType::None) {
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, TEXT("huh"));
-
 		// spawnea el actor con la intencion
 		ABDI_Intention* sol = manager->getIntention(i);
 		Intentions.Push(sol);
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s to add them"), Intentions.Num(), *agentName));
-
 		return true;
 	}
 

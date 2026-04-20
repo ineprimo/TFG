@@ -16,7 +16,6 @@ UBDI_Plan::~UBDI_Plan()
 
 bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
-
 	if (tasks.IsValidIndex(current_task)) {
 		// coge el objeto
 		UBDI_Task* i = tasks[current_task].GetDefaultObject();
@@ -28,16 +27,24 @@ bool UBDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		i->ExecTask();
 
 		// si no se ha completado la tarea bien, ha habido un problema, se acaba el plan
-		if (!i->wasSuccesfull()) {
+		if (i->wasCancelled()) {
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
 			return true;
 		}
+
+		// pasa al siguiente task
+		nextTask();
 
 		// llama al evento si es que tiene
 		FBDI_UpdateEvent event = i->ThrowUpdateEvent();
 		m->addEvent(event);
 
-		// pasa al siguiente task
-		nextTask();
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("XOXOOOOOOOOOOOO")));
+
+
+		if (i->wasSuccesfull()) {
+			return true;
+		}
 
 		return false;
 	}
