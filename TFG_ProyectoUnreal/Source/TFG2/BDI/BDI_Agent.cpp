@@ -341,18 +341,6 @@ void UBDI_Agent::requestDesiresFromLLM()
 
 	JsonPayloadObj->SetStringField(TEXT("beliefs"), beliefsToText()); // Texto comun para el llm
 
-	TArray<TSharedPtr<FJsonValue>> TargetsArray;
-	const UEnum* AgentEnum = StaticEnum<AgentID>();
-	if (AgentEnum)
-	{
-		for (int32 i = 0; i < AgentEnum->NumEnums() - 1; ++i)
-		{
-			FString EnumName = AgentEnum->GetNameStringByIndex(i);
-			TargetsArray.Add(MakeShareable(new FJsonValueString(EnumName)));
-		}
-	}
-	JsonPayloadObj->SetArrayField(TEXT("agents"), TargetsArray); // Lista de agentes para el llm
-
 	// Mandamos los beliefs
 	FString JsonPayloadStr;
 	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&JsonPayloadStr);
@@ -371,7 +359,6 @@ void UBDI_Agent::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpRespo
 		return;
 	}
 
-
 	TSharedPtr<FJsonObject> JsonObject;
 	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
 
@@ -379,47 +366,61 @@ void UBDI_Agent::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpRespo
 	{
 		// LLM devuelve un desire de un tipo
 		FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
-		FString WhoStrg = JsonObject->GetStringField(TEXT("who"));
+		FString WhoStr = JsonObject->GetStringField(TEXT("who"));
 		FString TargetStr = JsonObject->GetStringField(TEXT("target"));
 
 		// Sacamos los ids
+		DesireType DesireTy = DesireType::None;
 		AgentID TargetID = AgentID::Unknown;
 		AgentID WhoID = AgentID::Unknown;
-		const UEnum* AgentEnum = StaticEnum<AgentID>();
-		if (AgentEnum)
+
+		const UEnum* MyEnum = StaticEnum<AgentID>();
+		if (MyEnum)
 		{
-			int64 TargetValue = AgentEnum->GetValueByNameString(TargetStr);
+			int64 TargetValue = MyEnum->GetValueByNameString(TargetStr);
 			if (TargetValue != INDEX_NONE)
 			{
 				TargetID = static_cast<AgentID>(TargetValue);
 			}
-			int64 WhoValue = AgentEnum->GetValueByNameString(WhoStrg);
+			int64 WhoValue = MyEnum->GetValueByNameString(WhoStr);
 			if (WhoValue != INDEX_NONE)
 			{
 				WhoID = static_cast<AgentID>(WhoValue);
 			}
 		}
+		MyEnum = StaticEnum<DesireType>();
+		if (MyEnum)
+		{
+			int64 DesireValue = MyEnum->GetValueByNameString(DesireStr);
+			if (DesireValue != INDEX_NONE)
+			{
+				DesireTy = static_cast<DesireType>(DesireValue);
+			}
+		}
 
 		// Parseo
-		if (DesireStr == TEXT("Kill"))
-		{
-			const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStrg, *TargetStr);
-			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
+		addDesire(DesireTy, WhoID, TargetID);
 
-			addDesire(DesireType::Kill, WhoID, TargetID);
-		}
-		else if (DesireStr == TEXT("Kiss"))
-		{
-			const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStrg, *TargetStr);
-			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
+		//// Parseo
+		//if (DesireStr == TEXT("Kill"))
+		//{
+		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStr, *TargetStr);
+		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
 
-			addDesire(DesireType::Kiss, WhoID, TargetID);
-		}
-		else
-		{
-			const FString DesireNameFString = FString::Printf(TEXT("%s has no specific desire (None)."), *agentName);
-			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, DesireNameFString);
-		}
+		//	addDesire(DesireType::Kill, WhoID, TargetID);
+		//}
+		//else if (DesireStr == TEXT("Kiss"))
+		//{
+		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStr, *TargetStr);
+		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
+
+		//	addDesire(DesireType::Kiss, WhoID, TargetID);
+		//}
+		//else
+		//{
+		//	const FString DesireNameFString = FString::Printf(TEXT("%s has no specific desire (None)."), *agentName);
+		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, DesireNameFString);
+		//}
 	}
 }
 

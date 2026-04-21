@@ -1,11 +1,16 @@
-import os
 import guidance
-import json
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
 
 # Inicializamos la aplicacion Flask
 app = Flask(__name__)
+
+database = {
+    "agent_ids": [],
+    "belief_types": [],
+    "desire_types": [],
+    "itention_types": []
+}
 
 # Configurar la conexion fura de la ruta para que solo cargue una vez
 print("Iniciando servidor y cargando el modelo en memoria...")
@@ -17,9 +22,22 @@ llm = models.LlamaCpp(
 )
 print("¡Modelo listo y esperando peticiones!")
 
-# Definir el endpoint rest
-@app.route('/generar', methods=['POST'])
-def generar_personaje():
+# Endpoint para inicializar el servidor con los datos de Unreal
+@app.route('/init', methods=['POST'])
+def init():
+    datos = request.get_json()
+
+    global database
+    database["agent_ids"] = datos.get("agent_ids", [])
+    database["belief_types"] = datos.get("belief_types", [])
+    database["desire_types"] = datos.get("desire_types", [])
+    database["itention_types"] = datos.get("itention_types", [])
+
+    return jsonify({"message": "Servidor inicializado y modelo cargado"}), 200
+
+# Endpoint para generar un texti del agente como respuesta al usuario
+@app.route('/generar_respuesta', methods=['POST'])
+def generar_respuesta():
     # Capturamos el json de la llamada rest
     datos_recibidos = request.get_json()
 
@@ -27,7 +45,11 @@ def generar_personaje():
     if not datos_recibidos or 'prompt' not in datos_recibidos:
         return jsonify({"error": "Falta el campo 'prompt' en el JSON"}), 400
         
-    prompt_usuario = datos_recibidos['prompt']
+    prompt_usuario = f"""Based on the following beliefs, desires and intentions, generate a response to the user prompt.\n\n
+                            Beliefs: {database['belief_types']}\n
+                            Desires: {database['desire_types']}\n
+                            Intentions: {database['itention_types']}\n\n
+                            User prompt: {datos_recibidos['prompt']}"""
 
     print(prompt_usuario)
     
@@ -43,12 +65,7 @@ def generar_personaje():
         # Extraer datos y guardar el archivo localmente
         datos_limpios = lm["texto"]
 
-        #carpeta_actual = os.path.dirname(os.path.abspath(__file__))
-        #ruta_completa = os.path.join(carpeta_actual, "resultado.json")
-        
-        #print(f"--- Guardando resultado de la petición en: {ruta_completa} ---")
-        #with open(ruta_completa, "w", encoding="utf-8") as f:
-        #    json.dump(datos_limpios, f, indent=4, ensure_ascii=False)
+        print(f"--- Respuesta generada ---\n{lm}\n--- Fin de la respuesta ---")
 
         # Devolver la respuesta a quien hizo la llamada rest
         return jsonify({
@@ -63,13 +80,14 @@ def evaluar_deseo():
     datos_recibidos = request.get_json()
 
     # Ahora requerimos que Unreal nos pase tanto los beliefs como los targets válidos
-    if not datos_recibidos or 'beliefs' not in datos_recibidos or 'agents' not in datos_recibidos:
+    if not datos_recibidos or 'beliefs' not in datos_recibidos:
         return jsonify({"error": "Faltan datos"}), 400
         
     beliefs_texto = datos_recibidos['beliefs']
-    agentes_validos = datos_recibidos['agents']
     
-    prompt_bdi = f"You are an AI agent. Your current beliefs are: {beliefs_texto}. Based on these beliefs, what is your main action and who is the target?"
+    prompt_bdi = f"You are an AI agent. Your current beliefs are: {beliefs_texto}. Based on these beliefs, what is your desire and target agent?"
+
+    print(prompt_bdi)
 
     try:
         with guidance.user():
@@ -77,13 +95,15 @@ def evaluar_deseo():
 
         with guidance.assistant():
             lm += "{\n"
-            lm += '  "desire-type": "' + select(["Kill", "Kiss", "None"], name="action") + '",\n'
-            lm += '  "who": "' + select(agentes_validos, name="who") + '"\n'
-            lm += '  "target": "' + select(agentes_validos, name="target") + '"\n'
+            lm += '  "desire-type": "' + select(database['desire_types'], name="desire-type") + '",\n'
+            lm += '  "who": "' + select(database['agent_ids'], name="who") + '"\n'
+            lm += '  "target": "' + select(database['agent_ids'], name="target") + '"\n'
             lm += "}"
 
+        print(f"--- Evaluación del deseo generada ---\n{lm}\n--- Fin de la evaluación ---")
+
         return jsonify({
-            "desire-type": lm["action"],
+            "desire-type": lm["desire-type"],
             "who": lm["who"],
             "target": lm["target"]
         }), 200
