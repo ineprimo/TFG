@@ -72,11 +72,7 @@ struct Desire {
 		who(w), 
 		target(t) 
 	{
-		std::string sd = enum_to_desire(d);
-		std::string sw = enum_to_agent(w);
-		std::string st = enum_to_agent(t);
-
-		name = sw + "_" + sd + "_" + st;
+		name = build_desire_name(d, w, t);
 	}
 
 	DesireType type;

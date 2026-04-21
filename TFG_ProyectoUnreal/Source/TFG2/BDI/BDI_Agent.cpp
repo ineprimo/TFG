@@ -207,7 +207,7 @@ bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 
 void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 {
-	Desire desire = manager->getDatabase()->getDesire(enum_to_agent(w) + "_" + enum_to_desire(ty) + "_" + enum_to_agent(t));
+	Desire desire = manager->getDatabase()->getDesire(build_desire_name(	ty, w, t));
 	if (desire.type == DesireType::None)
 	{
 		desire = manager->getDatabase()->createDesire(ty, w, t);
