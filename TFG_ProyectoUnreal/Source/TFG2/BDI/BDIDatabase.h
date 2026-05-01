@@ -214,6 +214,8 @@ struct intentions_defs {
 
 	Intention i_ruPaul_kill_jyp = Intention(IntentionType::Kill, AgentID::RuPaul, AgentID::JYP);
 
+	Intention i_rupaul_debug = Intention(IntentionType::Debug, AgentID::RuPaul, AgentID::JYP);
+
 };
 
 

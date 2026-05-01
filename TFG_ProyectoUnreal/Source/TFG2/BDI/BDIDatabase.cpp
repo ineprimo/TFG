@@ -261,7 +261,7 @@ std::vector<Intention> BDIDatabase::setRuPaulIntentions()
 {
 	std::vector<Intention> a = std::vector<Intention>();
 
-	//a.push_back(i_d.i_ruPaul_kill_jyp);
+	a.push_back(i_d.i_rupaul_debug);
 
 	return a;
 }

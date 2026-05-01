@@ -72,7 +72,8 @@ enum class IntentionType : uint8 {
 	None,
 	Kiss,
 	Kill,
-	Dance
+	Dance,
+	Debug
 };
 
 static std::string build_intention_name(IntentionType type, AgentID who, AgentID target)
