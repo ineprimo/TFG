@@ -38,23 +38,6 @@ void UBDI_Task::reset()
 	started = false;
 
 	resetTimer();
-
-	FProperty* Prop = GetClass()->FindPropertyByName("timer");
-	if (Prop != nullptr) {
-		float* ValuePtr = Prop->ContainerPtrToValuePtr<float>(this);
-		if (ValuePtr != nullptr)
-			*ValuePtr = 0.f;
-	}
-
-	//UFloatProperty* FloatProp = FindField(GetClass(), "timer");
-	//if (FloatProp != NULL)
-	//{
-	//	float* FloatPtr = FloatProp->GetPropertyValue_InContainer(this);
-	//	if (FloatPtr != NULL)
-	//	{
-	//		float MyFloat = *FloatPtr;
-	//	}
-	//}
 }
 
 void UBDI_Task::setAgents(AActor* w, AActor* t)
