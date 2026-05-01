@@ -29,6 +29,8 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 	UBDI_Task* i = tasks[current_task].GetDefaultObject();
 
 	i->setAgents(who, target);
+
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("executing task")));
 	i->ExecTask();
 
 	if (i->wasCancelled()) {
