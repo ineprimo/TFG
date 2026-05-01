@@ -7,30 +7,30 @@
 #include "UObject/UnrealType.h"
 #include "UObject/PropertyPathFunctions.h"
 
-UBDI_Task::UBDI_Task()
+ABDI_Task::ABDI_Task()
 {
 	succesful = false;
 }
 
-UBDI_Task::~UBDI_Task()
+ABDI_Task::~ABDI_Task()
 {
 }
 
-bool UBDI_Task::wasSuccesfull()
+bool ABDI_Task::wasSuccesfull()
 {
 	return succesful;
 }
 
-bool UBDI_Task::hasEnded()
+bool ABDI_Task::hasEnded()
 {
 	return ended;
 }
 
-bool UBDI_Task::wasCancelled()
+bool ABDI_Task::wasCancelled()
 {
 	return cancelled;
 }
-void UBDI_Task::reset()
+void ABDI_Task::reset()
 {
 	succesful = false;
 	cancelled = false;
@@ -40,7 +40,7 @@ void UBDI_Task::reset()
 	resetTimer();
 }
 
-void UBDI_Task::setAgents(AActor* w, AActor* t)
+void ABDI_Task::setAgents(AActor* w, AActor* t)
 {
 	who = w;
 	target = t;
@@ -55,12 +55,12 @@ void UBDI_Task::setAgents(AActor* w, AActor* t)
 		event.target = AgentID::No_one;
 }
 
-void UBDI_Task::resetSuccessful()
+void ABDI_Task::resetSuccessful()
 {
 	succesful = false;
 }
 
-FBDI_UpdateEvent UBDI_Task::ThrowUpdateEvent()
+FBDI_UpdateEvent ABDI_Task::ThrowUpdateEvent()
 {
 	return event;
 }

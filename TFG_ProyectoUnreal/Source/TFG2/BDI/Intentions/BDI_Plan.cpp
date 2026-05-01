@@ -26,7 +26,7 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 	}
 
 	// si el indice es valido cogemos la tarea
-	UBDI_Task* i = tasks[current_task].GetDefaultObject();
+	ABDI_Task* i = tasks[current_task].GetDefaultObject();
 
 	i->setAgents(who, target);
 
@@ -75,11 +75,11 @@ void ABDI_Plan::generateTasks(ABDI_Plan* p)
 		params.Template = Cast<AActor>(tasks[i]);
 		params.Owner = p;//Cast<AActor*>(i);
 
-		/*ABDI_Plan* plan_ = GetWorld()->SpawnActor<ABDI_Plan>(
-			plan.Get(),
+		ABDI_Task* plan_ = GetWorld()->SpawnActor<ABDI_Task>(
+			tasks[i],
 			{ 0,0,0 },
 			{ 0,0,0 }
-		);*/
+		);
 	}
 
 }
@@ -116,7 +116,7 @@ void ABDI_Plan::reset()
 
 	// resettea todas las tareas
 	for (int i = 0; i < tasks.Num(); i++) {
-		UBDI_Task* t = tasks[i].GetDefaultObject();
+		ABDI_Task* t = tasks[i].GetDefaultObject();
 		t->reset();
 	}
 

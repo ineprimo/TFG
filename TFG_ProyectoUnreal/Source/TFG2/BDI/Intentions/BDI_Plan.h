@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "../BDI_Definitions.h"
 #include "../Actor_Manager.h"
-class UBDI_Task;
+class ABDI_Task;
 
 
 #include "BDI_Plan.generated.h"
@@ -25,7 +25,7 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int current_task = -1;		
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TArray<TSubclassOf<UBDI_Task>> tasks;
+	TArray<TSubclassOf<ABDI_Task>> tasks;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool ended = false;
 	bool next = true;

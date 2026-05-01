@@ -12,12 +12,12 @@
  * 
  */
 UCLASS(BlueprintType, Blueprintable)
-class TFG2_API UBDI_Task : public UObject
+class TFG2_API ABDI_Task : public AActor
 {
 	GENERATED_BODY()
 public:
-	UBDI_Task();
-	~UBDI_Task();
+	ABDI_Task();
+	~ABDI_Task();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool succesful = false;
