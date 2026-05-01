@@ -39,6 +39,9 @@ public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void ExecTask();
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void resetTimer();
+
 	bool wasSuccesfull();
 	bool hasEnded();
 	bool wasCancelled();
