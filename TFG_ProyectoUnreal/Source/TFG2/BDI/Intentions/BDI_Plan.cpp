@@ -36,14 +36,14 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("task cancelada")));
 		return true;
 	}
-		
 
 	// si la tarea esta en proceso devolvemos false
 	if (i->wasSuccesfull()) {
-		processingTask = false;
 
 		// si la tarea no era la ultima resetteamos y devolvemos false
 		if (current_task < tasks.Num()) {
+			processingTask = false;
+			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("tarea actual be like %d"), current_task));
 			nextTask();
 
 			return false;
@@ -93,7 +93,7 @@ void ABDI_Plan::reset()
 
 	// resettea todas las tareas
 	for (int i = 0; i < tasks.Num(); i++) {
-		UBDI_Task* t = tasks[current_task].GetDefaultObject();
+		UBDI_Task* t = tasks[i].GetDefaultObject();
 		t->reset();
 	}
 
