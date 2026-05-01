@@ -63,6 +63,27 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 }
 
+void ABDI_Plan::generateTasks(ABDI_Plan* p)
+{
+	for (int i = 0; i < tasks.Num(); i++) {
+
+		// spawnea el plan
+		FVector Location(0.0f, 0.0f, 0.0f);
+		FRotator Rotation(0.0f, 0.0f, 0.0f);
+		FActorSpawnParameters params = FActorSpawnParameters();
+
+		params.Template = Cast<AActor>(tasks[i]);
+		params.Owner = p;//Cast<AActor*>(i);
+
+		/*ABDI_Plan* plan_ = GetWorld()->SpawnActor<ABDI_Plan>(
+			plan.Get(),
+			{ 0,0,0 },
+			{ 0,0,0 }
+		);*/
+	}
+
+}
+
 void ABDI_Plan::nextTask()
 {
 	current_task++;

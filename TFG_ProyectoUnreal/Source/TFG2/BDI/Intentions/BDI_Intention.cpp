@@ -17,6 +17,27 @@ void ABDI_Intention::addPlan(ABDI_Plan* p)
 {
 }
 
+void ABDI_Intention::generatePlan(ABDI_Intention* i)
+{
+	// spawnea el plan
+	FVector Location(0.0f, 0.0f, 0.0f);
+	FRotator Rotation(0.0f, 0.0f, 0.0f);
+	FActorSpawnParameters params = FActorSpawnParameters();
+
+	params.Template = Cast<AActor>(plan);
+	params.Owner = i;//Cast<AActor*>(i);
+
+	ABDI_Plan* plan_ = GetWorld()->SpawnActor<ABDI_Plan>(
+		plan.Get(),
+		{ 0,0,0 },
+		{ 0,0,0 }
+	);
+
+	// genera los tasks del plan
+	plan_->generateTasks(plan_);
+
+}
+
 void ABDI_Intention::deletePlan()
 {
 }

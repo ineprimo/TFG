@@ -55,6 +55,7 @@ public:
 
 	void addPlan(ABDI_Plan* p);
 
+	void generatePlan(ABDI_Intention* i);
 
 	void deletePlan();
 

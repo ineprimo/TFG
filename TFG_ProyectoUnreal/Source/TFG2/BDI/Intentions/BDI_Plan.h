@@ -37,6 +37,8 @@ public:
 
 	bool run(AActor* who, AActor* target, UActor_Manager* m);
 
+	void generateTasks(ABDI_Plan* p);
+
 	void nextTask();
 	void cancelPlan();
 	bool planEnded();

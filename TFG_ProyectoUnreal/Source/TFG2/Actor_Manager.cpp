@@ -112,13 +112,19 @@ ABDI_Intention* UActor_Manager::getIntention(Intention i)
 	// instancia la nueva intencion
 	FVector Location(0.0f, 0.0f, 0.0f);
 	FRotator Rotation(0.0f, 0.0f, 0.0f);
+	FActorSpawnParameters params = FActorSpawnParameters();
+	params.Template = Cast<AActor>(intentions[(int)i.type].Get());
 	ABDI_Intention* intention = GetWorld()->SpawnActor<ABDI_Intention>(
 		intentions[(int)i.type],
 		{0,0,0},
 		{0,0,0}
 		);
+
 	// settea los agentes involucrados
 	intention->setAgents(i.who, i.target);
+
+	// genera los planes
+	intention->generatePlan(intention);
 
 	//return result;
 	return intention;
