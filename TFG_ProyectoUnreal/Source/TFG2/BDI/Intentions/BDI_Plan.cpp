@@ -3,6 +3,7 @@
 
 #include "BDI_Plan.h"
 #include <list>
+#include <vector>
 #include "BDI_Task.h"
 
 
@@ -17,16 +18,25 @@ ABDI_Plan::~ABDI_Plan()
 
 bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
+
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("real_task size is %d"), real_tasks.size()));
 	// si el indice NO es valido
-	if (!tasks.IsValidIndex(current_task)) {
+	if (current_task > real_tasks.size() || current_task < 0 || real_tasks.size() == 0) {
 		ended = true;
 
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es invalido %d"), current_task));
 		return true;
 	}
 
+	// si es nullptr
+	if (real_tasks[current_task] == nullptr) {
+		ended = true;
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es nullptr %d"), current_task));
+		return true;
+	}
+
 	// si el indice es valido cogemos la tarea
-	ABDI_Task* i = tasks[current_task].GetDefaultObject();
+	ABDI_Task* i = real_tasks[current_task];
 
 	i->setAgents(who, target);
 
@@ -65,6 +75,8 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 void ABDI_Plan::generateTasks(ABDI_Plan* p)
 {
+	std::vector<ABDI_Task*> v = std::vector<ABDI_Task*>();
+
 	for (int i = 0; i < tasks.Num(); i++) {
 
 		// spawnea el plan
@@ -73,14 +85,22 @@ void ABDI_Plan::generateTasks(ABDI_Plan* p)
 		FActorSpawnParameters params = FActorSpawnParameters();
 
 		params.Template = Cast<AActor>(tasks[i]);
-		params.Owner = p;//Cast<AActor*>(i);
+		params.Owner = p;
 
-		ABDI_Task* plan_ = GetWorld()->SpawnActor<ABDI_Task>(
+		ABDI_Task* task = GetWorld()->SpawnActor<ABDI_Task>(
 			tasks[i],
 			{ 0,0,0 },
 			{ 0,0,0 }
 		);
+
+		task->reset();
+		v.push_back(task);
+
+		// lo añade a la de verdad
+		real_tasks.push_back(task);
 	}
+
+
 
 }
 

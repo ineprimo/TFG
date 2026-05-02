@@ -24,8 +24,14 @@ public:
 	// index de la tarea siendo ejecutada, si es -1 no se esta ejecutando nada
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int current_task = -1;		
+
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<TSubclassOf<ABDI_Task>> tasks;
+
+	// real tasks that get executed
+	std::vector<ABDI_Task*> real_tasks = std::vector<ABDI_Task*>();
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool ended = false;
 	bool next = true;

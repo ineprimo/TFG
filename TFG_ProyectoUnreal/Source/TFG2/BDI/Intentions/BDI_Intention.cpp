@@ -36,6 +36,8 @@ void ABDI_Intention::generatePlan(ABDI_Intention* i)
 	// genera los tasks del plan
 	plan_->generateTasks(plan_);
 
+	// guarda el plan
+	real_plan = plan_;
 }
 
 void ABDI_Intention::deletePlan()
@@ -49,11 +51,10 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 
 	if (plan != nullptr) {
 		// llama al execute del plan
-		ABDI_Plan* i = plan.GetDefaultObject();
 
 		// if the plan ended
 		bool success = false;
-		success = i->run(w, t, m);
+		success = real_plan->run(w, t, m);
 		/*if(success)
 			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("plan was true")));
 		else
@@ -62,9 +63,9 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 
 		if (success) {
 
-			i->setCurrentTask(0);
+			real_plan->setCurrentTask(0);
 
-			if (i->ended) {
+			if (real_plan->ended) {
 				return true;
 			}
 		}

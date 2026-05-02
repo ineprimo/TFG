@@ -43,6 +43,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TSubclassOf<ABDI_Plan> plan;
 
+
+	ABDI_Plan* real_plan = nullptr;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	IntentionType type;
 

@@ -28,6 +28,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool started = false;
 
+
+	UPROPERTY(BlueprintReadWrite, EditInstanceOnly)
+	float timer_c = 0.f;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AActor* who = nullptr;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
