@@ -114,8 +114,6 @@ bool UBDI_Agent::runAgentLoop()
 	//FString belief = FString(agent_beliefs[0].get()->getName().c_str());
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s, first is %s"), agent_beliefs.size(), *agentName, *belief));
 
-
-
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
 
@@ -128,10 +126,12 @@ bool UBDI_Agent::runAgentLoop()
 
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
 		bool success = false;
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("pero que")));
 
+		//FString b = FString(i->intentionID.c_str());
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("por que peta chat %s"), *i->intentionID));
 
-		success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()), manager);
+		if(i != nullptr)
+			success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()), manager);
 
 		if (success) {
 			Intentions.RemoveAt(0);

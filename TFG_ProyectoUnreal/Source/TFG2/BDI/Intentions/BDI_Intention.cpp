@@ -65,9 +65,7 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 
 			real_plan->setCurrentTask(0);
 
-			if (real_plan->ended) {
-				return true;
-			}
+			return true;
 		}
 	}
 	return false;

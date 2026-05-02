@@ -42,17 +42,27 @@ void ABDI_Task::reset()
 
 void ABDI_Task::setAgents(AActor* w, AActor* t)
 {
-	who = w;
-	target = t;
-	if (w != nullptr)
+	// event
+	if (w != nullptr) {
+		who = w;
 		event.who = who->GetComponentByClass<UBDI_Agent>()->getAgentID();
-	else
+	}
+	else {
+		who = nullptr;
 		event.who = AgentID::No_one;
 
-	if (t != nullptr)
+	}
+
+	if (t != nullptr) {
+		target = t;
 		event.target = target->GetComponentByClass<UBDI_Agent>()->getAgentID();
-	else
+
+	}
+	else {
 		event.target = AgentID::No_one;
+		target = nullptr;
+
+	}
 }
 
 void ABDI_Task::resetSuccessful()

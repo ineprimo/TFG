@@ -272,7 +272,7 @@ std::vector<Intention> BDIDatabase::setJYPIntentions()
 
 	
 	//a.push_back(i_d.i_jyp_kiss_ruPaul);
-	a.push_back(i_d.i_jyp_dances);
+	//a.push_back(i_d.i_jyp_dances);
 
 	return a;
 }

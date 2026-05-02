@@ -43,11 +43,11 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("executing task")));
 	i->ExecTask();
 
-	if (i->wasCancelled()) {
+	//if (i->wasCancelled()) {
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("task cancelada")));
-		return true;
-	}
+	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("task cancelada")));
+	//	return true;
+	//}
 
 	// si la tarea esta en proceso devolvemos false
 	if (i->wasSuccesfull()) {
