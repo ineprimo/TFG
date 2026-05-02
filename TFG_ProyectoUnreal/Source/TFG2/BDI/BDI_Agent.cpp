@@ -134,6 +134,8 @@ bool UBDI_Agent::runAgentLoop()
 			success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()), manager);
 
 		if (success) {
+
+			Intentions[0]->deletePlan();
 			Intentions.RemoveAt(0);
 		}
 	}

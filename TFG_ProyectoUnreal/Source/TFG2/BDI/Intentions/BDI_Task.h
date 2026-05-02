@@ -48,7 +48,6 @@ public:
 
 	bool wasSuccesfull();
 	bool hasEnded();
-	bool wasCancelled();
 
 	void reset();
 

@@ -20,6 +20,7 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 
 	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("real_task size is %d"), real_tasks.size()));
+
 	// si el indice NO es valido
 	if (current_task > real_tasks.size() || current_task < 0 || real_tasks.size() == 0) {
 		ended = true;
@@ -37,6 +38,14 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 	// si el indice es valido cogemos la tarea
 	ABDI_Task* i = real_tasks[current_task];
+
+
+
+	if (i == nullptr)
+		return true;
+
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es %d"), current_task));
+
 
 	i->setAgents(who, target);
 
@@ -57,6 +66,9 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 			processingTask = false;
 			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("tarea actual be like %d"), current_task));
 			nextTask();
+
+			if (ended)
+				return true;
 
 			return false;
 		}
@@ -102,6 +114,14 @@ void ABDI_Plan::generateTasks(ABDI_Plan* p)
 
 
 
+}
+
+void ABDI_Plan::endPlan()
+{
+	while (real_tasks.size() > 0) {
+		GetWorld()->DestroyActor(real_tasks[real_tasks.size() - 1]);
+		real_tasks.pop_back();
+	}
 }
 
 void ABDI_Plan::nextTask()

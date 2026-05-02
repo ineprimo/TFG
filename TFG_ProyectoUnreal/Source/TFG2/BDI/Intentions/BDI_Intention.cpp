@@ -42,6 +42,10 @@ void ABDI_Intention::generatePlan(ABDI_Intention* i)
 
 void ABDI_Intention::deletePlan()
 {
+	if (real_plan != nullptr) {
+		GetWorld()->DestroyActor(real_plan);
+		real_plan = nullptr;
+	}
 }
 
 bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
@@ -63,7 +67,8 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 
 		if (success) {
 
-			real_plan->setCurrentTask(0);
+			real_plan->endPlan();
+			//real_plan->setCurrentTask(0);
 
 			return true;
 		}

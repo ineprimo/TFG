@@ -26,10 +26,6 @@ bool ABDI_Task::hasEnded()
 	return ended;
 }
 
-bool ABDI_Task::wasCancelled()
-{
-	return cancelled;
-}
 void ABDI_Task::reset()
 {
 	succesful = false;
