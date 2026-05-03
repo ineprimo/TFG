@@ -18,8 +18,8 @@ database = {
 print("Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
-LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Llama-3.1-8B-Q6_K.gguf")
-MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-1.1-12B-Q6_K.gguf")
+LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf")
+MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.1-Q6_K.gguf")
 
 llm = models.LlamaCpp(
     model=LLAMA_PATH, 

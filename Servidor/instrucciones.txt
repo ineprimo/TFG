@@ -1,9 +1,17 @@
+EJECUCION:
 Instalar las siguientes librerías (ejecutar el comando pip install [lib])
 	- flask
 	- guidance
 	- llama-cpp-Python
 
-Ejecutar en la consola en la ruta del script "python servidor.py"
+Ejecutar en la consola en la ruta del script "python servidor.py" antes de iniciar el juego
+
+MODELOS:
+Enlaces a los modelos usados
+	- Llama: https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/blob/main/Meta-Llama-3.1-8B-Instruct-Q6_K.gguf
+	- Mistral: https://huggingface.co/bartowski/Mistral-Nemo-12B-ArliAI-RPMax-v1.1-GGUF/blob/main/Mistral-Nemo-12B-ArliAI-RPMax-v1.1-Q6_K.gguf
+
+Moverlos a la carpeta Modelos que hay en este directorio
 
 NOTA:
-Para cambiar de modelo sustuir en la constructora de LlamaCpp el parámetro "model" por otro de los PATH que hay
+Para cambiar de modelo sustituir en la constructora de LlamaCpp el parámetro "model" por otro de los PATH que hay
