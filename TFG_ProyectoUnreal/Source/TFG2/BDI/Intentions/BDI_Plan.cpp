@@ -18,45 +18,31 @@ ABDI_Plan::~ABDI_Plan()
 
 bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
-
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("real_task size is %d"), real_tasks.size()));
-
 	// si el indice NO es valido
 	if (current_task > real_tasks.size() || current_task < 0 || real_tasks.size() == 0) {
 		ended = true;
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es invalido %d"), current_task));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es invalido %d"), current_task));
 		return true;
 	}
 
 	// si es nullptr
 	if (real_tasks[current_task] == nullptr) {
 		ended = true;
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es nullptr %d"), current_task));
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es nullptr %d"), current_task));
 		return true;
 	}
 
 	// si el indice es valido cogemos la tarea
 	ABDI_Task* i = real_tasks[current_task];
 
-
-
 	if (i == nullptr)
 		return true;
-
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("current_task es %d"), current_task));
-
 
 	i->setAgents(who, target);
 
 	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("executing task")));
 	i->ExecTask();
-
-	//if (i->wasCancelled()) {
-
-	//	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("task cancelada")));
-	//	return true;
-	//}
 
 	// si la tarea esta en proceso devolvemos false
 	if (i->wasSuccesfull()) {
@@ -64,7 +50,7 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		// si la tarea no era la ultima resetteamos y devolvemos false
 		if (current_task < tasks.Num()) {
 			processingTask = false;
-			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("tarea actual be like %d"), current_task));
+			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("tarea actual be like %d"), current_task));
 			nextTask();
 
 			if (ended)
@@ -75,7 +61,7 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 		// si es mayor o igual es que nos hemos quedado sin tareas y gemos acabado
 		else {
 			ended = true;
-			GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("nos hemos quedado sin tasks")));
+			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("nos hemos quedado sin tasks")));
 			return true;
 
 		}

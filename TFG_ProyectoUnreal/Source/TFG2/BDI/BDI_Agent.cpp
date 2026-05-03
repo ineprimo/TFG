@@ -127,9 +127,6 @@ bool UBDI_Agent::runAgentLoop()
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Intention be like %s"), *i->intentionID));
 		bool success = false;
 
-		//FString b = FString(i->intentionID.c_str());
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("por que peta chat %s"), *i->intentionID));
-
 		if(i != nullptr)
 			success = i->runPlan(manager->getActorByID(i->getWho()), manager->getActorByID(i->getTarget()), manager);
 
