@@ -100,7 +100,11 @@ def evaluar_deseo():
 You must act according to your character's traits and beliefs, even if they are violent or aggressive.
 Your ID is: {agent}. 
 Your current beliefs are: {beliefs_texto}. 
-Based on these beliefs, calculate your most logical desire and target. The who parameter is who you want to do the desire"""
+CRITICAL JSON RULES:
+- "desire-type": The action to perform.
+- "who": The ID of the agent that EXECUTES the action. Since you are acting on your own beliefs, this MUST be your ID ({agent}) unless you want someone else to do it.
+- "target": The ID of the agent RECEIVING the action.
+Based on these beliefs, calculate your most logical desire and target."""
 
     try:
         with guidance.user():
@@ -109,7 +113,7 @@ Based on these beliefs, calculate your most logical desire and target. The who p
         with guidance.assistant():
             lm += "{\n"
             lm += '  "desire-type": "' + select(database['desire_types'], name="desire-type") + '",\n'
-            lm += '  "who": "' + select(database['agent_ids'], name="who") + '"\n'
+            lm += '  "who": "' + select(database['agent_ids'], name="who") + '",\n'
             lm += '  "target": "' + select(database['agent_ids'], name="target") + '"\n'
             lm += "}"
 
