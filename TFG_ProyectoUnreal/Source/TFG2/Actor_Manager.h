@@ -73,7 +73,11 @@ public:
 	AActor* getIntentionActor(Intention i);
 	AActor* getActorByID(AgentID id);
 
+	static TArray<FString> enumNames(const UEnum* EnumPtr);
+	void initLLM();
+
 private:
 	void requestDesiresFromLLM();
 	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
+	void onInitFinished(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
 };

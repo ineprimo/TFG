@@ -18,7 +18,7 @@ UActor_Manager::UActor_Manager()
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
 	PrimaryComponentTick.bCanEverTick = true;
-
+	llmDoingStuff = true;
 }
 
 
@@ -31,7 +31,7 @@ void UActor_Manager::BeginPlay()
 
 	setAgents();
 	resetIntentions();
-
+	initLLM();
 }
 
 
@@ -174,8 +174,83 @@ AActor* UActor_Manager::getActorByID(AgentID id)
 	return agents[(int)id - 3];
 }
 
+TArray<FString> UActor_Manager::enumNames(const UEnum* EnumPtr)
+{
+	TArray<FString> Names;
+	if (!EnumPtr) return Names;
+
+	for (int32 i = 0; i < EnumPtr->NumEnums() - 1; i++)
+	{
+		Names.Add(EnumPtr->GetNameStringByIndex(i));
+	}
+	return Names;
+}
+
+void UActor_Manager::initLLM()
+{
+	TArray<FString> AgentNames = enumNames(StaticEnum<AgentID>());
+	TArray<FString> beliefNames = enumNames(StaticEnum<BeliefType>());
+	TArray<FString> desireNames = enumNames(StaticEnum<DesireType>());
+	TArray<FString> intentionNames = enumNames(StaticEnum<IntentionType>());
+
+	TSharedPtr<FJsonObject> JsonObject = MakeShareable(new FJsonObject());
+
+	TArray<TSharedPtr<FJsonValue>> AgentJsonArray;
+	for (FString Name : AgentNames) AgentJsonArray.Add(MakeShareable(new FJsonValueString(Name)));
+	TArray<TSharedPtr<FJsonValue>> BeliefJsonArray;
+	for (FString Name : beliefNames) BeliefJsonArray.Add(MakeShareable(new FJsonValueString(Name)));
+	TArray<TSharedPtr<FJsonValue>> DesireJsonArray;
+	for (FString Name : desireNames) DesireJsonArray.Add(MakeShareable(new FJsonValueString(Name)));
+	TArray<TSharedPtr<FJsonValue>> IntentionJsonArray;
+	for (FString Name : intentionNames) IntentionJsonArray.Add(MakeShareable(new FJsonValueString(Name)));
+
+	JsonObject->SetArrayField("agent_ids", AgentJsonArray);
+	JsonObject->SetArrayField("belief_types", BeliefJsonArray);
+	JsonObject->SetArrayField("desire_types", DesireJsonArray);
+	JsonObject->SetArrayField("intention_types", IntentionJsonArray);
+
+	FString OutputString;
+	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&OutputString);
+	FJsonSerializer::Serialize(JsonObject.ToSharedRef(), Writer);
+
+	FHttpModule* Http = &FHttpModule::Get();
+	TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
+
+	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onInitFinished);
+
+	Request->SetURL("http://localhost:5000/init");
+	Request->SetVerb("POST");
+	Request->SetHeader("Content-Type", "application/json");
+	
+	Request->SetContentAsString(OutputString);
+	Request->ProcessRequest();
+}
+
+void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
+{
+	if (!bWasSuccessful || !Response.IsValid())
+	{
+		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
+
+		return;
+	}
+
+	llmDoingStuff = false;
+	tryNextRequest();
+}
+
 void UActor_Manager::requestDesiresFromLLM()
 {
+	TSharedPtr<FJsonObject> JsonObject = MakeShareable(new FJsonObject());
+
+	JsonObject->SetStringField(TEXT("agent"), FString(enum_to_string(currentAgentRequesting->getAgentID()).c_str()));
+	JsonObject->SetStringField(TEXT("beliefs"), currentAgentRequesting->beliefsToText()); // Texto comun para el llm
+
+	// Mandamos los beliefs
+	FString OutputString;
+	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&OutputString);
+	FJsonSerializer::Serialize(JsonObject.ToSharedRef(), Writer);
+
 	FHttpModule* Http = &FHttpModule::Get();
 	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
 
@@ -186,16 +261,7 @@ void UActor_Manager::requestDesiresFromLLM()
 	Request->SetVerb("POST");
 	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
 
-	TSharedPtr<FJsonObject> JsonPayloadObj = MakeShareable(new FJsonObject());
-
-	JsonPayloadObj->SetStringField(TEXT("beliefs"), currentAgentRequesting->beliefsToText()); // Texto comun para el llm
-
-	// Mandamos los beliefs
-	FString JsonPayloadStr;
-	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&JsonPayloadStr);
-	FJsonSerializer::Serialize(JsonPayloadObj.ToSharedRef(), Writer);
-
-	Request->SetContentAsString(JsonPayloadStr);
+	Request->SetContentAsString(OutputString);
 	Request->ProcessRequest();
 }
 

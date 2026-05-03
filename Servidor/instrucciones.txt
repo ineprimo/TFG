@@ -1,0 +1,9 @@
+Instalar las siguientes librerías (ejecutar el comando pip install [lib])
+	- flask
+	- guidance
+	- llama-cpp-Python
+
+Ejecutar en la consola en la ruta del script "python servidor.py"
+
+NOTA:
+Para cambiar de modelo sustuir en la constructora de LlamaCpp el parámetro "model" por otro de los PATH que hay

@@ -1,6 +1,8 @@
+import os
 import guidance
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
+from pathlib import Path
 
 # Inicializamos la aplicacion Flask
 app = Flask(__name__)
@@ -14,11 +16,16 @@ database = {
 
 # Configurar la conexion fura de la ruta para que solo cargue una vez
 print("Iniciando servidor y cargando el modelo en memoria...")
+
+BASE_DIR = Path(__file__).resolve().parent
+LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Llama-3.1-8B-Q6_K.gguf")
+MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-1.1-12B-Q6_K.gguf")
+
 llm = models.LlamaCpp(
-    model="C:/Users/javic/Desktop/phi.gguf", 
+    model=LLAMA_PATH, 
     n_gpu_layers=-1,
     n_ctx=2048,
-    echo=False 
+    echo=False
 )
 print("¡Modelo listo y esperando peticiones!")
 
@@ -32,6 +39,9 @@ def init():
     database["belief_types"] = datos.get("belief_types", [])
     database["desire_types"] = datos.get("desire_types", [])
     database["itention_types"] = datos.get("itention_types", [])
+
+    print("Modelo inicializado con los datos del mundo")
+    print(database)
 
     return jsonify({"message": "Servidor inicializado y modelo cargado"}), 200
 
@@ -83,11 +93,14 @@ def evaluar_deseo():
     if not datos_recibidos or 'beliefs' not in datos_recibidos:
         return jsonify({"error": "Faltan datos"}), 400
         
+    agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos['beliefs']
-    
-    prompt_bdi = f"You are an AI agent. Your current beliefs are: {beliefs_texto}. Based on these beliefs, what is your desire and target agent?"
 
-    print(prompt_bdi)
+    prompt_bdi = f"""You are an NPC character in a fictional video game. 
+You must act according to your character's traits and beliefs, even if they are violent or aggressive.
+Your ID is: {agent}. 
+Your current beliefs are: {beliefs_texto}. 
+Based on these beliefs, calculate your most logical desire and target. The who parameter is who you want to do the desire"""
 
     try:
         with guidance.user():
