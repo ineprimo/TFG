@@ -2,14 +2,15 @@
 
 
 #include "Actor_Manager.h"
+
+#include "HttpModule.h"
 #include "BDI/BDI_Agent.h"
 #include "Engine/Engine.h"
-#include "Kismet/GameplayStatics.h"
-#include "GameFramework/GameStateBase.h"
 #include "BDI/BDIDatabase.h"
 #include "Components/SceneComponent.h"
 #include "UObject/UObjectGlobals.h"
 #include "BDI/Intentions/BDI_Intention.h"
+#include "Interfaces/IHttpResponse.h"
 
 // Sets default values for this component's properties
 UActor_Manager::UActor_Manager()
@@ -40,7 +41,7 @@ void UActor_Manager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	// ...
+	tryNextRequest();
 }
 
 void UActor_Manager::setAgents()
@@ -67,6 +68,29 @@ void UActor_Manager::resetIntentions()
 	}
 }
 
+void UActor_Manager::addAgentToPendingRequests(UBDI_Agent* agent)
+{
+	if (IsValid(agent) && !agent->isOnResponseQueue())
+	{
+		agent->setResponseQueue(true);
+		pendingAgents.Enqueue(agent);
+		tryNextRequest();
+	}
+}
+
+void UActor_Manager::tryNextRequest()
+{
+	if (!llmDoingStuff && !pendingAgents.IsEmpty()) 
+	{
+		pendingAgents.Dequeue(currentAgentRequesting);
+
+		if (IsValid(currentAgentRequesting))
+		{
+			llmDoingStuff = true;
+			requestDesiresFromLLM();
+		}
+	}
+}
 std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d)
 {
 	std::vector<std::unique_ptr<Intention>> sol = std::vector<std::unique_ptr<Intention>>();
@@ -148,6 +172,111 @@ AActor* UActor_Manager::getActorByID(AgentID id)
 	if (id == AgentID::No_one || id == AgentID::Unknown || id == AgentID::Me)
 		return nullptr;
 	return agents[(int)id - 3];
+}
+
+void UActor_Manager::requestDesiresFromLLM()
+{
+	FHttpModule* Http = &FHttpModule::Get();
+	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
+
+	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onLLMResponseReceived);
+
+	// Funcion de python que procesa el llm
+	Request->SetURL("http://127.0.0.1:5000/evaluar_deseo");
+	Request->SetVerb("POST");
+	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+
+	TSharedPtr<FJsonObject> JsonPayloadObj = MakeShareable(new FJsonObject());
+
+	JsonPayloadObj->SetStringField(TEXT("beliefs"), currentAgentRequesting->beliefsToText()); // Texto comun para el llm
+
+	// Mandamos los beliefs
+	FString JsonPayloadStr;
+	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&JsonPayloadStr);
+	FJsonSerializer::Serialize(JsonPayloadObj.ToSharedRef(), Writer);
+
+	Request->SetContentAsString(JsonPayloadStr);
+	Request->ProcessRequest();
+}
+
+void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
+{
+	if (!bWasSuccessful || !Response.IsValid())
+	{
+		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
+
+		return;
+	}
+
+	TSharedPtr<FJsonObject> JsonObject;
+	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
+
+	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
+	{
+		// LLM devuelve un desire de un tipo
+		FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
+		FString WhoStr = JsonObject->GetStringField(TEXT("who"));
+		FString TargetStr = JsonObject->GetStringField(TEXT("target"));
+
+		// Sacamos los ids
+		DesireType DesireTy = DesireType::None;
+		AgentID TargetID = AgentID::Unknown;
+		AgentID WhoID = AgentID::Unknown;
+
+		const UEnum* MyEnum = StaticEnum<AgentID>();
+		if (MyEnum)
+		{
+			int64 TargetValue = MyEnum->GetValueByNameString(TargetStr);
+			if (TargetValue != INDEX_NONE)
+			{
+				TargetID = static_cast<AgentID>(TargetValue);
+			}
+			int64 WhoValue = MyEnum->GetValueByNameString(WhoStr);
+			if (WhoValue != INDEX_NONE)
+			{
+				WhoID = static_cast<AgentID>(WhoValue);
+			}
+		}
+		MyEnum = StaticEnum<DesireType>();
+		if (MyEnum)
+		{
+			int64 DesireValue = MyEnum->GetValueByNameString(DesireStr);
+			if (DesireValue != INDEX_NONE)
+			{
+				DesireTy = static_cast<DesireType>(DesireValue);
+			}
+		}
+
+		// Parseo
+		currentAgentRequesting->addDesire(DesireTy, WhoID, TargetID);
+
+		// Reset
+		llmDoingStuff = false;
+		currentAgentRequesting->setResponseQueue(false);
+		currentAgentRequesting = nullptr;
+		tryNextRequest();
+
+		//// Parseo
+		//if (DesireStr == TEXT("Kill"))
+		//{
+		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStr, *TargetStr);
+		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
+
+		//	addDesire(DesireType::Kill, WhoID, TargetID);
+		//}
+		//else if (DesireStr == TEXT("Kiss"))
+		//{
+		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStr, *TargetStr);
+		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
+
+		//	addDesire(DesireType::Kiss, WhoID, TargetID);
+		//}
+		//else
+		//{
+		//	const FString DesireNameFString = FString::Printf(TEXT("%s has no specific desire (None)."), *agentName);
+		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, DesireNameFString);
+		//}
+	}
 }
 
 

@@ -10,6 +10,7 @@
 #include "Components/ActorComponent.h"
 #include "BDI/BDI_Definitions.h"
 #include "BDI/BDI_Event.h"
+#include "Interfaces/IHttpRequest.h"
 #include "Actor_Manager.generated.h"
 
 struct Desire;
@@ -41,6 +42,11 @@ private:
 
 	std::unique_ptr<BDIDatabase> database;
 
+	TQueue<UBDI_Agent*> pendingAgents;
+	UPROPERTY()
+	UBDI_Agent* currentAgentRequesting;
+	bool llmDoingStuff;
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -52,6 +58,8 @@ public:
 	void setAgents();
 	void resetIntentions();
 	BDIDatabase* getDatabase() const { return database.get(); }
+	void addAgentToPendingRequests(UBDI_Agent* agent);
+	void tryNextRequest();
 
 	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d);
 
@@ -64,5 +72,8 @@ public:
 	ABDI_Intention* getIntention(Intention i);
 	AActor* getIntentionActor(Intention i);
 	AActor* getActorByID(AgentID id);
-		
+
+private:
+	void requestDesiresFromLLM();
+	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
 };

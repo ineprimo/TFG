@@ -18,9 +18,6 @@
 #include "Dom/JsonValue.h"
 #include "Serialization/JsonWriter.h"
 
-#include "HttpModule.h"
-#include "Interfaces/IHttpResponse.h"
-
 // Sets default values for this component's properties
 UBDI_Agent::UBDI_Agent(): agentID(), manager(nullptr)
 {
@@ -254,6 +251,10 @@ void UBDI_Agent::checkIntentions(std::vector<Intention> new_intentions)
 	}
 }
 
+void UBDI_Agent::updateDesires()
+{
+}
+
 void UBDI_Agent::processEvents()
 {
 	// recoge el siguiente evento del manager
@@ -322,105 +323,6 @@ std::vector<Belief> UBDI_Agent::getBeliefsByType(BeliefType t)
 	}
 
 	return sol;
-}
-
-void UBDI_Agent::requestDesiresFromLLM()
-{
-	FHttpModule* Http = &FHttpModule::Get();
-	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
-
-	Request->OnProcessRequestComplete().BindUObject(this, &UBDI_Agent::onLLMResponseReceived);
-
-	// Funcion de python que procesa el llm
-	Request->SetURL("http://127.0.0.1:5000/evaluar_deseo");
-	Request->SetVerb("POST");
-	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
-
-	TSharedPtr<FJsonObject> JsonPayloadObj = MakeShareable(new FJsonObject());
-
-	JsonPayloadObj->SetStringField(TEXT("beliefs"), beliefsToText()); // Texto comun para el llm
-
-	// Mandamos los beliefs
-	FString JsonPayloadStr;
-	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&JsonPayloadStr);
-	FJsonSerializer::Serialize(JsonPayloadObj.ToSharedRef(), Writer);
-
-	Request->SetContentAsString(JsonPayloadStr);
-	Request->ProcessRequest();
-}
-
-void UBDI_Agent::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
-{
-	if (!bWasSuccessful || !Response.IsValid())
-	{
-		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
-
-		return;
-	}
-
-	TSharedPtr<FJsonObject> JsonObject;
-	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
-
-	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
-	{
-		// LLM devuelve un desire de un tipo
-		FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
-		FString WhoStr = JsonObject->GetStringField(TEXT("who"));
-		FString TargetStr = JsonObject->GetStringField(TEXT("target"));
-
-		// Sacamos los ids
-		DesireType DesireTy = DesireType::None;
-		AgentID TargetID = AgentID::Unknown;
-		AgentID WhoID = AgentID::Unknown;
-
-		const UEnum* MyEnum = StaticEnum<AgentID>();
-		if (MyEnum)
-		{
-			int64 TargetValue = MyEnum->GetValueByNameString(TargetStr);
-			if (TargetValue != INDEX_NONE)
-			{
-				TargetID = static_cast<AgentID>(TargetValue);
-			}
-			int64 WhoValue = MyEnum->GetValueByNameString(WhoStr);
-			if (WhoValue != INDEX_NONE)
-			{
-				WhoID = static_cast<AgentID>(WhoValue);
-			}
-		}
-		MyEnum = StaticEnum<DesireType>();
-		if (MyEnum)
-		{
-			int64 DesireValue = MyEnum->GetValueByNameString(DesireStr);
-			if (DesireValue != INDEX_NONE)
-			{
-				DesireTy = static_cast<DesireType>(DesireValue);
-			}
-		}
-
-		// Parseo
-		addDesire(DesireTy, WhoID, TargetID);
-
-		//// Parseo
-		//if (DesireStr == TEXT("Kill"))
-		//{
-		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStr, *TargetStr);
-		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
-
-		//	addDesire(DesireType::Kill, WhoID, TargetID);
-		//}
-		//else if (DesireStr == TEXT("Kiss"))
-		//{
-		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStr, *TargetStr);
-		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
-
-		//	addDesire(DesireType::Kiss, WhoID, TargetID);
-		//}
-		//else
-		//{
-		//	const FString DesireNameFString = FString::Printf(TEXT("%s has no specific desire (None)."), *agentName);
-		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, DesireNameFString);
-		//}
-	}
 }
 
 FString UBDI_Agent::beliefsToText() const

@@ -54,6 +54,8 @@ private:
 	UPROPERTY()
 	UActor_Manager* manager;
 
+	bool requestedLLMResponse;
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -61,6 +63,9 @@ protected:
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+
+	bool isOnResponseQueue() const { return requestedLLMResponse; }
+	void setResponseQueue(bool b) { requestedLLMResponse = b; }
 
 	AgentID getAgentID();
 	void setBDI(BDIDatabase* d);
@@ -116,6 +121,7 @@ public:
 		if (!hasBelief(belief.name)) 
 		{
 			agent_beliefs.push_back(belief);
+			manager->addAgentToPendingRequests(this);
 		}
 	}
 	std::unique_ptr<Belief> getNewBelief(BeliefType ty, AgentID w, AgentID t, std::string o);
@@ -175,7 +181,14 @@ public:
 
 	void checkIntentions(std::vector<Intention> new_intentions);
 
+	/// <summary>
+	/// Funcion de apoyo que parsea los beliefs a texto comun
+	/// </summary>
+	/// <returns>Beliefs en formato de texto</returns>
+	FString beliefsToText() const;
+
 private:
+	void updateDesires();
 	/// <summary>
 	/// Funcion que parsea los desires que le devuelve el llm y los convierte en objetos de tipo Desire para que el agente los tenga.\n
 	/// Se ejecuta cuando el servidor del llm responde a la peticion de deseos
@@ -184,12 +197,6 @@ private:
 	/// <param name="Response">La respuesta recibida del servidor del llm</param>
 	/// <param name="bWasSuccessful">Indica si la solicitud fue exitosa</param>
 	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, bool bWasSuccessful);
-
-	/// <summary>
-	/// Funcion de apoyo que parsea los beliefs a texto comun
-	/// </summary>
-	/// <returns>Beliefs en formato de texto</returns>
-	FString beliefsToText() const;
 };
 
 
