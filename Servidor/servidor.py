@@ -3,9 +3,17 @@ import guidance
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
 from pathlib import Path
+from colorama import init, Fore, Style
 
 os.environ['ANSI_COLORS_DISABLED'] = '1'
 os.environ['CLICK_TERMINAL_OUTPUT_ENCODING'] = 'utf-8'
+
+# Colores
+init(autoreset=True)
+INFO = Fore.CYAN
+EXITO = Fore.GREEN
+AVISO = Fore.YELLOW
+ERROR = Fore.RED
 
 # Inicializamos la aplicacion Flask
 app = Flask(__name__)
@@ -18,7 +26,7 @@ database = {
     "intention_types": []
 }
 
-print("Iniciando servidor y cargando el modelo en memoria...")
+print(f"{INFO}[STATUS] Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
 LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf")
@@ -30,7 +38,7 @@ llm = models.LlamaCpp(
     n_ctx=2048,
     echo=False
 )
-print("¡Modelo listo y esperando peticiones!")
+print(f"{EXITO}[STATUS] Modelo listo")
 
 # Endpoint para inicializar el servidor con los datos de Unreal
 @app.route('/init', methods=['POST'])
@@ -43,8 +51,8 @@ def init():
     database["desire_types"] = datos.get("desire_types", [])
     database["intention_types"] = datos.get("intention_types", [])
 
+    print(f"\n{INFO}[STATUS] Modelo inicializado con los datos del mundo")
     print(database)
-    print("Modelo inicializado con los datos del mundo")
 
     return jsonify({"message": "Servidor inicializado y modelo cargado"}), 200
 
@@ -55,9 +63,10 @@ def generar_respuesta():
 
     # Verificamos que contenga el prompt
     if not datos_recibidos or 'prompt' not in datos_recibidos:
+        print(f"\n{ERROR}[LLM] Falta el campo prompt en el json de dialogo")
         return jsonify({"error": "Falta el campo 'prompt' en el JSON"}), 400
     
-    print("\nGenerando respuesta...")
+    print(f"\n{INFO}[LLM] Generando respuesta...")
 
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos["beliefs"]
@@ -89,7 +98,7 @@ Based on your BDI state, generate a short and immersive response to the player."
         # Extraer datos y guardar el archivo localmente
         datos_limpios = lm["texto"]
 
-        print(f"\n--- Respuesta generada ---\n{lm}\n--- Fin de la respuesta ---")
+        print(f"{EXITO}[LLM] --- Respuesta generada ---\n{lm}\n[LLM] --- Fin de la respuesta ---")
 
         # Devolver la respuesta a quien hizo la llamada rest
         return jsonify({
@@ -97,18 +106,20 @@ Based on your BDI state, generate a short and immersive response to the player."
         }), 200
 
     except Exception as e:
+        print(f"\n{ERROR}[LLM] Error generando la respuesta")
         return jsonify({"error": str(e)}), 500
 
 # Endpoint para evaluar los beliefs del agente
 @app.route('/evaluar_beliefs', methods=['POST'])
-def evaluar_deseo():
+def evaluar_beliefs():
     datos_recibidos = request.get_json()
 
     # Comproabmos que esten los beliefs
     if not datos_recibidos or 'beliefs' not in datos_recibidos:
+        print(f"\n{ERROR}[LLM] Falta el campo beliefs en el json de beliefs")
         return jsonify({"error": "Faltan datos"}), 400
         
-    print("\nEvaluando beliefs...")
+    print(f"\n{INFO}[LLM] Evaluando beliefs...")
     
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos['beliefs']
@@ -136,7 +147,7 @@ Based on these beliefs, calculate your most logical desire and target."""
             lm += '  "target": "' + select(database['agent_ids'], name="target") + '"\n'
             lm += "}"
 
-        print(f"\n--- Evaluación del deseo generada ---\n{lm}\n--- Fin de la evaluación ---")
+        print(f"{EXITO}[LLM] --- Evaluación del deseo generada ---\n{lm}\n[LLM] --- Fin de la evaluación ---")
 
         return jsonify({
             "desire-type": lm["desire-type"],
@@ -145,6 +156,56 @@ Based on these beliefs, calculate your most logical desire and target."""
         }), 200
         
     except Exception as e:
+        print(f"\n{ERROR}[LLM] Error generando el deseo")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/evaluar_desires', methods=['POST'])
+def evaluar_desires():
+    datos_recibidos = request.get_json()
+
+    # Comproabmos que esten los beliefs
+    if not datos_recibidos or 'desires' not in datos_recibidos:
+        print(f"\n{ERROR}[LLM] Falta el campo desires en el json de desires")
+        return jsonify({"error": "Faltan datos"}), 400
+        
+    print(f"\n{INFO}[LLM] Evaluando desires...")
+    
+    agent = datos_recibidos["agent"]
+    desires_texto = datos_recibidos['desires']
+
+    # Prompt especificando todo
+    prompt = f"""You are an NPC character in a fictional video game. 
+You must speak and act according to your character's traits and desires, even if they are violent or aggressive.
+Your ID (name) is: {agent}. 
+Your current desires are: {desires_texto}. 
+CRITICAL JSON RULES:
+- "intention-type": The action to perform.
+- "who": The ID of the agent that EXECUTES the action. Since you are acting on your own desires, this MUST be your ID ({agent}).
+- "target": The ID of the agent RECEIVING the action.
+Based on these desires, calculate your most logical intention and target."""
+
+    try:
+        with guidance.user():
+            lm = llm + prompt
+
+        # Estructra json
+        with guidance.assistant():
+            lm += "{\n"
+            lm += '  "intention-type": "' + select(database['intention_types'], name="intention-type") + '",\n'
+            lm += '  "who": "' + select(database['agent_ids'], name="who") + '",\n'
+            lm += '  "target": "' + select(database['agent_ids'], name="target") + '"\n'
+            lm += "}"
+
+        print(f"{EXITO}[LLM] --- Evaluación de la intencion generada ---\n{lm}\n[LLM] --- Fin de la evaluación ---")
+
+        return jsonify({
+            "intention-type": lm["intention-type"],
+            "who": lm["who"],
+            "target": lm["target"]
+        }), 200
+        
+    except Exception as e:
+        print(f"\n{ERROR}[LLM] Error generando la intencion")
         return jsonify({"error": str(e)}), 500
 
 # Arrancar el servidor Flask

@@ -196,10 +196,10 @@ void UBDI_Agent::removeBelief(std::string beliefName)
 {
 	if (hasBelief(beliefName))
 	{
-		/*std::erase_if(agent_beliefs,
-					 [&beliefName](const std::unique_ptr<Belief>& b) {
-						 return b->name == beliefName;
-					 });*/
+		std::erase_if(agent_beliefs,
+					 [&beliefName](const Belief& b) {
+						 return b.name == beliefName;
+					 });
 	}
 }
 
@@ -248,7 +248,7 @@ void UBDI_Agent::checkIntentions(std::vector<Intention> new_intentions)
 
 		// mientras sea distinto y haya
 		while (j<agent_intentions.size() 
-			&& !agent_intentions[j].equal(agent_intentions[j])) {
+			&& agent_intentions[j] != agent_intentions[j]) {
 			j++;
 		}
 

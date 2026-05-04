@@ -3,9 +3,7 @@
 
 #include "BDI/BDI_Agent.h"
 #include "BDI_Task.h"
-#include "UObject/UnrealTypePrivate.h"
 #include "UObject/UnrealType.h"
-#include "UObject/PropertyPathFunctions.h"
 
 ABDI_Task::ABDI_Task()
 {

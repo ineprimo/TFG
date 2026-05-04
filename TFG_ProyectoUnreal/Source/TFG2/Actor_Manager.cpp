@@ -259,6 +259,8 @@ void UActor_Manager::requestDesiresFromLLM()
 		Request->SetURL("http://127.0.0.1:5000/evaluar_beliefs");
 		break;
 	case RequestType::Intention:
+		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText()); // Texto comun para el llm
+		Request->SetURL("http://127.0.0.1:5000/evaluar_desires");
 		break;
 	case RequestType::Dialogue:
 		JsonObject->SetStringField(TEXT("prompt"), currentRequest.payloadText);
@@ -299,57 +301,42 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 
 	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
 	{
-		if (currentRequest.type == RequestType::Desire)
+		if (currentRequest.type == RequestType::Dialogue)
+		{
+			FString response = JsonObject->GetStringField(TEXT("response"));
+			dialogueRequested(response);
+		}
+		else
 		{
 			// LLM devuelve un desire de un tipo
-			FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
 			FString WhoStr = JsonObject->GetStringField(TEXT("who"));
 			FString TargetStr = JsonObject->GetStringField(TEXT("target"));
 
 			// Sacamos los ids
-			DesireType DesireTy = DesireType::None;
 			AgentID TargetID = AgentID::Unknown;
 			AgentID WhoID = AgentID::Unknown;
-
-			const UEnum* MyEnum = StaticEnum<AgentID>();
-			if (MyEnum)
+			const UEnum* myEnum = StaticEnum<AgentID>();
+			if (myEnum)
 			{
-				int64 TargetValue = MyEnum->GetValueByNameString(TargetStr);
+				int64 TargetValue = myEnum->GetValueByNameString(TargetStr);
 				if (TargetValue != INDEX_NONE)
 				{
 					TargetID = static_cast<AgentID>(TargetValue);
 				}
-				int64 WhoValue = MyEnum->GetValueByNameString(WhoStr);
+				int64 WhoValue = myEnum->GetValueByNameString(WhoStr);
 				if (WhoValue != INDEX_NONE)
 				{
 					WhoID = static_cast<AgentID>(WhoValue);
 				}
 			}
-			MyEnum = StaticEnum<DesireType>();
-			if (MyEnum)
+
+			if (currentRequest.type == RequestType::Desire)
 			{
-				int64 DesireValue = MyEnum->GetValueByNameString(DesireStr);
-				if (DesireValue != INDEX_NONE)
-				{
-					DesireTy = static_cast<DesireType>(DesireValue);
-				}
+				desiresRequested(WhoID, TargetID, JsonObject);
 			}
-
-			// Parseo
-			currentRequest.agent->addDesire(DesireTy, WhoID, TargetID);
-		}
-		else
-		{
-			FString response = JsonObject->GetStringField(TEXT("response"));
-
-			UWidgetComponent* widgetComp = currentRequest.agent->GetOwner()->FindComponentByClass<UWidgetComponent>();
-			if (widgetComp && widgetComp->GetUserWidgetObject())
+			else
 			{
-				UUserWidget* widget = widgetComp->GetUserWidgetObject();
-				if (widget->GetClass()->ImplementsInterface(UUI_Text::StaticClass()))
-				{
-					IUI_Text::Execute_updateText(widget, response);
-				}
+				intentionsRequested(WhoID, TargetID, JsonObject);
 			}
 		}
 
@@ -358,6 +345,57 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		currentRequest.agent->setResponseQueue(false);
 		currentRequest = FTicket();
 		tryNextRequest();
+	}
+}
+
+void UActor_Manager::desiresRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
+{
+	FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
+
+	DesireType DesireTy = DesireType::None;
+	const UEnum* myEnum = StaticEnum<DesireType>();
+	if (myEnum)
+	{
+		int64 DesireValue = myEnum->GetValueByNameString(DesireStr);
+		if (DesireValue != INDEX_NONE)
+		{
+			DesireTy = static_cast<DesireType>(DesireValue);
+		}
+	}
+
+	// Parseo
+	currentRequest.agent->addDesire(DesireTy, who, target);
+}
+
+void UActor_Manager::intentionsRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
+{
+	FString IntentionStr = JsonObject->GetStringField(TEXT("intention-type"));
+
+	IntentionType IntentionTy = IntentionType::None;
+	const UEnum* myEnum = StaticEnum<DesireType>();
+	if (myEnum)
+	{
+		int64 DesireValue = myEnum->GetValueByNameString(IntentionStr);
+		if (DesireValue != INDEX_NONE)
+		{
+			IntentionTy = static_cast<IntentionType>(DesireValue);
+		}
+	}
+
+	// Parseo
+	//currentRequest.agent->addIntention(IntentionTy, who, target);
+}
+
+void UActor_Manager::dialogueRequested(const FString& response) const
+{
+	UWidgetComponent* widgetComp = currentRequest.agent->GetOwner()->FindComponentByClass<UWidgetComponent>();
+	if (widgetComp && widgetComp->GetUserWidgetObject())
+	{
+		UUserWidget* widget = widgetComp->GetUserWidgetObject();
+		if (widget->GetClass()->ImplementsInterface(UUI_Text::StaticClass()))
+		{
+			IUI_Text::Execute_updateText(widget, response);
+		}
 	}
 }
 

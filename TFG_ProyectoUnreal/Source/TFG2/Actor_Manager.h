@@ -76,7 +76,11 @@ public:
 	void initLLM();
 
 private:
+	void onInitFinished(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
 	void requestDesiresFromLLM();
 	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
-	void onInitFinished(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
+
+	void desiresRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
+	void intentionsRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
+	void dialogueRequested(const FString& response) const;
 };
