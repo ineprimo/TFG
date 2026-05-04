@@ -42,9 +42,8 @@ private:
 
 	std::unique_ptr<BDIDatabase> database;
 
-	TQueue<UBDI_Agent*> pendingAgents;
-	UPROPERTY()
-	UBDI_Agent* currentAgentRequesting;
+	TArray<FTicket> pendingTickets;
+	FTicket currentRequest;
 	bool llmDoingStuff;
 
 protected:
@@ -58,7 +57,7 @@ public:
 	void setAgents();
 	void resetIntentions();
 	BDIDatabase* getDatabase() const { return database.get(); }
-	void addAgentToPendingRequests(UBDI_Agent* agent);
+	void addAgentToPendingRequests(FTicket t);
 	void tryNextRequest();
 
 	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d);

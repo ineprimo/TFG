@@ -4,6 +4,9 @@ from guidance import models, gen, select
 from flask import Flask, request, jsonify
 from pathlib import Path
 
+os.environ['ANSI_COLORS_DISABLED'] = '1'
+os.environ['CLICK_TERMINAL_OUTPUT_ENCODING'] = 'utf-8'
+
 # Inicializamos la aplicacion Flask
 app = Flask(__name__)
 
@@ -11,7 +14,7 @@ database = {
     "agent_ids": [],
     "belief_types": [],
     "desire_types": [],
-    "itention_types": []
+    "intention_types": []
 }
 
 # Configurar la conexion fura de la ruta para que solo cargue una vez
@@ -38,7 +41,7 @@ def init():
     database["agent_ids"] = datos.get("agent_ids", [])
     database["belief_types"] = datos.get("belief_types", [])
     database["desire_types"] = datos.get("desire_types", [])
-    database["itention_types"] = datos.get("itention_types", [])
+    database["intention_types"] = datos.get("intention_types", [])
 
     print("Modelo inicializado con los datos del mundo")
     print(database)
@@ -54,23 +57,33 @@ def generar_respuesta():
     # Verificamos que contenga el prompt
     if not datos_recibidos or 'prompt' not in datos_recibidos:
         return jsonify({"error": "Falta el campo 'prompt' en el JSON"}), 400
+    
+    agent = datos_recibidos["agent"]
+    beliefs_texto = datos_recibidos["beliefs"]
+    desires_texto = datos_recibidos['desires']
+    intentions_texto = datos_recibidos['intentions']
+    user_prompt = datos_recibidos['prompt']
         
-    prompt_usuario = f"""Based on the following beliefs, desires and intentions, generate a response to the user prompt.\n\n
-                            Beliefs: {database['belief_types']}\n
-                            Desires: {database['desire_types']}\n
-                            Intentions: {database['itention_types']}\n\n
-                            User prompt: {datos_recibidos['prompt']}"""
-
-    print(prompt_usuario)
+# Definimos una identidad y contexto más fuertes para el NPC
+    prompt = f"""You are an NPC character in a fictional video game. 
+You must speak and act according to your character's traits and current state. 
+Be concise and stay in character at all times.
+- Your ID (name) is: {agent}
+Your current mental state (BDI):
+- Beliefs (What you know/think): {beliefs_texto}
+- Desires (What you want): {desires_texto}
+- Intentions (What you are doing): {intentions_texto}
+The player approaches you and says: "{user_prompt}"
+Based on your BDI state, generate a short and immersive response to the player."""
     
     try:
         # Construir el programa de guidance
         with guidance.user():
-            lm = llm + prompt_usuario
+            lm = llm + prompt
 
         with guidance.assistant():
             # Forzamos la estructura json
-            lm += gen(name="texto")
+            lm += gen(name="texto", max_tokens=100, stop=".")
 
         # Extraer datos y guardar el archivo localmente
         datos_limpios = lm["texto"]
@@ -79,7 +92,7 @@ def generar_respuesta():
 
         # Devolver la respuesta a quien hizo la llamada rest
         return jsonify({
-            "respuesta": datos_limpios
+            "response": datos_limpios
         }), 200
 
     except Exception as e:
@@ -97,8 +110,8 @@ def evaluar_deseo():
     beliefs_texto = datos_recibidos['beliefs']
 
     prompt_bdi = f"""You are an NPC character in a fictional video game. 
-You must act according to your character's traits and beliefs, even if they are violent or aggressive.
-Your ID is: {agent}. 
+You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive.
+Your ID (name) is: {agent}. 
 Your current beliefs are: {beliefs_texto}. 
 CRITICAL JSON RULES:
 - "desire-type": The action to perform.

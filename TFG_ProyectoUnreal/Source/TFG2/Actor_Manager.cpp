@@ -68,23 +68,23 @@ void UActor_Manager::resetIntentions()
 	}
 }
 
-void UActor_Manager::addAgentToPendingRequests(UBDI_Agent* agent)
+void UActor_Manager::addAgentToPendingRequests(FTicket t)
 {
-	if (IsValid(agent) && !agent->isOnResponseQueue())
+	if (IsValid(t.agent) && !t.agent->isOnResponseQueue())
 	{
-		agent->setResponseQueue(true);
-		pendingAgents.Enqueue(agent);
+		t.agent->setResponseQueue(true);
+		pendingTickets.HeapPush(t);
 		tryNextRequest();
 	}
 }
 
 void UActor_Manager::tryNextRequest()
 {
-	if (!llmDoingStuff && !pendingAgents.IsEmpty()) 
+	if (!llmDoingStuff && !pendingTickets.IsEmpty()) 
 	{
-		pendingAgents.Dequeue(currentAgentRequesting);
+		pendingTickets.HeapPop(currentRequest);
 
-		if (IsValid(currentAgentRequesting))
+		if (IsValid(currentRequest.agent))
 		{
 			llmDoingStuff = true;
 			requestDesiresFromLLM();
@@ -241,26 +241,44 @@ void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponse
 
 void UActor_Manager::requestDesiresFromLLM()
 {
+	// Inicializando la llamada y el json
+	FHttpModule* Http = &FHttpModule::Get();
+	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
 	TSharedPtr<FJsonObject> JsonObject = MakeShareable(new FJsonObject());
 
-	JsonObject->SetStringField(TEXT("agent"), FString(enum_to_string(currentAgentRequesting->getAgentID()).c_str()));
-	JsonObject->SetStringField(TEXT("beliefs"), currentAgentRequesting->beliefsToText()); // Texto comun para el llm
+	// El agente siempre viaja
+	JsonObject->SetStringField(TEXT("agent"), FString(enum_to_string(currentRequest.agent->getAgentID()).c_str()));
 
-	// Mandamos los beliefs
+	// Segun el tipo de peticion
+	switch (currentRequest.type)
+	{
+	case RequestType::Desire:
+		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText()); // Texto comun para el llm
+		Request->SetURL("http://127.0.0.1:5000/evaluar_deseo");
+		break;
+	case RequestType::Intention:
+		break;
+	case RequestType::Dialogue:
+		JsonObject->SetStringField(TEXT("prompt"), currentRequest.payloadText);
+		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText());
+		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText());
+		JsonObject->SetStringField(TEXT("intentions"), currentRequest.agent->intentionsToText());
+		Request->SetURL("http://127.0.0.1:5000/generar_respuesta");
+		break;
+	case RequestType::None:
+	default:
+		break;
+	}
+		
+	// Serializacion del json
 	FString OutputString;
 	TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&OutputString);
 	FJsonSerializer::Serialize(JsonObject.ToSharedRef(), Writer);
 
-	FHttpModule* Http = &FHttpModule::Get();
-	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
-
+	// Cosas de la llamada http
 	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onLLMResponseReceived);
-
-	// Funcion de python que procesa el llm
-	Request->SetURL("http://127.0.0.1:5000/evaluar_deseo");
 	Request->SetVerb("POST");
 	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
-
 	Request->SetContentAsString(OutputString);
 	Request->ProcessRequest();
 }
@@ -279,47 +297,55 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 
 	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
 	{
-		// LLM devuelve un desire de un tipo
-		FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
-		FString WhoStr = JsonObject->GetStringField(TEXT("who"));
-		FString TargetStr = JsonObject->GetStringField(TEXT("target"));
-
-		// Sacamos los ids
-		DesireType DesireTy = DesireType::None;
-		AgentID TargetID = AgentID::Unknown;
-		AgentID WhoID = AgentID::Unknown;
-
-		const UEnum* MyEnum = StaticEnum<AgentID>();
-		if (MyEnum)
+		if (currentRequest.type == RequestType::Desire)
 		{
-			int64 TargetValue = MyEnum->GetValueByNameString(TargetStr);
-			if (TargetValue != INDEX_NONE)
-			{
-				TargetID = static_cast<AgentID>(TargetValue);
-			}
-			int64 WhoValue = MyEnum->GetValueByNameString(WhoStr);
-			if (WhoValue != INDEX_NONE)
-			{
-				WhoID = static_cast<AgentID>(WhoValue);
-			}
-		}
-		MyEnum = StaticEnum<DesireType>();
-		if (MyEnum)
-		{
-			int64 DesireValue = MyEnum->GetValueByNameString(DesireStr);
-			if (DesireValue != INDEX_NONE)
-			{
-				DesireTy = static_cast<DesireType>(DesireValue);
-			}
-		}
+			// LLM devuelve un desire de un tipo
+			FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
+			FString WhoStr = JsonObject->GetStringField(TEXT("who"));
+			FString TargetStr = JsonObject->GetStringField(TEXT("target"));
 
-		// Parseo
-		currentAgentRequesting->addDesire(DesireTy, WhoID, TargetID);
+			// Sacamos los ids
+			DesireType DesireTy = DesireType::None;
+			AgentID TargetID = AgentID::Unknown;
+			AgentID WhoID = AgentID::Unknown;
+
+			const UEnum* MyEnum = StaticEnum<AgentID>();
+			if (MyEnum)
+			{
+				int64 TargetValue = MyEnum->GetValueByNameString(TargetStr);
+				if (TargetValue != INDEX_NONE)
+				{
+					TargetID = static_cast<AgentID>(TargetValue);
+				}
+				int64 WhoValue = MyEnum->GetValueByNameString(WhoStr);
+				if (WhoValue != INDEX_NONE)
+				{
+					WhoID = static_cast<AgentID>(WhoValue);
+				}
+			}
+			MyEnum = StaticEnum<DesireType>();
+			if (MyEnum)
+			{
+				int64 DesireValue = MyEnum->GetValueByNameString(DesireStr);
+				if (DesireValue != INDEX_NONE)
+				{
+					DesireTy = static_cast<DesireType>(DesireValue);
+				}
+			}
+
+			// Parseo
+			currentRequest.agent->addDesire(DesireTy, WhoID, TargetID);
+		}
+		else
+		{
+			FString Response = JsonObject->GetStringField(TEXT("response"));
+			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, Response);
+		}
 
 		// Reset
 		llmDoingStuff = false;
-		currentAgentRequesting->setResponseQueue(false);
-		currentAgentRequesting = nullptr;
+		currentRequest.agent->setResponseQueue(false);
+		currentRequest = FTicket();
 		tryNextRequest();
 
 		//// Parseo

@@ -7,6 +7,8 @@
 #include <vector>
 #include "BDI_Definitions.generated.h"
 
+class UBDI_Agent;
+
 template<typename T>
 static std::string enum_to_string(const T& a)
 {
@@ -19,6 +21,34 @@ static std::string enum_to_string(const T& a)
 
 	return "Invalid";
 }
+
+UENUM(BlueprintType)
+enum class RequestType : uint8 {
+	None,
+	Desire,
+	Intention,
+	Dialogue
+};
+
+USTRUCT()
+struct FTicket
+{
+	GENERATED_BODY()
+	
+	UPROPERTY()
+	UBDI_Agent* agent;
+	RequestType type;
+	FString payloadText;
+
+	FTicket() : agent(nullptr), type(RequestType::None), payloadText(TEXT("")) {}
+	FTicket(UBDI_Agent* a, RequestType t) : agent(a), type(t), payloadText(TEXT("")) {}
+	FTicket(UBDI_Agent* a, RequestType t, const FString& payload) : agent(a), type(t), payloadText(payload) {}
+
+	bool operator<(const FTicket& Other) const
+	{
+		return this->type < Other.type;
+	}
+};
 
 UENUM(BlueprintType)
 enum class AgentID : uint8 {

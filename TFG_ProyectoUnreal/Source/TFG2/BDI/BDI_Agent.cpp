@@ -49,6 +49,18 @@ void UBDI_Agent::TickComponent(float DeltaTime, ELevelTick TickType, FActorCompo
 	runAgentLoop();
 }
 
+void UBDI_Agent::sendTicket(RequestType t)
+{
+	const FTicket ticket = FTicket(this, t);
+	manager->addAgentToPendingRequests(ticket);
+}
+
+void UBDI_Agent::sendDialogueTicket(const FString& text)
+{
+	FTicket dialogueTicket(this, RequestType::Dialogue, text);
+	manager->addAgentToPendingRequests(dialogueTicket);
+}
+
 AgentID UBDI_Agent::getAgentID()
 {
 	return agentID;
@@ -331,6 +343,26 @@ FString UBDI_Agent::beliefsToText() const
 	for (const auto& belief : agent_beliefs)
 	{
 		ContextText += FString(belief.name.c_str()) + ". ";
+	}
+	return ContextText;
+}
+
+FString UBDI_Agent::desiresToText() const
+{
+	FString ContextText = "";
+	for (const auto& desire : agent_desires)
+	{
+		ContextText += FString(desire.name.c_str()) + ". ";
+	}
+	return ContextText;
+}
+
+FString UBDI_Agent::intentionsToText() const
+{
+	FString ContextText = "";
+	for (const auto& intention : agent_intentions)
+	{
+		ContextText += FString(intention.name.c_str()) + ". ";
 	}
 	return ContextText;
 }
