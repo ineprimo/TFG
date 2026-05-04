@@ -58,6 +58,8 @@ def generar_respuesta():
     if not datos_recibidos or 'prompt' not in datos_recibidos:
         return jsonify({"error": "Falta el campo 'prompt' en el JSON"}), 400
     
+    print("Generando respuesta")
+
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos["beliefs"]
     desires_texto = datos_recibidos['desires']
@@ -106,6 +108,8 @@ def evaluar_deseo():
     if not datos_recibidos or 'beliefs' not in datos_recibidos:
         return jsonify({"error": "Faltan datos"}), 400
         
+    print("Evaluando beliefs")
+    
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos['beliefs']
 

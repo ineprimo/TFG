@@ -4,12 +4,14 @@
 #include "Actor_Manager.h"
 
 #include "HttpModule.h"
+#include "UI_Text.h"
 #include "BDI/BDI_Agent.h"
 #include "Engine/Engine.h"
 #include "BDI/BDIDatabase.h"
 #include "Components/SceneComponent.h"
 #include "UObject/UObjectGlobals.h"
 #include "BDI/Intentions/BDI_Intention.h"
+#include "Components/WidgetComponent.h"
 #include "Interfaces/IHttpResponse.h"
 
 // Sets default values for this component's properties
@@ -338,8 +340,17 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		}
 		else
 		{
-			FString Response = JsonObject->GetStringField(TEXT("response"));
-			GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, Response);
+			FString response = JsonObject->GetStringField(TEXT("response"));
+
+			UWidgetComponent* widgetComp = currentRequest.agent->GetOwner()->FindComponentByClass<UWidgetComponent>();
+			if (widgetComp && widgetComp->GetUserWidgetObject())
+			{
+				UUserWidget* widget = widgetComp->GetUserWidgetObject();
+				if (widget->GetClass()->ImplementsInterface(UUI_Text::StaticClass()))
+				{
+					IUI_Text::Execute_updateText(widget, response);
+				}
+			}
 		}
 
 		// Reset
@@ -347,27 +358,6 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		currentRequest.agent->setResponseQueue(false);
 		currentRequest = FTicket();
 		tryNextRequest();
-
-		//// Parseo
-		//if (DesireStr == TEXT("Kill"))
-		//{
-		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kill %s"), *WhoStr, *TargetStr);
-		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Red, DesireNameFString);
-
-		//	addDesire(DesireType::Kill, WhoID, TargetID);
-		//}
-		//else if (DesireStr == TEXT("Kiss"))
-		//{
-		//	const FString DesireNameFString = FString::Printf(TEXT("%s wants to kiss %s"), *WhoStr, *TargetStr);
-		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Magenta, DesireNameFString);
-
-		//	addDesire(DesireType::Kiss, WhoID, TargetID);
-		//}
-		//else
-		//{
-		//	const FString DesireNameFString = FString::Printf(TEXT("%s has no specific desire (None)."), *agentName);
-		//	GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::White, DesireNameFString);
-		//}
 	}
 }
 
