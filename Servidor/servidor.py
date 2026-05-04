@@ -93,7 +93,7 @@ Based on your BDI state, generate a short and immersive response to the player."
 
         # Forzamos la estructura json
         with guidance.assistant():
-            lm += gen(name="texto", max_tokens=100, stop=".")
+            lm += gen(name="texto", max_tokens=70, stop=".")
 
         # Extraer datos y guardar el archivo localmente
         datos_limpios = lm["texto"]
