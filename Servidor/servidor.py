@@ -10,6 +10,7 @@ os.environ['CLICK_TERMINAL_OUTPUT_ENCODING'] = 'utf-8'
 # Inicializamos la aplicacion Flask
 app = Flask(__name__)
 
+# Configuracion del mundo
 database = {
     "agent_ids": [],
     "belief_types": [],
@@ -17,7 +18,6 @@ database = {
     "intention_types": []
 }
 
-# Configurar la conexion fura de la ruta para que solo cargue una vez
 print("Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -43,22 +43,21 @@ def init():
     database["desire_types"] = datos.get("desire_types", [])
     database["intention_types"] = datos.get("intention_types", [])
 
-    print("Modelo inicializado con los datos del mundo")
     print(database)
+    print("Modelo inicializado con los datos del mundo")
 
     return jsonify({"message": "Servidor inicializado y modelo cargado"}), 200
 
 # Endpoint para generar un texti del agente como respuesta al usuario
 @app.route('/generar_respuesta', methods=['POST'])
 def generar_respuesta():
-    # Capturamos el json de la llamada rest
     datos_recibidos = request.get_json()
 
     # Verificamos que contenga el prompt
     if not datos_recibidos or 'prompt' not in datos_recibidos:
         return jsonify({"error": "Falta el campo 'prompt' en el JSON"}), 400
     
-    print("Generando respuesta")
+    print("\nGenerando respuesta...")
 
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos["beliefs"]
@@ -66,7 +65,7 @@ def generar_respuesta():
     intentions_texto = datos_recibidos['intentions']
     user_prompt = datos_recibidos['prompt']
         
-# Definimos una identidad y contexto más fuertes para el NPC
+    # Prompt especificando todo
     prompt = f"""You are an NPC character in a fictional video game. 
 You must speak and act according to your character's traits and current state. 
 Be concise and stay in character at all times.
@@ -83,14 +82,14 @@ Based on your BDI state, generate a short and immersive response to the player."
         with guidance.user():
             lm = llm + prompt
 
+        # Forzamos la estructura json
         with guidance.assistant():
-            # Forzamos la estructura json
             lm += gen(name="texto", max_tokens=100, stop=".")
 
         # Extraer datos y guardar el archivo localmente
         datos_limpios = lm["texto"]
 
-        print(f"--- Respuesta generada ---\n{lm}\n--- Fin de la respuesta ---")
+        print(f"\n--- Respuesta generada ---\n{lm}\n--- Fin de la respuesta ---")
 
         # Devolver la respuesta a quien hizo la llamada rest
         return jsonify({
@@ -100,20 +99,22 @@ Based on your BDI state, generate a short and immersive response to the player."
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-@app.route('/evaluar_deseo', methods=['POST'])
+# Endpoint para evaluar los beliefs del agente
+@app.route('/evaluar_beliefs', methods=['POST'])
 def evaluar_deseo():
     datos_recibidos = request.get_json()
 
-    # Ahora requerimos que Unreal nos pase tanto los beliefs como los targets válidos
+    # Comproabmos que esten los beliefs
     if not datos_recibidos or 'beliefs' not in datos_recibidos:
         return jsonify({"error": "Faltan datos"}), 400
         
-    print("Evaluando beliefs")
+    print("\nEvaluando beliefs...")
     
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos['beliefs']
 
-    prompt_bdi = f"""You are an NPC character in a fictional video game. 
+    # Prompt especificando todo
+    prompt = f"""You are an NPC character in a fictional video game. 
 You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive.
 Your ID (name) is: {agent}. 
 Your current beliefs are: {beliefs_texto}. 
@@ -125,8 +126,9 @@ Based on these beliefs, calculate your most logical desire and target."""
 
     try:
         with guidance.user():
-            lm = llm + prompt_bdi
+            lm = llm + prompt
 
+        # Estructra json
         with guidance.assistant():
             lm += "{\n"
             lm += '  "desire-type": "' + select(database['desire_types'], name="desire-type") + '",\n'
@@ -134,7 +136,7 @@ Based on these beliefs, calculate your most logical desire and target."""
             lm += '  "target": "' + select(database['agent_ids'], name="target") + '"\n'
             lm += "}"
 
-        print(f"--- Evaluación del deseo generada ---\n{lm}\n--- Fin de la evaluación ---")
+        print(f"\n--- Evaluación del deseo generada ---\n{lm}\n--- Fin de la evaluación ---")
 
         return jsonify({
             "desire-type": lm["desire-type"],

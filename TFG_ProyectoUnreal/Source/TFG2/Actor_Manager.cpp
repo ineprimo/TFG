@@ -256,7 +256,7 @@ void UActor_Manager::requestDesiresFromLLM()
 	{
 	case RequestType::Desire:
 		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText()); // Texto comun para el llm
-		Request->SetURL("http://127.0.0.1:5000/evaluar_deseo");
+		Request->SetURL("http://127.0.0.1:5000/evaluar_beliefs");
 		break;
 	case RequestType::Intention:
 		break;
