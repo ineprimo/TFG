@@ -3,6 +3,7 @@ Instalar las siguientes librerías (ejecutar el comando pip install [lib])
 	- flask
 	- guidance
 	- llama-cpp-Python
+	- colorama
 
 Ejecutar en la consola en la ruta del script "python servidor.py" antes de iniciar el juego
 

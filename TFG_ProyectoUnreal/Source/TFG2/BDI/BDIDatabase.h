@@ -40,7 +40,7 @@ struct Belief {
 
 	std::string object;
 	
-	bool equal(const Belief& b) const {
+	bool operator==(const Belief& b) const {
 		if(object == "None")
 			return b.type == type 
 			&& b.name == name 
@@ -80,7 +80,7 @@ struct Desire {
 	AgentID who;
 	AgentID target;
 
-	bool equal(const Desire& d) const {
+	bool operator==(const Desire& d) const {
 		return d.type == type
 			&& d.name == name
 			&& d.who == who
@@ -110,14 +110,12 @@ struct Intention {
 	AgentID who;
 	AgentID target;
 
-	bool equal(const Intention& i) const {
+	bool operator==(const Intention& i) const {
 		return i.type == type
 			&& i.name == name
 			&& i.who == who
 			&& i.target == target;
 	}
-
-
 };
 #pragma endregion
 
@@ -159,7 +157,7 @@ struct rule {
 		int indx = 0;
 		while(indx < beliefs.size() && equal){
 			int i = 0;
-			while (i < b.size() && !beliefs[indx].equal(b[i])) {
+			while (i < b.size() && beliefs[indx] != b[i]) {
 				i++;
 			}
 			if (i > b.size()) equal = false;
@@ -172,7 +170,7 @@ struct rule {
 		int indx = 0;
 		while (indx < desires.size() && equal) {
 			int i = 0;
-			while (i < d.size() && !desires[indx].equal(d[i])) {
+			while (i < d.size() && desires[indx] != d[i]) {
 				i++;
 			}
 			if (i > d.size()) equal = false;

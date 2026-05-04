@@ -196,10 +196,12 @@ void UBDI_Agent::removeBelief(std::string beliefName)
 {
 	if (hasBelief(beliefName))
 	{
-		/*std::erase_if(agent_beliefs,
-					 [&beliefName](const std::unique_ptr<Belief>& b) {
-						 return b->name == beliefName;
-					 });*/
+		std::erase_if(agent_beliefs,
+					 [&beliefName](const Belief& b) {
+						 return b.name == beliefName;
+					 });
+
+		sendTicket(RequestType::Desire);
 	}
 }
 
@@ -224,11 +226,21 @@ void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 	if (!hasDesire(desire.name)) 
 	{
 		agent_desires.push_back(desire);
+		//sendTicket(RequestType::Intention);
 	}
 }
 
 void UBDI_Agent::removeDesire(const std::string& DesireName)
 {
+	if (hasDesire(DesireName))
+	{
+		std::erase_if(agent_desires,
+			[&DesireName](const Desire& d) {
+				return d.name == DesireName;
+			});
+
+		sendTicket(RequestType::Intention);
+	}
 }
 
 bool UBDI_Agent::hasDesire(const std::string& DesireName) const
@@ -248,7 +260,7 @@ void UBDI_Agent::checkIntentions(std::vector<Intention> new_intentions)
 
 		// mientras sea distinto y haya
 		while (j<agent_intentions.size() 
-			&& !agent_intentions[j].equal(agent_intentions[j])) {
+			&& agent_intentions[j] != agent_intentions[j]) {
 			j++;
 		}
 
@@ -261,10 +273,6 @@ void UBDI_Agent::checkIntentions(std::vector<Intention> new_intentions)
 
 		}
 	}
-}
-
-void UBDI_Agent::updateDesires()
-{
 }
 
 void UBDI_Agent::processEvents()

@@ -66,10 +66,6 @@ public:
 
 	bool isOnResponseQueue() const { return requestedLLMResponse; }
 	void setResponseQueue(bool b) { requestedLLMResponse = b; }
-	UFUNCTION(BlueprintCallable, Category = "BDI")
-	void sendTicket(RequestType t);
-	UFUNCTION(BlueprintCallable, Category = "BDI")
-	void sendDialogueTicket(const FString& text);
 
 	AgentID getAgentID();
 	void setBDI(BDIDatabase* d);
@@ -188,7 +184,10 @@ public:
 	FString intentionsToText() const;
 
 private:
-	void updateDesires();
+	UFUNCTION(BlueprintCallable, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	void sendTicket(RequestType t);
+	UFUNCTION(BlueprintCallable, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	void sendDialogueTicket(const FString& text);
 
 };
 
