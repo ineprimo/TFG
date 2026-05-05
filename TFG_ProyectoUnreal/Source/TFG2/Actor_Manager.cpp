@@ -220,7 +220,7 @@ void UActor_Manager::initLLM()
 
 	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onInitFinished);
 
-	Request->SetURL("http://localhost:5000/init");
+	Request->SetURL("http://192.168.1.131:5000/init");
 	Request->SetVerb("POST");
 	Request->SetHeader("Content-Type", "application/json");
 	
@@ -256,18 +256,18 @@ void UActor_Manager::requestDesiresFromLLM()
 	{
 	case RequestType::Desire:
 		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText()); // Texto comun para el llm
-		Request->SetURL("http://127.0.0.1:5000/evaluar_beliefs");
+		Request->SetURL("http://192.168.1.131:5000/evaluar_beliefs");
 		break;
 	case RequestType::Intention:
 		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText()); // Texto comun para el llm
-		Request->SetURL("http://127.0.0.1:5000/evaluar_desires");
+		Request->SetURL("http://192.168.1.131:5000/evaluar_desires");
 		break;
 	case RequestType::Dialogue:
 		JsonObject->SetStringField(TEXT("prompt"), currentRequest.payloadText);
 		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText());
 		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText());
 		JsonObject->SetStringField(TEXT("intentions"), currentRequest.agent->intentionsToText());
-		Request->SetURL("http://127.0.0.1:5000/generar_respuesta");
+		Request->SetURL("http://192.168.1.131:5000/generar_respuesta");
 		break;
 	case RequestType::None:
 	default:
