@@ -103,6 +103,14 @@ enum class IntentionType : uint8 {
 	Kiss,
 	Kill,
 	Dance,
+	Chill,
+	Deathdrop,
+	Eat,
+	Fight,
+	KillItOnTheDanceFloor,
+	Shoot,
+	SpecialAtack,
+	Talk,
 	Debug
 };
 
