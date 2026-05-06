@@ -2,7 +2,7 @@ EJECUCION:
 Instalar las siguientes librerías (ejecutar el comando pip install [lib])
 	- flask
 	- guidance
-	- llama-cpp-Python
+	- llama-cpp-python
 	- colorama
 
 Ejecutar en la consola en la ruta del script "python servidor.py" antes de iniciar el juego
@@ -10,7 +10,9 @@ Ejecutar en la consola en la ruta del script "python servidor.py" antes de inici
 MODELOS:
 Enlaces a los modelos usados
 	- Llama: https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF/blob/main/Meta-Llama-3.1-8B-Instruct-Q6_K.gguf
-	- Mistral: https://huggingface.co/bartowski/Mistral-Nemo-12B-ArliAI-RPMax-v1.1-GGUF/blob/main/Mistral-Nemo-12B-ArliAI-RPMax-v1.1-Q6_K.gguf
+	- Mistral RP: https://huggingface.co/ArliAI/Mistral-Nemo-12B-ArliAI-RPMax-v1.2-GGUF/blob/main/Mistral-Nemo-12B-ArliAI-RPMax-v1.2-Q6_K.gguf
+	- Mistral OG: https://huggingface.co/bartowski/Mistral-Nemo-Instruct-2407-GGUF/blob/main/Mistral-Nemo-Instruct-2407-Q6_K.gguf
+	- Gemma: https://huggingface.co/bartowski/google_gemma-4-31B-it-GGUF/blob/main/google_gemma-4-31B-it-Q5_K_S.gguf
 
 Moverlos a la carpeta Modelos que hay en este directorio
 

@@ -3,7 +3,7 @@ import guidance
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
 from pathlib import Path
-from colorama import init, Fore, Style
+from colorama import init, Fore
 
 os.environ['ANSI_COLORS_DISABLED'] = '1'
 os.environ['CLICK_TERMINAL_OUTPUT_ENCODING'] = 'utf-8'
@@ -29,11 +29,16 @@ database = {
 print(f"{INFO}[STATUS] Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
+# Mistral RP es un modelo entrenado para ser mas creativo, bueno para rpgs guiño guiño, puede ser interesante compararlo con el normal tmb
+MISTRAL_ROLEPLAY_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.2-Q6_K.gguf")
+MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-Instruct-2407-Q6_K.gguf")
+# Este es un modelo llama pequeño normal
 LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf")
-MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.1-Q6_K.gguf")
+# Modelo grande de gemma por si queremos usarlo (aunque tarda mucho)
+GEMMA_PATH = os.path.join(BASE_DIR, "Modelos", "google_gemma-4-31B-it-Q5_K_S.gguf")
 
 llm = models.LlamaCpp(
-    model=LLAMA_PATH, 
+    model=MISTRAL_ROLEPLAY_PATH,
     n_gpu_layers=-1,
     n_ctx=2048,
     echo=False
