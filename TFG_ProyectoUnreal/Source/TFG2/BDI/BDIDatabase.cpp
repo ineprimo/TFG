@@ -5,8 +5,7 @@
 
 BDIDatabase::BDIDatabase()
 {
-	// define el mundo
-	defineRules();
+
 
 }
 
@@ -42,7 +41,7 @@ void BDIDatabase::defineRules() {
 		// intentions
 		i_d.i_jyp_kiss_ruPaul
 	};
-	world.push_back(std::move(r_kiss));
+	world.push_back(r_kiss);
 
 	rule r_kill = rule{
 		// belief
@@ -52,7 +51,7 @@ void BDIDatabase::defineRules() {
 		// intention
 		i_d.i_ruPaul_kill_jyp
 	};
-	world.push_back(std::move(r_kill));
+	world.push_back(r_kill);
 
 #pragma region deprecated?
 
@@ -172,6 +171,12 @@ Desire BDIDatabase::getDesire(const std::string& key)
 	}
 
 	return Desire();
+}
+
+void BDIDatabase::setDatabase()
+{
+	// define el mundo
+	defineRules();
 }
 
 std::vector<Belief> BDIDatabase::setRuPaulBeliefs() const
@@ -302,19 +307,62 @@ std::vector<Intention> BDIDatabase::setIntentions(AgentID a)
 
 rule BDIDatabase::getRule(const std::vector<Belief>& b, const std::vector<Desire>& d)
 {
+
+	if (world.size() <= 0) {
+		auto invalid_intent = Intention(IntentionType::None, AgentID::No_one, AgentID::No_one);
+		return rule({}, {}, invalid_intent);
+	}
+
 	// busca la norma
 	bool found = false;
 	int i = 0;
+	//world[i].has(b, d);
+
 	while (i < world.size() && !found) {
-		if (world[i].has(b, d)) found = true;
-		else i++;
+		if (world[i].has(b, d)) {
+
+			//world[i].getRule();
+			found = true;
+		}
+		i++;
 	}
 
-	if (i < world.size()) return world[i];
+	// si no esta vacio y es menor que el maximo es porque esa es la solucion
+	if (found) return world[i - 1];
 
 	// si no existe devuelve una regla vacia, invalidad
 	auto invalid_intent = Intention(IntentionType::None, AgentID::No_one, AgentID::No_one);
 	return rule({}, {}, invalid_intent);
+}
+
+int BDIDatabase::getRule2(const std::vector<Belief>& b, const std::vector<Desire>& d)
+{
+	if (world.size() <= 0) {
+		auto invalid_intent = Intention(IntentionType::None, AgentID::No_one, AgentID::No_one);
+		return -1;
+	}
+
+	// busca la norma
+	bool found = false;
+	int i = 0;
+	world[i].has(b, d);
+
+	while (i < world.size() && !found) {
+		if (world[i].has(b, d)) {
+			return i;
+			found = true;
+		}
+		else i++;
+	}
+
+
+
+	// si no esta vacio y es menor que el maximo es porque esa es la solucion
+	//if (i < world.size()) return world[i];
+
+	// si no existe devuelve una regla vacia, invalidad
+	auto invalid_intent = Intention(IntentionType::None, AgentID::No_one, AgentID::No_one);
+	return -1;
 }
 
 Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const Desire& d)
@@ -323,7 +371,9 @@ Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const Desire& 
 	dv.push_back(d);
 
 	rule r = getRule(b, dv);
-	return r.getIntention();
+	//int a = getRule2(b, dv);
+
+	return r.intention;//r.getIntention();
 }
 
 

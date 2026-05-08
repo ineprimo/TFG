@@ -68,6 +68,7 @@ AgentID UBDI_Agent::getAgentID()
 
 void UBDI_Agent::setBDI(BDIDatabase* d)
 {
+
 	// settea sus beliefs iniciales
 	agent_beliefs = d->setBeliefs(agentID);
 	for (int i = 0; i < agent_beliefs.size(); i++) {
@@ -116,8 +117,8 @@ bool UBDI_Agent::runAgentLoop()
 
 	/// ESTO PETA (creo que es por el sharedptr)
 	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
-	std::vector<std::unique_ptr<Intention>> intents = manager->checkIntentions(agent_beliefs, agent_desires);
-	//checkIntentions(intents);
+	std::vector<Intention> intents = manager->checkIntentions(agent_beliefs, agent_desires);
+	checkIntentions(intents);
 
 	/// ESTO PETA (creo que es por el sharedptr)
 	//FString belief = FString(agent_beliefs[0].get()->getName().c_str());

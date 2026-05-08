@@ -60,7 +60,7 @@ public:
 	void addAgentToPendingRequests(FTicket t);
 	void tryNextRequest();
 
-	std::vector<std::unique_ptr<Intention>> checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d);
+	std::vector<Intention> checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d);
 
 	// mete un evento a la cola
 	void addEvent(FBDI_UpdateEvent event);

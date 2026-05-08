@@ -141,8 +141,19 @@ struct rule {
 		intention = i;
 	}
 
+
+	rule(const rule& r) : beliefs(r.beliefs), desires(r.desires), intention(r.intention)
+	{
+	
+	}
+
+	rule getRule() {
+		return { beliefs, desires, intention };
+	}
+
+
 	bool has(const std::vector<Belief>& b, const std::vector<Desire>& d) const {
-		if (checkBeliefs(b) && checkDesires(d)){ 
+		if (checkBeliefs(b) && checkDesires(d)){ // 
 			return true;
 		}
 		return false;
@@ -161,6 +172,8 @@ struct rule {
 				i++;
 			}
 			if (i > b.size()) equal = false;
+
+			indx++;
 		}
 		return equal;
 	}
@@ -174,6 +187,7 @@ struct rule {
 				i++;
 			}
 			if (i > d.size()) equal = false;
+			indx++;
 		}
 		return equal;
 	}
@@ -225,7 +239,7 @@ public:
 	~BDIDatabase();
 
 private:
-	std::vector<rule> world;
+	std::vector<rule> world = std::vector<rule>();
 	beliefs_defs b_d;
 	desire_defs d_d;
 	intentions_defs i_d;
@@ -272,9 +286,14 @@ public:
 	/// <returns>Desire encontrado</returns>
 	Desire getDesire(const std::string& key);
 
+	void setDatabase();
+
 	std::vector<Belief> setBeliefs(AgentID a) const;
 	std::vector<Desire> setDesires(AgentID a) const;
 	std::vector<Intention> setIntentions(AgentID a);
+
+	Intention getIntention(const std::vector<Belief>& b, const Desire& d);
+	std::vector<rule> getWorld() { return world; }
 	
 private:
 	//
@@ -289,6 +308,7 @@ private:
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(const std::vector<Belief>& b, const std::vector<Desire>& d);
+	int getRule2(const std::vector<Belief>& b, const std::vector<Desire>& d);
 
-	Intention getIntention(const std::vector<Belief>& b, const Desire& d);
+
 };

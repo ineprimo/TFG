@@ -30,6 +30,11 @@ void UActor_Manager::BeginPlay()
 	Super::BeginPlay();
 
 	database = std::make_unique<BDIDatabase>();
+	database->setDatabase();
+	std::vector<rule> w = database->getWorld();
+	int s = w.size();
+	FString omg = FString::FromInt(s);
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
 
 	setAgents();
 	resetIntentions();
@@ -93,16 +98,53 @@ void UActor_Manager::tryNextRequest()
 		}
 	}
 }
-std::vector<std::unique_ptr<Intention>> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d)
+std::vector<Intention> UActor_Manager::checkIntentions(const std::vector<Belief>& b, const std::vector<Desire>& d)
 {
-	std::vector<std::unique_ptr<Intention>> sol = std::vector<std::unique_ptr<Intention>>();
+	std::vector<Intention> sol = std::vector<Intention>();
+	std::vector<Desire> des = std::vector<Desire>();
 
 	// esto hace que pete lol
 	// recorre sus deseos y busca las intenciones que cuadren segun las reglas
-	//for (int i = 0; i < d.size(); i++) {
-	//	// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
-	//	sol.push_back(database->getIntention(b, d[i]->clone()));
-	//}
+	for (int i = 0; i < d.size(); i++) {
+
+		std::vector<rule> w = database->getWorld();
+		int s = w.size();
+		FString omg = FString::FromInt(s);
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg);
+
+		rule c = w[1];
+
+		// busca la regla
+		bool found = false;
+		int j = 0;
+
+		des.push_back(d[i]);
+		// w[j].has(b, des)
+		while (j < w.size() && !found) {
+			FString mecago = FString::FromInt(j);
+			
+			//UE_LOG(LogTemp, Log, TEXT("contador para el world %d, size del world %d"), j, w.size());
+			c = w[j];
+
+			if (c.has(b, des)) {
+				//world[i].getRule();
+				found = true;
+			}
+			j++;
+		}
+
+		if (found) {
+			FString omg2 = FString::FromInt(j);
+			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, omg2);
+
+			sol.push_back(w[j].getIntention());
+		}
+		des.clear();
+
+		// llama al database con los beliefs y el deseo especifico y devuelve una intencion o posible intencion
+		//Intention a = database->getIntention(b, d[i]);
+		//sol.push_back(a);
+	}
 
 	return sol;
 }
