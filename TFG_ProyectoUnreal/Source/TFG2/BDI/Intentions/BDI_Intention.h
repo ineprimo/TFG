@@ -26,6 +26,19 @@ public:
 	BeliefType type;
 };
 
+USTRUCT(BlueprintType, Blueprintable)
+struct FDesireCaused
+{
+	GENERATED_BODY()
+public:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	AgentID who;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	AgentID target;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	DesireType type;
+};
+
 /**
  * 
  */
@@ -50,9 +63,12 @@ public:
 	IntentionType type;
 
 
-	// EVENTO
+	// EVENTOS BELIEFS
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TArray<FBeliefCaused> beliefs;
+	// EVENTOS DESIRES
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
+	TArray<FDesireCaused> desires;
 
 	AgentID whoID;
 	AgentID targetID;

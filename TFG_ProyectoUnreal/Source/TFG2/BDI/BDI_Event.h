@@ -13,12 +13,12 @@ struct FBDI_UpdateEvent
 {
 	GENERATED_BODY()
 public:
-	FBDI_UpdateEvent(AgentID w, AgentID t, BeliefType ty);
 	FBDI_UpdateEvent();
+	FBDI_UpdateEvent(AgentID w, AgentID t);
 
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	AgentID who;// = AgentID::No_one;
+	AgentID who = AgentID::No_one;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	AgentID target = AgentID::No_one;
 
@@ -27,11 +27,11 @@ public:
 
 	// creencias a actualizar
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	BeliefType beliefTypesToUpdate = BeliefType::None;
+	TArray<BeliefType> beliefTypesToUpdate;
 
 	// deseos a actualizar
-	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	//TArray<Desire> DesiresToUpdate;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	TArray<DesireType> desireTypesToUpdate;
 };
 
 /**

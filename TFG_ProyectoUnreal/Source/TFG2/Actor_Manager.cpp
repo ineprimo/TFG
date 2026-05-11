@@ -156,6 +156,7 @@ void UActor_Manager::addEvent(FBDI_UpdateEvent event)
 
 void UActor_Manager::addEvent(ABDI_Intention* i)
 {
+	FBDI_UpdateEvent event = FBDI_UpdateEvent(i->whoID, i->targetID); // { i->whoID, i->beliefs[indx].target, "None", i->beliefs[indx].type };
 
 	for (int indx = 0; indx < i->beliefs.Num(); indx++) {
 
@@ -165,10 +166,15 @@ void UActor_Manager::addEvent(ABDI_Intention* i)
 		FString whos = FString(b.c_str());
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("adding new belief where %s %s"), *whos, *belief));
 
-		FBDI_UpdateEvent event = FBDI_UpdateEvent(i->whoID, i->targetID, i->beliefs[indx].type); // { i->whoID, i->beliefs[indx].target, "None", i->beliefs[indx].type };
-
-		pendingEvents.push(event);
+		event.beliefTypesToUpdate.Add(i->beliefs[indx].type);
 	}
+	for (int indx = 0; indx < i->desires.Num(); indx++) {
+		event.desireTypesToUpdate.Add(i->desires[indx].type);
+	}
+
+
+	// 
+	pendingEvents.push(event);
 
 }
 

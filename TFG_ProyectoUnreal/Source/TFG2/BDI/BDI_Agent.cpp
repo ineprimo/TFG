@@ -120,17 +120,24 @@ bool UBDI_Agent::runAgentLoop()
 	std::vector<Intention> intents = manager->checkIntentions(agent_beliefs, agent_desires);
 	checkIntentions(intents);
 
-	/// ESTO PETA (creo que es por el sharedptr)
-	//FString belief = FString(agent_beliefs[0].get()->getName().c_str());
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d beliefs for %s, first is %s"), agent_beliefs.size(), *agentName, *belief));
-
-
+	// DEBUG DE BELIEFS
+	FString belief = FString(" ");
 	// DEBUG DE BELIEFS
 	for (int i = 0; i < agent_beliefs.size(); i++) {
 
-		FString belief = FString(agent_beliefs[0].name.c_str());
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s believes that %s"), *agentName, *belief));
+		 belief= belief + FString(agent_beliefs[i].name.c_str()) + ", ";
 	}
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s believes that %s"), *agentName, *belief));
+
+	// DEBUG DESIRES
+	FString desire = FString(" ");
+	// DEBUG DE BELIEFS
+	for (int i = 0; i < agent_desires.size(); i++) {
+
+		desire = desire + FString(agent_desires[i].name.c_str()) + ", ";
+	}
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s wants %s"), *agentName, *desire));
+
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
@@ -229,6 +236,7 @@ bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 
 void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 {
+
 	Desire desire = manager->getDatabase()->getDesire(build_desire_name(	ty, w, t));
 	if (desire.type == DesireType::None)
 	{
@@ -292,42 +300,58 @@ void UBDI_Agent::processEvents()
 	// recoge el siguiente evento del manager
 	FBDI_UpdateEvent event = manager->getNextEvent();
 
+	if (event.beliefTypesToUpdate.IsEmpty() && event.desireTypesToUpdate.IsEmpty())
+		return;
+
 	// si esta viendo al target o al who entonces sigue 
 	/*if (!(isSeeingAgent(event.who) || isSeeingAgent(event.target)))
 		return;*/
 	
+	for (int i = 0; i < event.beliefTypesToUpdate.Num(); i++) {
 
-	// como les estamos viendo buscamos si tenemos el belief
-	BeliefType t = event.beliefTypesToUpdate;
+		// como les estamos viendo buscamos si tenemos el belief
+		BeliefType t = event.beliefTypesToUpdate[i];
 
-	std::string tar = "";
-	// separacion de obj y target
-	if (event.target == AgentID::No_one)
-	{
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("procesando eventos ou yea")));
+		std::string tar = "";
+		// si no es valido
+		if (event.who == AgentID::No_one) {
+			continue;
+		}
+		// separacion de obj y target
+		else if (event.target == AgentID::No_one) {
+			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("procesando eventos ou yea")));
 
-		//tar = std::string(TCHAR_TO_UTF8(*event.object));
-		//addBelief(event.beliefTypesToUpdate, event.who, tar);
+			tar = std::string(TCHAR_TO_UTF8(*event.object));
+			addBelief(t, event.who, tar);
+		}
+		else {
+			addBelief(t, event.who, event.target);
+		}
 	}
-	else
-	{
 
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("procesando eventos ou yea")));
+	for (int i = 0; i < event.desireTypesToUpdate.Num(); i++) {
 
-		addBelief(event.beliefTypesToUpdate, event.who, event.target);
+		// como les estamos viendo buscamos si tenemos el belief
+		DesireType t = event.desireTypesToUpdate[i];
+
+		std::string tar = "";
+		// si no es valido
+		if (event.who == AgentID::No_one) {
+			continue;
+		}
+		// separacion de obj y target
+		else if (event.target == AgentID::No_one) {
+			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("procesando eventos ou yea")));
+
+			tar = std::string(TCHAR_TO_UTF8(*event.object));
+			//addDesire(t, event.who, tar);
+		}
+		else {
+			addDesire(t, event.who, event.target);
+
+		}
 	}
 
-	//std::string id = enum_to_agent(event.who) + "_" + enum_to_belief(event.beliefTypesToUpdate[i]) + "_" + tar;
-	//addBelief(id, event.beliefTypesToUpdate[i], event.who, event.target, std::string(TCHAR_TO_UTF8(*event.object)));
-
-	/*bool a = hasBelief("whtvr");
-	if (a)
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("LO TENEMOS")));
-	else
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("no lo tenemos....")));*/
-
-	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d new beliefs for %s, enhypenis7"), b.size(), *agentName));
-	
 }
 
 bool UBDI_Agent::isSeeingAgent(AgentID id)

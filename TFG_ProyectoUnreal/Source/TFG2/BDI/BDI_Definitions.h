@@ -89,7 +89,10 @@ UENUM(BlueprintType)
 enum class DesireType : uint8 {
 	None,
 	Kill,
-	Kiss
+	Kiss,
+	Dance,
+	Drink,
+	Chill
 };
 
 static std::string build_desire_name(DesireType type, AgentID who, AgentID target)
