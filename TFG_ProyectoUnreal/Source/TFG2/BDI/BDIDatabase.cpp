@@ -183,8 +183,8 @@ std::vector<Belief> BDIDatabase::setRuPaulBeliefs() const
 {
 	std::vector<Belief> a;
 
-	a.push_back(b_d.b_jyp_has_kissed_ruPaul);
-	a.push_back(b_d.b_ruPaul_hates_jyp);
+	//a.push_back(b_d.b_jyp_has_kissed_ruPaul);
+	//a.push_back(b_d.b_ruPaul_hates_jyp);
 
 	return a;
 }
@@ -266,7 +266,7 @@ std::vector<Intention> BDIDatabase::setRuPaulIntentions()
 {
 	std::vector<Intention> a = std::vector<Intention>();
 
-	a.push_back(i_d.i_rupaul_debug);
+	a.push_back(i_d.i_ruPaul_kill_jyp);
 
 	return a;
 }

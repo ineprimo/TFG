@@ -13,17 +13,21 @@ struct FBDI_UpdateEvent
 {
 	GENERATED_BODY()
 public:
+	FBDI_UpdateEvent(AgentID w, AgentID t, BeliefType ty);
+	FBDI_UpdateEvent();
+
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	AgentID who;
+	AgentID who;// = AgentID::No_one;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	AgentID target;
+	AgentID target = AgentID::No_one;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	FString object = "None";
 
 	// creencias a actualizar
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	TArray<BeliefType> beliefTypesToUpdate;
+	BeliefType beliefTypesToUpdate = BeliefType::None;
 
 	// deseos a actualizar
 	//UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
@@ -37,6 +41,7 @@ class TFG2_API BDI_Event
 {
 public:
 	BDI_Event();
+
 	~BDI_Event();
 
 	std::vector<int> beliefs_updates;

@@ -70,6 +70,9 @@ bool ABDI_Intention::runPlan(AActor* w, AActor* t, UActor_Manager* m)
 			real_plan->endPlan();
 			//real_plan->setCurrentTask(0);
 
+			// lanza el evento 
+			
+
 			return true;
 		}
 	}

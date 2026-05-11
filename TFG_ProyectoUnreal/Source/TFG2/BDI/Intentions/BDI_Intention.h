@@ -49,6 +49,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	IntentionType type;
 
+
+	// EVENTO
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI")
 	TArray<FBeliefCaused> beliefs;
 

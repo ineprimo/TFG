@@ -64,6 +64,7 @@ public:
 
 	// mete un evento a la cola
 	void addEvent(FBDI_UpdateEvent event);
+	void addEvent(ABDI_Intention* i);
 	std::queue<FBDI_UpdateEvent> getPendingEvents();
 	FBDI_UpdateEvent getNextEvent();
 	

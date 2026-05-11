@@ -154,6 +154,24 @@ void UActor_Manager::addEvent(FBDI_UpdateEvent event)
 	pendingEvents.push(event);
 }
 
+void UActor_Manager::addEvent(ABDI_Intention* i)
+{
+
+	for (int indx = 0; indx < i->beliefs.Num(); indx++) {
+
+		std::string a = enum_to_string<BeliefType>(i->beliefs[indx].type);
+		std::string b = enum_to_string<AgentID>(i->whoID);
+		FString belief = FString(a.c_str());
+		FString whos = FString(b.c_str());
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("adding new belief where %s %s"), *whos, *belief));
+
+		FBDI_UpdateEvent event = FBDI_UpdateEvent(i->whoID, i->targetID, i->beliefs[indx].type); // { i->whoID, i->beliefs[indx].target, "None", i->beliefs[indx].type };
+
+		pendingEvents.push(event);
+	}
+
+}
+
 std::queue<FBDI_UpdateEvent> UActor_Manager::getPendingEvents()
 {
 	return pendingEvents;
