@@ -438,18 +438,18 @@ void UActor_Manager::intentionsRequested(AgentID who, AgentID target, const TSha
 	FString IntentionStr = JsonObject->GetStringField(TEXT("intention-type"));
 
 	IntentionType IntentionTy = IntentionType::None;
-	const UEnum* myEnum = StaticEnum<DesireType>();
+	const UEnum* myEnum = StaticEnum<IntentionType>();
 	if (myEnum)
 	{
-		int64 DesireValue = myEnum->GetValueByNameString(IntentionStr);
-		if (DesireValue != INDEX_NONE)
+		int64 IntentionValue = myEnum->GetValueByNameString(IntentionStr);
+		if (IntentionValue != INDEX_NONE)
 		{
-			IntentionTy = static_cast<IntentionType>(DesireValue);
+			IntentionTy = static_cast<IntentionType>(IntentionValue);
 		}
 	}
 
 	// Parseo
-	//currentRequest.agent->addIntention(IntentionTy, who, target);
+	currentRequest.agent->addIntention(IntentionTy, who, target);
 }
 
 void UActor_Manager::dialogueRequested(const FString& response) const

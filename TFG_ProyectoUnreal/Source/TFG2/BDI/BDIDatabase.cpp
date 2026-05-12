@@ -365,15 +365,23 @@ int BDIDatabase::getRule2(const std::vector<Belief>& b, const std::vector<Desire
 	return -1;
 }
 
-Intention BDIDatabase::getIntention(const std::vector<Belief>& b, const Desire& d)
+Intention BDIDatabase::getIntention(const std::string& key)
 {
-	std::vector<Desire> dv;
-	dv.push_back(d);
+	auto it = intentions.find(key);
+	if (it != intentions.end())
+	{
+		// La intención ya existe
+		return it->second;
+	}
 
-	rule r = getRule(b, dv);
-	//int a = getRule2(b, dv);
+	return Intention();
+}
 
-	return r.intention;//r.getIntention();
+Intention BDIDatabase::createIntention(const IntentionType ty, const AgentID w, const AgentID t)
+{
+	Intention newIntention = Intention(ty, w, t);
+	intentions[newIntention.name] = newIntention;
+	return intentions[newIntention.name];
 }
 
 

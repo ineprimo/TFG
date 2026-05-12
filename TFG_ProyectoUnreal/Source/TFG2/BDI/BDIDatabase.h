@@ -246,6 +246,7 @@ private:
 
 	std::unordered_map<std::string, Belief> beliefs;
 	std::unordered_map<std::string, Desire> desires;
+	std::unordered_map<std::string, Intention> intentions;
 
 	void defineRules();
 	void createPlans();
@@ -286,13 +287,16 @@ public:
 	/// <returns>Desire encontrado</returns>
 	Desire getDesire(const std::string& key);
 
+	Intention getIntention(const std::string& key);
+
+	Intention createIntention(IntentionType ty, AgentID w, AgentID t);
+
 	void setDatabase();
 
 	std::vector<Belief> setBeliefs(AgentID a) const;
 	std::vector<Desire> setDesires(AgentID a) const;
 	std::vector<Intention> setIntentions(AgentID a);
 
-	Intention getIntention(const std::vector<Belief>& b, const Desire& d);
 	std::vector<rule> getWorld() { return world; }
 	
 private:

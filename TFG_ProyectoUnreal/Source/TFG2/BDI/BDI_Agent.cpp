@@ -95,7 +95,7 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 		//FString b(a.c_str());
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, b);
 		// mete la intencion definida en el obj de ue5 (para ejecutar los planes minimo)
-		addIntention(agent_intentions[i]);
+		addUnrealIntention(agent_intentions[i]);
 	}
 
 }
@@ -114,11 +114,6 @@ bool UBDI_Agent::runAgentLoop()
 	// [...]
 
 	processEvents();
-
-	/// ESTO PETA (creo que es por el sharedptr)
-	// intentions -> llama al database y este le da intenciones segun sus deseos. Si esta repetido no lo mete
-	std::vector<Intention> intents = manager->checkIntentions(agent_beliefs, agent_desires);
-	checkIntentions(intents);
 
 	// DEBUG DE BELIEFS
 	FString belief = FString(" ");
@@ -173,7 +168,7 @@ void UBDI_Agent::setBDIManager(UActor_Manager* m)
 	manager = m;
 }
 
-bool UBDI_Agent::addIntention(Intention i)
+bool UBDI_Agent::addUnrealIntention(Intention i)
 {
 	if (i.type != IntentionType::None) {
 		// spawnea el actor con la intencion
@@ -246,7 +241,7 @@ void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 	if (!hasDesire(desire.name)) 
 	{
 		agent_desires.push_back(desire);
-		//sendTicket(RequestType::Intention);
+		sendTicket(RequestType::Intention);
 	}
 }
 
@@ -273,25 +268,18 @@ bool UBDI_Agent::hasDesire(const std::string& DesireName) const
 	return false;
 }
 
-void UBDI_Agent::checkIntentions(std::vector<Intention> new_intentions)
+void UBDI_Agent::addIntention(IntentionType ty, AgentID w, AgentID t)
 {
-	for (int i = 0; i < new_intentions.size(); i++) {
-		int j = 0;
+	Intention intention = manager->getDatabase()->getIntention(build_intention_name(ty, w, t));
+	if (intention.type == IntentionType::None)
+	{
+		intention = manager->getDatabase()->createIntention(ty, w, t);
+	}
 
-		// mientras sea distinto y haya
-		while (j<agent_intentions.size() 
-			&& agent_intentions[j] != agent_intentions[j]) {
-			j++;
-		}
-
-		// si j ha llegado al final es porque no esta repe, se a�ade
-		if (j >= agent_intentions.size()) {
-
-			// mete las acciones si es que existe un plan definido
-			if(addIntention(new_intentions[i]))
-				agent_intentions.push_back(new_intentions[i]);
-
-		}
+	if (!hasIntention(intention.name))
+	{
+		if (addUnrealIntention(intention))
+			agent_intentions.push_back(intention);
 	}
 }
 
@@ -378,6 +366,16 @@ std::vector<Belief> UBDI_Agent::getBeliefsByType(BeliefType t)
 	}
 
 	return sol;
+}
+
+bool UBDI_Agent::hasIntention(const std::string& IntentionName) const
+{
+	for (const auto& i : agent_intentions) {
+		if (i.name == IntentionName) {
+			return true;
+		}
+	}
+	return false;
 }
 
 FString UBDI_Agent::beliefsToText() const

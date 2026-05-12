@@ -77,7 +77,7 @@ public:
 	/// para que se ejecute cuando toque
 	/// </summary>
 	/// <param name="i"></param>
-	bool addIntention(Intention i);
+	bool addUnrealIntention(Intention i);
 
 	/// <summary>
 	/// Esta funcion se bindea al componente de percepcion del agente, y se llama cada vez que el agente percibe otro actor con los compenentes de percepcion. Debe tener esta firma
@@ -173,7 +173,9 @@ public:
 	/// <returns></returns>
 	std::vector<Belief> getBeliefsByType(BeliefType t);
 
-	void checkIntentions(std::vector<Intention> new_intentions);
+	bool hasIntention(const std::string& IntentionName) const;
+
+	void addIntention(IntentionType ty, AgentID w, AgentID t);
 
 	/// <summary>
 	/// Funcion de apoyo que parsea los beliefs a texto comun
