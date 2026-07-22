@@ -1,0 +1,106 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 19 items.
+A level-1 auxiliary file: Cascaras/cover.aux
+Reallocating 'name_of_file' (item size: 1) to 19 items.
+A level-1 auxiliary file: Cascaras/cleon.aux
+Reallocating 'name_of_file' (item size: 1) to 25 items.
+A level-1 auxiliary file: Cascaras/dedicatoria.aux
+Reallocating 'name_of_file' (item size: 1) to 29 items.
+A level-1 auxiliary file: Cascaras/agradecimientos.aux
+Reallocating 'name_of_file' (item size: 1) to 21 items.
+A level-1 auxiliary file: Cascaras/resumen.aux
+Reallocating 'name_of_file' (item size: 1) to 22 items.
+A level-1 auxiliary file: Cascaras/abstract.aux
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+A level-1 auxiliary file: TeXiS/TeXiS_toc.aux
+Reallocating 'name_of_file' (item size: 1) to 27 items.
+A level-1 auxiliary file: Capitulos/Introduccion.aux
+Reallocating 'name_of_file' (item size: 1) to 33 items.
+A level-1 auxiliary file: Capitulos/EstadoDeLaCuestion.aux
+Reallocating 'name_of_file' (item size: 1) to 18 items.
+A level-1 auxiliary file: Capitulos/BDI.aux
+Reallocating 'name_of_file' (item size: 1) to 19 items.
+A level-1 auxiliary file: Capitulos/LLMs.aux
+Reallocating 'name_of_file' (item size: 1) to 22 items.
+A level-1 auxiliary file: Capitulos/Pruebas.aux
+Reallocating 'name_of_file' (item size: 1) to 40 items.
+A level-1 auxiliary file: Capitulos/ConclusionesTrabajoFuturo.aux
+Reallocating 'name_of_file' (item size: 1) to 27 items.
+A level-1 auxiliary file: Capitulos/Introduction.aux
+Reallocating 'name_of_file' (item size: 1) to 36 items.
+A level-1 auxiliary file: Capitulos/ConclusionsFutureWork.aux
+Reallocating 'name_of_file' (item size: 1) to 39 items.
+A level-1 auxiliary file: Capitulos/ContribucionesPersonales.aux
+Reallocating 'name_of_file' (item size: 1) to 26 items.
+A level-1 auxiliary file: Cascaras/bibliografia.aux
+Reallocating 'name_of_file' (item size: 1) to 12 items.
+The style file: TeXiS/TeXiS.bst
+Reallocating 'name_of_file' (item size: 1) to 7 items.
+Reallocating 'name_of_file' (item size: 1) to 24 items.
+A level-1 auxiliary file: Apendices/appendixA.aux
+Reallocating 'name_of_file' (item size: 1) to 24 items.
+A level-1 auxiliary file: Apendices/appendixB.aux
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+A level-1 auxiliary file: Cascaras/fin.aux
+Database file #1: biblio.bib
+Warning--entry type for "mcCollum2023utilityAI" isn't style-file defined
+--line 178 of file biblio.bib
+Warning--entry type for "vesnatoolkit2023" isn't style-file defined
+--line 229 of file biblio.bib
+Warning--empty year in navmesh; set to ????
+Warning--empty year in unrealNav; set to ????
+Warning--empty booktitle in Isla2005Halo2
+Warning--empty booktitle in Isla2008Halo3
+Warning--empty journal in 10.1145/3571730
+Warning--missing publisher in jm3
+Warning--empty booktitle in mark2010imporvingUtilityAI
+Warning--empty journal in folkpsychologicalinterpretation
+Warning--empty journal in stucchi2025city20
+Warning--empty journal in alien
+Warning--empty journal in tiilikainen2025GOAP
+Warning--empty booktitle in inproceedings
+Warning--empty journal in ogren2012BT
+You've used 32 entries,
+            2962 wiz_defined-function locations,
+            1265 strings with 18045 characters,
+and the built_in function-call counts, 19911 in all, are:
+= -- 1461
+> -- 840
+< -- 45
++ -- 343
+- -- 291
+* -- 1449
+:= -- 2936
+add.period$ -- 103
+call.type$ -- 32
+change.case$ -- 261
+chr.to.int$ -- 30
+cite$ -- 45
+duplicate$ -- 1619
+empty$ -- 1502
+format.name$ -- 361
+if$ -- 3946
+int.to.chr$ -- 3
+int.to.str$ -- 1
+missing$ -- 330
+newline$ -- 165
+num.names$ -- 128
+pop$ -- 776
+preamble$ -- 1
+purify$ -- 224
+quote$ -- 0
+skip$ -- 629
+stack$ -- 0
+substring$ -- 674
+swap$ -- 846
+text.length$ -- 22
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 311
+warning$ -- 13
+while$ -- 127
+width$ -- 0
+write$ -- 397
+(There were 15 warnings)

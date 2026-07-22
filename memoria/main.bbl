@@ -1,0 +1,212 @@
+\begin{thebibliography}{32}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{API({\natexlab{a}})}]{navmesh}
+{\sc API, U. .~S.}
+\newblock {\em Unity NavMesh\/}, ????{\natexlab{a}}.
+
+\bibitem[{API({\natexlab{b}})}]{unrealNav}
+{\sc API, U. E.~.}
+\newblock {\em Unreal Engine NavigationSystem\/}, ????{\natexlab{b}}.
+
+\bibitem[{Becker-Asano et\ al.(2014)Becker-Asano, Ruzzoli, H{\"o}lscher y
+  Nebel}]{becker2014multi}
+{\sc Becker-Asano, C.}, {\sc Ruzzoli, F.}, {\sc H{\"o}lscher, C.} y {\sc Nebel,
+  B.}
+\newblock A multi-agent system based on unity 4 for virtual perception and
+  wayfinding.
+\newblock {\em Transportation Research Procedia\/}, vol.\ 2, p\'aginas
+  452--455, 2014.
+
+\bibitem[{Bratman(1988)}]{bmresourcebound}
+{\sc Bratman, M.~E.}
+\newblock {\em Plans and resource-bounded practical reasoning\/}.
+\newblock Versión electrónica, 1988.
+\newblock Disponible en
+  \url{https://www.emse.fr/~boissier/enseignement/defiia/up5/pdf/Bratman-PlansPracticalResoning.pdf}
+  (último acceso,  Mayo, 2026).
+
+\bibitem[{Browne et\ al.(2012)Browne, Powley, Whitehouse, Lucas, Cowling,
+  Rohlfshagen, Tavener, Perez, Samothrakis y Colton}]{6145622}
+{\sc Browne, C.~B.}, {\sc Powley, E.}, {\sc Whitehouse, D.}, {\sc Lucas,
+  S.~M.}, {\sc Cowling, P.~I.}, {\sc Rohlfshagen, P.}, {\sc Tavener, S.}, {\sc
+  Perez, D.}, {\sc Samothrakis, S.} y {\sc Colton, S.}
+\newblock A survey of monte carlo tree search methods.
+\newblock {\em IEEE Transactions on Computational Intelligence and AI in
+  Games\/}, vol.\ 4(1), p\'aginas 1--43, 2012.
+
+\bibitem[{developers(2025)}]{UE5BehavourTrees}
+{\sc developers, U. E.~.}
+\newblock {\em Behaviour Trees\/}, 2025.
+
+\bibitem[{Gatti y Mascardi(2023{\natexlab{a}})}]{gatti2023vesna}
+{\sc Gatti, A.} y {\sc Mascardi, V.}
+\newblock Vesna, a framework for virtual environments via natural language
+  agents and its application to factory automation.
+\newblock {\em Robotics\/}, vol.\ 12(2), 2023{\natexlab{a}}.
+\newblock ISSN 2218-6581.
+
+\bibitem[{Gatti y Mascardi(2023{\natexlab{b}})}]{vesnatoolkit2023}
+{\sc Gatti, A.} y {\sc Mascardi, V.}
+\newblock Vesna toolkit.
+\newblock 2023{\natexlab{b}}.
+
+\bibitem[{Graaf y Malle(2019)}]{robotTrust}
+{\sc Graaf, M.~M.} y {\sc Malle, B.~F.}
+\newblock People's explanations of robot behavior subtly reveal mental state
+  inferences.
+\newblock En {\em 2019 14th ACM/IEEE International Conference on Human-Robot
+  Interaction (HRI)\/}, p\'aginas 239--248. 2019.
+
+\bibitem[{Hecker et\ al.(2007)Hecker, McHugh, Argenton y
+  Dyckho}]{Hecker2007BTHaloStyle}
+{\sc Hecker, C.}, {\sc McHugh, L.}, {\sc Argenton, M.} y {\sc Dyckho, M.}
+\newblock Three approaches to halo-style behavior tree ai.
+\newblock En {\em Game Developers Conference\/}. GDC, 2007.
+
+\bibitem[{Hilton(1990)}]{hilton1990conversational}
+{\sc Hilton, D.~J.}
+\newblock Conversational processes and causal explanation.
+\newblock {\em Psychological Bulletin\/}, vol. 107(1), p\'agina\ 65, 1990.
+
+\bibitem[{Isla(2005)}]{Isla2005Halo2}
+{\sc Isla, D.}
+\newblock Handling complexity in the halo 2 ai.
+\newblock GDC, 2005.
+
+\bibitem[{Isla(2008)}]{Isla2008Halo3}
+{\sc Isla, D.}
+\newblock Halo 3 - building a better battle.
+\newblock GDC, 2008.
+
+\bibitem[{Ji et\ al.(2023)Ji, Lee, Frieske, Yu, Su, Xu, Ishii, Bang, Madotto y
+  Fung}]{10.1145/3571730}
+{\sc Ji, Z.}, {\sc Lee, N.}, {\sc Frieske, R.}, {\sc Yu, T.}, {\sc Su, D.},
+  {\sc Xu, Y.}, {\sc Ishii, E.}, {\sc Bang, Y.~J.}, {\sc Madotto, A.} y {\sc
+  Fung, P.}
+\newblock Survey of hallucination in natural language generation.
+\newblock 2023.
+
+\bibitem[{Jurafsky y Martin(2026)}]{jm3}
+{\sc Jurafsky, D.} y {\sc Martin, J.~H.}
+\newblock {\em Speech and Language Processing: An Introduction to Natural
+  Language Processing, Computational Linguistics, and Speech Recognition with
+  Language Models\/}.
+\newblock 2026.
+
+\bibitem[{Kahneman(2011)}]{kahneman2011thinking}
+{\sc Kahneman, D.}
+\newblock {\em Thinking, fast and slow\/}.
+\newblock macmillan, 2011.
+
+\bibitem[{Le et\ al.(2013)Le, Gaudou, Taillandier y Vo}]{le2013new}
+{\sc Le, V.-M.}, {\sc Gaudou, B.}, {\sc Taillandier, P.} y {\sc Vo, D.-A.}
+\newblock A new bdi architecture to formalize cognitive agent behaviors into
+  simulations.
+\newblock {\em Frontiers in Artificial Intelligence and Applications\/}, vol.
+  252, p\'aginas 395--403, 2013.
+
+\bibitem[{Malle y Knobe(1997)}]{malle1997folk}
+{\sc Malle, B.~F.} y {\sc Knobe, J.}
+\newblock The folk concept of intentionality.
+\newblock {\em Journal of experimental social psychology\/}, vol.\ 33(2),
+  p\'aginas 101--121, 1997.
+
+\bibitem[{Mark(2010)}]{mark2010imporvingUtilityAI}
+{\sc Mark, D.}
+\newblock Improving ai decision modeling through utility theory.
+\newblock GDC, 2010.
+
+\bibitem[{Mascardi et\ al.(2005)Mascardi, Demergasso, Ancona et\
+  al.}]{mascardi2005bdilanguages}
+{\sc Mascardi, V.}, {\sc Demergasso, D.}, {\sc Ancona, D.} {\sc et\ al.}
+\newblock Languages for programming bdi-style agents: an overview.
+\newblock En {\em WOA\/}, vol. 2005, p\'aginas 9--15. 2005.
+
+\bibitem[{McCollum(2023)}]{mcCollum2023utilityAI}
+{\sc McCollum, J.}
+\newblock An introduction to utility ai.
+\newblock 2023.
+
+\bibitem[{Miller(2019)}]{ai_social_sciences}
+{\sc Miller, T.}
+\newblock Explanation in artificial intelligence: Insights from the social
+  sciences.
+\newblock {\em Artificial Intelligence\/}, vol. 267, p\'aginas 1--38, 2019.
+\newblock ISSN 0004-3702.
+
+\bibitem[{Mundó(2006)}]{folk_psycology_jordi}
+{\sc Mundó, J.}
+\newblock Filosofía, ciencia social y cognición humana: de la folk psychology
+  a la psicología evolucionaria.
+\newblock {\em Papers. Revista de Sociologia\/}, vol.\ 80, p\'agina 257–281,
+  2006.
+
+\bibitem[{Rao(1996)}]{rao1996agentspeak}
+{\sc Rao, A.~S.}
+\newblock Agentspeak (l): Bdi agents speak out in a logical computable
+  language.
+\newblock En {\em European workshop on modelling autonomous agents in a
+  multi-agent world\/}, p\'aginas 42--55. Springer, 1996.
+
+\bibitem[{Sajadieh et\ al.(2026)Sajadieh, Fattorini, Perrault, Gil, Parli,
+  Santarlasci, Pava, Maslej, Altman, Brynjolfsson, Brodley, Clark, Dignum,
+  Kumar, Landay, Lyons, Manyika, Niebles, Shoham, Tabassi, Wald, Walsh y
+  Weld}]{ai}
+{\sc Sajadieh, S.}, {\sc Fattorini, L.}, {\sc Perrault, R.}, {\sc Gil, Y.},
+  {\sc Parli, V.}, {\sc Santarlasci, L.}, {\sc Pava, J.}, {\sc Maslej, N.},
+  {\sc Altman, R.}, {\sc Brynjolfsson, E.}, {\sc Brodley, C.}, {\sc Clark, J.},
+  {\sc Dignum, V.}, {\sc Kumar, V.}, {\sc Landay, J.}, {\sc Lyons, T.}, {\sc
+  Manyika, J.}, {\sc Niebles, J.~C.}, {\sc Shoham, Y.}, {\sc Tabassi, E.}, {\sc
+  Wald, R.}, {\sc Walsh, T.} y {\sc Weld, D.}
+\newblock The ai index 2026 annual report.
+\newblock Informe t\'ecnico, Institute for Human-Centered AI, Stanford
+  University, 2026.
+
+\bibitem[{Sam~Thellman(2017)}]{folkpsychologicalinterpretation}
+{\sc Sam~Thellman, T.~Z., Annika~Silvervarg}.
+\newblock Folk-psychological interpretation of human vs. humanoid robot
+  behavior: Exploring the intentional stance toward robots.
+\newblock 2017.
+\newblock Disponible en
+  \url{https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01962/full}
+  (último acceso,  Mayo, 2026).
+
+\bibitem[{Stucchi(2025)}]{stucchi2025city20}
+{\sc Stucchi, A.}
+\newblock Boosting city 20 con agenti autonomi e trattamento del linguaggio
+  naturale.
+\newblock 2025.
+
+\bibitem[{Thompson(2017)}]{alien}
+{\sc Thompson, T.}
+\newblock The perfect organism: The ai of alien: Isolation.
+\newblock 2017.
+
+\bibitem[{Tiilikainen(2025)}]{tiilikainen2025GOAP}
+{\sc Tiilikainen, T.}
+\newblock A strategy for adaptive, modular game ai.
+\newblock 2025.
+
+\bibitem[{Zaib et\ al.(2020)Zaib, Sheng y Zhang}]{inproceedings}
+{\sc Zaib, M.}, {\sc Sheng, Q.} y {\sc Zhang, W.~E.}
+\newblock A short survey of pre-trained language models for conversational ai-a
+  new age in nlp.
+\newblock p\'aginas 1--4. 2020.
+
+\bibitem[{Zhu et\ al.(2015)Zhu, Kiros, Zemel, Salakhutdinov, Urtasun, Torralba
+  y Fidler}]{7410368}
+{\sc Zhu, Y.}, {\sc Kiros, R.}, {\sc Zemel, R.}, {\sc Salakhutdinov, R.}, {\sc
+  Urtasun, R.}, {\sc Torralba, A.} y {\sc Fidler, S.}
+\newblock Aligning books and movies: Towards story-like visual explanations by
+  watching movies and reading books.
+\newblock En {\em 2015 IEEE International Conference on Computer Vision
+  (ICCV)\/}, p\'aginas 19--27. 2015.
+
+\bibitem[{Ögren(2012)}]{ogren2012BT}
+{\sc Ögren, P.}
+\newblock Increasing modularity of uav control systems using computer game
+  behavior trees.
+\newblock p\'aginas 13--16, 2012.
+
+\end{thebibliography}

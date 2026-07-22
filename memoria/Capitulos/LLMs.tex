@@ -1,0 +1,84 @@
+\chapter{LLMs}
+\label{cap:LLMs}
+
+\chapterquote{Le voy a preguntar a mi amiga}{Jaime Vicente Arroyo}
+
+En este capítulo se profundizará en el uso, implementación y adiestramiento para el combate del LLM en el proyecto.
+
+\section{Modelo local}
+Se empezó el proyecto buscando correr un archivo llamafile en local para poder tener levantado un servidor con el LLM. Desde el principio se sabía que un modelo de lenguaje -sobretodo uno local- es un caballo que hay que amaestrar bien. Si te descuidas un poco empieza a alucinar y se va por completo de la respuesta que necesitas. Por eso para que generase archivos con los datos que necesita UE se requería de una herramienta que obligase al modelo a seguir las reglas del proyecto. Esta herramienta es \textbf{guidance}. \\
+
+Hacer uso de guidance no es difícil, el servidor está montado en python e importar la librería y usarla es trivial. Pero como evidentemente esto es un proyecto importante y nada puede salir bien el problema vino cuando se descubrió que guidance no se lleva bien con la \textbf{API de OpenAI} (API que usa llamafile para levantar el servidor con el modelo). La API no permitía modificar la generación de tokens a gusto de guidance, por eso se decidió bajar un escalón e ir directamente a \textbf{Llama.cpp}. La librería base para gestionar modelos de lenguaje localmente. 
+
+\section{Servidor en python}
+Flask, endpoints cosas de redes. Guadalupe en ti confio
+
+\section{Cliente en Unreal Engine}
+Llamadas http, la cola (de prioridad) de peticiones pim pam pum bocadillo de atun
+
+\subsection{BDI\_Agent}
+
+\subsection{Agent\_Manager}
+
+\subsection{Pelea con los blueprints}
+
+\section{Modelos}
+En el proyecto existen rutas a cuatro modelos distintos (rutas porque no era plan de subir varias decenas de gb al repo de github, hay instrucciones para descargar cada uno). Modelos a los que esta memoria se referirá por un personaje de \textbf{Ryan Gosling} distinto acorde a su propósito:
+\begin{enumerate}
+    \item \textbf{Gemma4}, de ahora en adelante \textbf{Ryland Grace, Grace o Dr. Grace} por ser el más listo y potente
+    \item \textbf{Llama3}, de ahora en adelante \textbf{Holland March o simplemente March} por ser confiable y estar ahí aunque no haga mucho
+    \item \textbf{Mistral Nemo RP}, a partir de ahora \textbf{Seb} por ser el mas creativo
+    \item \textbf{Mistral Nemo}, desde ahora \textbf{Colt Seavers o Colt} por ser el doble de acción de Seb
+\end{enumerate}
+
+\subsection{Uso}
+Grace: queríamos probar un modelo "grande". \\
+March: fue el primero tampoco hizo mucho. \\
+Seb y Colt son el mismo pero a Seb se le entrenó especificamente para Roleplay y 'creatividad" por eso estos son la compartiva interesante. \\
+\textbf{[Desarrollar]} \\
+
+
+\section{Lobotomizacion}
+
+\subsection{Guidance}
+Era necesario generar respuestas estructuradas en formato \textbf{JSON} para que fuera más sencilla la comunicación \textbf{UE-LLM} y se pudiera procesar las respuestas fácilmente en el motor. Por eso el modelo usa una estructura sencilla en cada respuesta ya sea de deseo o intención: \\
+\begin{lstlisting}[language=Python, caption=Formato del json]
+{
+    "desire/intention-type" : Desire/IntentionType,
+    "who" : AgentID,
+    "target" : Agent
+}
+\end{lstlisting} 
+Se hizo uso de herraminetas de guidance como \textbf{select()} para forzar al modelo a que generase específicamente uno de entre los distintos enumerados que hay.
+\textbf{[Desarrollar]}
+
+\subsection{Prompt engineering}
+Un prompt guapo para que sepa que es un videjuego y quiera elegir opciones como matar. Pensé en usar modelos sin censurar pero con el prompt funionan bien asi que se quedo asi. \\
+\textbf{[Desarrollar]}
+
+\subsection{Jaja llevabamos todo el cuatri sin correrlo en gpu lmao} 
+
+\begin{flushright}
+\textit {He estado trasteando para intentar correr el modelo grande en el pc y el juego en el portatil \\
+La conexión inalámbrica al server de uno a otro va bien \\
+Pero he descubierto q el modelo no usa en ningun momento la grafica pq instalar llamacpp normal lo hace solo para usar la cpu \\
+Para usar la gpu hay q especificarselo en la instalación y ademas tener cuda instalado \\
+Asiq tendré q mirar eso} \\
+Jaime Vicente Arroyo, a 5 de fokin mayo, cuando le dio por mirar el uso de recursos en el administrador de tareas
+\end{flushright}
+
+Desinstalar llama-cpp-python \\
+Instalar CUDA \\
+Intentar reinstalar llama-cpp-python con gpu precompilado (spoiler, no) \\
+La odisea de las variables de entorno \\
+Compilar llama-cpp-python con aceleracion por hardware \\
+x64 Native Tools Command Prompt for VS \\
+Al final se solucionó \\
+En mi defensa cuando probe llamafile al principio lo hacia en gpu con instalarlo sin mas asi que no me volvi a preocupar \\
+\textbf{[Desarrollar todo esto]}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\linewidth]{Imagenes/Screenshot_1.png} \\
+    \caption{Definitivamente se esta usando la gpu}
+\end{figure}

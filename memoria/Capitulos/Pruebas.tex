@@ -1,0 +1,216 @@
+\chapter{Evaluación y pruebas}
+\label{cap:evaluacionypruebas}
+
+Para la comprobación de los objetivos del proyecto, se han definido unas hipótesis para identificar los puntos del entorno virtual a evaluar.
+
+\section{Hipótesis}
+
+\textbf{Hipótesis 1}\\
+     El usuario interactúa con el entorno de manera natural, reaccionando a las acciones de los agentes como si fueran de cierta manera un usuario más. \\
+
+\textbf{Hipótesis 2}\\
+     Los agentes ejecutan los planes correctamente, actualizando su visión del mundo tras efecutar sus acciones. \\
+
+     \textbf{Hipótesis 3}\\
+     El LLM genera respuestas coherentes con lo que se espera en el mundo, elige de manera razonable las reacciones de los agentes.\\
+
+     \textbf{Hipótesis 4}\\
+     El modelo Mistral RP genera respuestas más coherentes y realistas que el modelo Mistral\\
+
+     Con las dos hipótesis estamos evaludando principalmente el sistema BDI, aun que en el primero la hipótesis dependa de todo el sistema el cual incluye la generación de respuestas por parte del LLM, su objetivo principal es la parte interactuable con el usuario por lo que su objetivo principal es evaluar el nivel de inmersión de la simulación, en qué partes falla y en qué partes brilla. Ambas hipótesis dependen de la reacción del usuario probando la simulación para defender su postura. \\
+
+Las dos útlimas hipótesis se refieren a la parte cuya resposabilidad recae en el LLM ya que se está haciendo hincapié directo en los modelos de lenguaje. El objetivo principal de estas hipótesis es analizar el potencial de los LLMs en simulaciones a tiempo real en videojuegos para la generación dinámica de respuestas lógicas; se quiere intentar ver los límites y las posibilades que poseen modelos locales en este tipo de entornos.
+
+\section{Objetivos}
+
+
+cosas a probar
+\begin{enumerate}
+    \item LLM genere respuestas coherentes
+    \item Los agente ejecutan los planes correctamente
+    \item El usuario se siente inmerso en la simulación
+    \item Respuesta del usuario ante una simulación basada en LLMs
+    \item Probar los distintos modelos
+\end{enumerate}
+
+Hipotesis
+
+\section{Requisitos previos}
+
+Para la evaluación de las hipótesis, cada uno de los desarrolladores prepará las sesiones de pruebas que pueda y/o vea necesarias con los siguientes requisitos:\\
+
+\begin{enumerate}
+    \item Ordenador con:
+    \begin{enumerate}
+        \item El proyecto de UE5 descargado
+        \item Los LLMs cargados
+    \end{enumerate}
+\item Preguntas para la entrevista
+\item Cuestionario
+\end{enumerate}
+
+
+\section{Metodologia de evaluación}
+
+Para la evaluación del entorno virutual simulado se ha diseñado un proceso de pruebas basado en la observación de los testers mientras interactúan con la simulación asi como una pequeña entrevista posterior a la prueba y una encuesta. \\
+
+[...]
+
+\section{Entorno virtual definido}
+
+Para la sesión de pruebas, se desarrolló una situación ficticia en el entorno de Unreal Engine el cual se define por la siguiente premisa: \\
+
+\textit{El  usuario se encuentra en la popular fiesta de Jackson Wang, artista polifacético y figura importante en el mundo de la música coreana. En esta fiesta se encuentran varios iconos de esta industria conocidos por diversas razones.} \\
+
+Mediante esta premisa se han definido diversos agenres, acciones, deseos y creencias que definen no solo acciones comunes en una situación como una fiesta si no posibles acciones siguendo una linea ficticia marcada:\\
+
+[poner el timeline supuesto]
+
+
+\subsection{Agentes}
+
+Los agentes implementados para la sesión de pruebas son los siguientes:
+
+\begin{itemize}
+    \item \textbf{Jackson Wang}: Solista e integrante del grupo GOT7 debutado en la empresa JYP Entertainment. Jackson es conocido por su sociabilidad y extroversión. Él es el organizador de la fiesta.
+    \item \textbf{JYP}: JYP es el antiguo CEO de JYP Entertaiment, actualmente es un solista y productor bajo esa misma empresa. Es reconocido por su presencia innegable en la industria, sus incontables momentos graciosos y su capacidad para hacer espectáculos innolvidables.
+    \item \textbf{RuPaul}: RuPaul no es solo una Drag Queen, es la Reina del Drag, un icono en el mundo del Drag.
+    \item \textbf{Lily}: Lily es la cantante principal del grupo NMIXX, muy conocida por sus comentarios inesperados pero bien intencionados.
+\end{itemize}
+
+\subsection{Posibles Intentions}
+
+Las posibles intenciones han sido implementadas mediante los blueprints de Unreal Engine, las intenciones definidas son las siguientes:
+
+\begin{itemize}
+    \item \textbf{None}: Esta intención está para el caso en el que la intención sea inválida, no tiene implementación real.
+    \item \textbf{Kiss}: La intención de Kiss contiene el plan Kiss\_Plan que a su vez contiene la siguiente secuencia de acciones:
+    \begin{itemize}
+        \item \textbf{GoTo\_Task}
+        \item \textbf{GiveKiss\_Task}
+    \end{itemize}
+    \item \textbf{Kill}: La intención Kill contiene el plan Kill\_Plan que a su vez contiene la siguiente secuencia de acciones:
+    \begin{itemize}
+        \item         \textbf{GoTo\_Task}
+        \item \textbf{Shoot\_Task}
+    \end{itemize}
+    \item \textbf{Dance}: La intención Dance contiene el plan Dance\_Plan que a su vez contiene la siguiente secuencia de acciones:
+    \begin{itemize}
+        \item         \textbf{GoTo\_Task}
+    \end{itemize}
+    \begin{itemize}
+        \item \textbf{Dance\_Task}
+    \end{itemize}
+\item \textbf{Chill}: La intención Chill contiene el plan Chill\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{Chill\_Task}
+\end{itemize}
+\item \textbf{Deathdrop}: La intención Deathdrop contiene el plan Deathdrop\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{SaySomething\_Task}
+    \item \textbf{DoTheDeathdrop\_Task}
+\end{itemize}
+\item \textbf{Eat}: La intención Eat contiene el plan Eat\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{GoTo\_Task}
+    \item \textbf{Eat\_Task}
+\end{itemize}
+\item \textbf{Fight}: La intención Fight contiene el plan Fight\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{GetClose\_Task}
+    \item \textbf{Punch\_Task}
+    \item \textbf{Kick\_Task}
+    \item \textbf{Kick\_Task}
+    \item \textbf{Punch\_Task}
+    \item \textbf{Kick\_Task}
+\end{itemize}
+\item \textbf{KillItOnTheDanceFloor}: La intención KillItOnTheDanceFloor contiene el plan KillItOnTheDanceFloor\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{GetClose\_Task}
+    \item \textbf{Dance\_Task}
+    \item \textbf{Jellyfish\_Task}
+    \item \textbf{Perreo\_Task}
+    \item \textbf{Hype\_Task}
+    \item \textbf{TakeOff\_Task}
+\end{itemize}
+\item \textbf{Shoot}: La intención Shoot contiene el plan Shoot\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{GoTo\_Task}
+    \item \textbf{Shoot\_Task}
+    \item \textbf{Jellyfish\_Task}
+\end{itemize}
+\item \textbf{SpecialAttack}: La intención SpecialAttack contiene el plan SpecialAttack\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{GoTo\_Task}
+    \item \textbf{Perreo\_Task}
+    \item \textbf{TakeOff\_Task}
+    \item \textbf{Kick\_Task}
+\end{itemize}
+\item \textbf{Talk}: La intención Talk contiene el plan Talk\_Plan que a su vez contiene la siguiente secuencia de acciones:
+\begin{itemize}
+    \item \textbf{GetClose\_Task}
+    \item \textbf{SaySomething\_Task}
+\end{itemize}
+\end{itemize}
+
+\subsubsection{Posibles Acciones}
+
+Las acciones definidas en orden alfabético fueron las siguientes:
+\begin{itemize}
+    \item \textbf{Chill\_Task}:
+    \item \textbf{Dance\_Task}:
+    \item \textbf{DoTheDeathDrop\_Task}:
+    \item \textbf{Eat\_Task}:
+    \item \textbf{GetClose\_Task}:
+    \item \textbf{GiveKiss\_Task}:
+    \item \textbf{GoTo\_Task}:
+    \item \textbf{Hype\_Task}:
+    \item \textbf{Jellyfish\_Task}:
+    \item \textbf{Kick\_Task}:
+    \item \textbf{Perreo\_Task}:
+    \item \textbf{Punch\_Task}:
+    \item \textbf{SaySomething\_Task}:
+    \item \textbf{Shoot\_Task}:
+    \item \textbf{TakeOff\_Task}:
+\end{itemize}
+
+\subsection{Posibles Desires}
+
+Los posible deseos definidos en la simulación son los siguientes:
+\begin{itemize}
+    \item \textbf{None}
+    \item \textbf{Kill}
+    \item \textbf{Kiss}
+    \item \textbf{Dance}
+    \item \textbf{Drink}
+    \item \textbf{Chill}
+\end{itemize}
+
+\subsection{Posibles Beliefs}
+
+Los posibles Beliefs definidos en el entorno son:
+
+\begin{itemize}
+    \item \textbf{None}
+    \item \textbf{Has}
+    \item \textbf{Hate}
+    \item \textbf{Love}
+    \item \textbf{See}
+    \item \textbf{Dead}
+    \item \textbf{Kissed}
+\end{itemize}
+
+
+\section{Resultados}
+
+\subsection{Cuestionario}
+
+\subsection{Entrevista}
+
+\subsection{Obsevaciones}
+
+[...]
+
+\section{Análisis}
+[...]\\
+(si esto es muy largo es mejor ponerlo en otro capitulo)
