@@ -1,5 +1,6 @@
 import os
 import guidance
+from llama_cpp import Llama
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
 from pathlib import Path
@@ -37,12 +38,25 @@ LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.
 # Modelo grande de gemma por si queremos usarlo (aunque tarda mucho)
 GEMMA_PATH = os.path.join(BASE_DIR, "Modelos", "google_gemma-4-31B-it-Q5_K_S.gguf")
 
-llm = models.LlamaCpp(
+cpp_model = Llama(
+    model_path=MISTRAL_ROLEPLAY_PATH,
+    n_gpu_layers=-1,
+    n_ctx=2048,
+    use_mmap=False,
+    verbose=False
+)
+
+llm = models.LlamaCpp(model=cpp_model)
+
+""" llm = models.LlamaCpp(
     model=MISTRAL_ROLEPLAY_PATH,
     n_gpu_layers=-1,
     n_ctx=2048,
+    n_mmap=False,
+    use_mlock=False,
     echo=False
-)
+) """
+
 print(f"{EXITO}[STATUS] Modelo listo")
 
 # Endpoint para inicializar el servidor con los datos de Unreal
