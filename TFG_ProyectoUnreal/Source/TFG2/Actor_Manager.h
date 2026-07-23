@@ -46,6 +46,9 @@ private:
 	FTicket currentRequest;
 	bool llmDoingStuff;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "", meta = (AllowPrivateAccess = "true"))
+	FString url = "http://192.168.1.131:5000";
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
