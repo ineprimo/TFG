@@ -33,6 +33,8 @@ public:
 private:
 	UPROPERTY(EditAnywhere, Category= "BDI", meta = (AllowPrivateAccess = "true"))
 	FString agentName = TEXT("unknown");
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
+	AgentID agentID;
 
 	UPROPERTY(EditAnywhere, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	FText agentDialogue;
@@ -40,11 +42,6 @@ private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<ABDI_Intention*> Intentions = TArray<ABDI_Intention*>();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	TArray<TSubclassOf<UBDI_Desire>> Desires = TArray<TSubclassOf<UBDI_Desire>>();
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
-	AgentID agentID;
 
 
 	std::vector<Belief> agent_beliefs = std::vector<Belief>();

@@ -104,40 +104,32 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 bool UBDI_Agent::runAgentLoop()
 {
-	// TODO
-	// process/update Beliefs -> se actualizan sus creencias y deseos segun las intenciones ejecutadas?
-	// updateBeliefs();
-
-	// TODO
-	// check intentions/desires -> se replantea las cosas
-	// desires -> de momento los metemos a capon entiendo lolazo
-	// [...]
 
 	processEvents();
 
-	// DEBUG DE BELIEFS
-	FString belief = FString(" ");
-	// DEBUG DE BELIEFS
-	for (int i = 0; i < agent_beliefs.size(); i++) {
+	//// DEBUG DE BELIEFS
+	//FString belief = FString(" ");
+	//// DEBUG DE BELIEFS
+	//for (int i = 0; i < agent_beliefs.size(); i++) {
 
-		 belief= belief + FString(agent_beliefs[i].name.c_str()) + ", ";
-	}
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s believes that %s"), *agentName, *belief));
+	//	 belief= belief + FString(agent_beliefs[i].name.c_str()) + ", ";
+	//}
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s believes that %s"), *agentName, *belief));
 
-	// DEBUG DESIRES
-	FString desire = FString(" ");
-	// DEBUG DE BELIEFS
-	for (int i = 0; i < agent_desires.size(); i++) {
+	//// DEBUG DESIRES
+	//FString desire = FString(" ");
+	//// DEBUG DE BELIEFS
+	//for (int i = 0; i < agent_desires.size(); i++) {
 
-		desire = desire + FString(agent_desires[i].name.c_str()) + ", ";
-	}
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s wants %s"), *agentName, *desire));
+	//	desire = desire + FString(agent_desires[i].name.c_str()) + ", ";
+	//}
+	//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s wants %s"), *agentName, *desire));
 
 
 	// process intentions if there are any
 	if (!Intentions.IsEmpty()) {
 
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("huh")));
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("huh")));
 
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%d Intentions waiting for %s"), Intentions.Num(), *agentName));
 		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("%s first intention"), Intentions.begin()->GetDefaultObject()->intentionID));

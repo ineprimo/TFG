@@ -114,6 +114,7 @@ enum class IntentionType : uint8 {
 	Shoot,
 	SpecialAtack,
 	Talk,
+	Die,
 	Debug
 };
 
