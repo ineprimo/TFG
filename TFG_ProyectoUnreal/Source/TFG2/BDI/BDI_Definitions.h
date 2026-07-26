@@ -57,7 +57,8 @@ enum class AgentID : uint8 {
 	Unknown,
 	RuPaul,
 	JYP,
-	Jiafei
+	Jiafei,
+	BelenEsteban
 };
 
 UENUM(BlueprintType)

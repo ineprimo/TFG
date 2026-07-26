@@ -305,14 +305,17 @@ private:
 	std::vector<Belief> setRuPaulBeliefs() const;
 	std::vector<Belief> setJYPBeliefs() const;
 	std::vector<Belief> setJiafeiBeliefs() const;
+	std::vector<Belief> setBelenEstebanBeliefs() const;
 
 	std::vector<Desire> setRuPaulDesires() const;
 	std::vector<Desire> setJYPDesires() const;
 	std::vector<Desire> setJiafeiDesires() const;
+	std::vector<Desire> setBelenEstebanDesires() const;
 
 	std::vector<Intention> setRuPaulIntentions();
 	std::vector<Intention> setJYPIntentions();
 	std::vector<Intention> setJiafeiIntentions();
+	std::vector<Intention> setBelenEstebanIntentions();
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(const std::vector<Belief>& b, const std::vector<Desire>& d);

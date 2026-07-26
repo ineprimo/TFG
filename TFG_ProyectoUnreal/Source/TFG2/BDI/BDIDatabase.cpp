@@ -207,6 +207,13 @@ std::vector<Belief> BDIDatabase::setJiafeiBeliefs() const
 	return std::vector<Belief>();
 }
 
+std::vector<Belief> BDIDatabase::setBelenEstebanBeliefs() const
+{
+	std::vector<Belief> a;
+
+	return a;
+}
+
 std::vector<Belief> BDIDatabase::setBeliefs(AgentID a) const
 {
 	switch (a)
@@ -225,6 +232,9 @@ std::vector<Belief> BDIDatabase::setBeliefs(AgentID a) const
 		break;
 	case AgentID::Jiafei:
 		return setJiafeiBeliefs();
+		break;
+	case AgentID::BelenEsteban:
+		return setBelenEstebanBeliefs();
 		break;
 	default:
 		return std::vector<Belief>();
@@ -259,6 +269,13 @@ std::vector<Desire> BDIDatabase::setJiafeiDesires() const
 	return a;
 }
 
+std::vector<Desire> BDIDatabase::setBelenEstebanDesires() const
+{
+	std::vector<Desire> a = std::vector<Desire>();
+
+	return a;
+}
+
 std::vector<Desire> BDIDatabase::setDesires(AgentID a) const
 {
 	switch (a)
@@ -277,6 +294,9 @@ std::vector<Desire> BDIDatabase::setDesires(AgentID a) const
 		break;
 	case AgentID::Jiafei:
 		return setJiafeiDesires();
+		break;
+	case AgentID::BelenEsteban:
+		return setBelenEstebanDesires();
 		break;
 	default:
 		return std::vector<Desire>();
@@ -311,6 +331,13 @@ std::vector<Intention> BDIDatabase::setJiafeiIntentions()
 	return a;
 }
 
+std::vector<Intention> BDIDatabase::setBelenEstebanIntentions()
+{
+	std::vector<Intention> a = std::vector<Intention>();
+
+	return a;
+}
+
 std::vector<Intention> BDIDatabase::setIntentions(AgentID a)
 {
 	switch (a)
@@ -329,6 +356,9 @@ std::vector<Intention> BDIDatabase::setIntentions(AgentID a)
 		break;
 	case AgentID::Jiafei:
 		return setJiafeiIntentions();
+		break;
+	case AgentID::BelenEsteban:
+		return setBelenEstebanIntentions();
 		break;
 	default:
 		return std::vector<Intention>();
