@@ -17,11 +17,14 @@
 \contentsline {figure}{\numberline {2.12}{\ignorespaces Ciclo básico de un agente BDI}}{17}{figure.caption.84}%
 \contentsline {figure}{\numberline {2.13}{\ignorespaces Ejemplo del uso hipotético de VEsNA}}{21}{figure.caption.98}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Esquema de la arquitectura del sistema BDI presentado}}{24}{figure.caption.103}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Ejemplo de indentificación del agente JYP mediante el string con su nombre y el enumerado en Unreal Engine}}{29}{figure.caption.113}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{30}{figure.caption.115}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Esquema visual de la arquitectura del sistema BDI propuesto, con la descripción del flujo de las intenciones que ejecuta el agente asi como la comunicacion del gestor de agentes con los propios agentes.}}{24}{figure.caption.103}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes}}{25}{figure.caption.105}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Esquema del ejemplo donde María ha tomado la decisión de disparar a Lucía para matarla, se definen las tareas que componen el plan de disparar.}}{26}{figure.caption.106}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes}}{27}{figure.caption.107}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Ejemplo de indentificación del agente JYP mediante el string con su nombre y el enumerado en Unreal Engine}}{30}{figure.caption.116}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{31}{figure.caption.118}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{36}{figure.caption.152}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{38}{figure.caption.155}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
