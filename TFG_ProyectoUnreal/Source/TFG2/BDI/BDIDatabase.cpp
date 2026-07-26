@@ -184,7 +184,7 @@ std::vector<Belief> BDIDatabase::setRuPaulBeliefs() const
 	std::vector<Belief> a;
 
 	//a.push_back(b_d.b_jyp_has_kissed_ruPaul);
-	//a.push_back(b_d.b_ruPaul_hates_jyp);
+	a.push_back(b_d.b_ruPaul_hates_jyp);
 
 	return a;
 }
@@ -196,6 +196,15 @@ std::vector<Belief> BDIDatabase::setJYPBeliefs() const
 	a.push_back(b_d.b_jyp_loves_ruPaul);
 
 	return a;
+}
+
+std::vector<Belief> BDIDatabase::setJiafeiBeliefs() const
+{
+	std::vector<Belief> a;
+
+	a.push_back(b_d.b_jiafei_has_gun);
+
+	return std::vector<Belief>();
 }
 
 std::vector<Belief> BDIDatabase::setBeliefs(AgentID a) const
@@ -213,6 +222,9 @@ std::vector<Belief> BDIDatabase::setBeliefs(AgentID a) const
 		break;
 	case AgentID::JYP:
 		return setJYPBeliefs();
+		break;
+	case AgentID::Jiafei:
+		return setJiafeiBeliefs();
 		break;
 	default:
 		return std::vector<Belief>();
@@ -239,6 +251,14 @@ std::vector<Desire> BDIDatabase::setJYPDesires() const
 	return a;
 }
 
+std::vector<Desire> BDIDatabase::setJiafeiDesires() const
+{
+	std::vector<Desire> a = std::vector<Desire>();
+
+
+	return a;
+}
+
 std::vector<Desire> BDIDatabase::setDesires(AgentID a) const
 {
 	switch (a)
@@ -254,6 +274,9 @@ std::vector<Desire> BDIDatabase::setDesires(AgentID a) const
 		break;
 	case AgentID::JYP:
 		return setJYPDesires();
+		break;
+	case AgentID::Jiafei:
+		return setJiafeiDesires();
 		break;
 	default:
 		return std::vector<Desire>();
@@ -275,9 +298,15 @@ std::vector<Intention> BDIDatabase::setJYPIntentions()
 {
 	std::vector<Intention> a = std::vector<Intention>();
 
-	
 	//a.push_back(i_d.i_jyp_kiss_ruPaul);
 	a.push_back(i_d.i_jyp_dances);
+
+	return a;
+}
+
+std::vector<Intention> BDIDatabase::setJiafeiIntentions()
+{
+	std::vector<Intention> a = std::vector<Intention>();
 
 	return a;
 }
@@ -297,6 +326,9 @@ std::vector<Intention> BDIDatabase::setIntentions(AgentID a)
 		break;
 	case AgentID::JYP:
 		return setJYPIntentions();
+		break;
+	case AgentID::Jiafei:
+		return setJiafeiIntentions();
 		break;
 	default:
 		return std::vector<Intention>();

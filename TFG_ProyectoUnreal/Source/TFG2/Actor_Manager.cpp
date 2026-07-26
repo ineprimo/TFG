@@ -160,13 +160,18 @@ void UActor_Manager::addEvent(ABDI_Intention* i)
 
 	for (int indx = 0; indx < i->beliefs.Num(); indx++) {
 
+		// solo para debug
 		std::string a = enum_to_string<BeliefType>(i->beliefs[indx].type);
 		std::string b = enum_to_string<AgentID>(i->whoID);
+		std::string c = enum_to_string<AgentID>(i->targetID);
 		FString belief = FString(a.c_str());
 		FString whos = FString(b.c_str());
-		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("adding new belief where %s %s"), *whos, *belief));
+		FString target = FString(c.c_str());
 
 		event.beliefTypesToUpdate.Add(i->beliefs[indx].type);
+
+		//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("adding new belief where %s %s"), *target, *belief));
+
 	}
 	for (int indx = 0; indx < i->desires.Num(); indx++) {
 		event.desireTypesToUpdate.Add(i->desires[indx].type);

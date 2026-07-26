@@ -197,6 +197,7 @@ struct beliefs_defs {
 	// --------------------------------- BELIEFS ---------------------------------
 	// BELIEF HAS
 	Belief b_ruPaul_has_gun = Belief(BeliefType::Has, AgentID::RuPaul, "Gun");
+	Belief b_jiafei_has_gun = Belief(BeliefType::Has, AgentID::Jiafei, "Gun");
 
 	Belief b_jyp_has_kissed_ruPaul = Belief(BeliefType::Has, AgentID::RuPaul, "Gun");
 
@@ -303,12 +304,15 @@ private:
 	//
 	std::vector<Belief> setRuPaulBeliefs() const;
 	std::vector<Belief> setJYPBeliefs() const;
+	std::vector<Belief> setJiafeiBeliefs() const;
 
 	std::vector<Desire> setRuPaulDesires() const;
 	std::vector<Desire> setJYPDesires() const;
+	std::vector<Desire> setJiafeiDesires() const;
 
 	std::vector<Intention> setRuPaulIntentions();
 	std::vector<Intention> setJYPIntentions();
+	std::vector<Intention> setJiafeiIntentions();
 
 	// segun las creencias relevante y el deseo, se devuelve la norma que lo define (contiene la intencion) si es que existe
 	rule getRule(const std::vector<Belief>& b, const std::vector<Desire>& d);
