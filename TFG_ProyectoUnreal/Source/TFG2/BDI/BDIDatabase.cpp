@@ -210,6 +210,8 @@ std::vector<Belief> BDIDatabase::setJiafeiBeliefs() const
 std::vector<Belief> BDIDatabase::setBelenEstebanBeliefs() const
 {
 	std::vector<Belief> a;
+	a.push_back(b_d.b_jiafei_has_gun);
+
 
 	return a;
 }
