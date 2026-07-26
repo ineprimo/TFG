@@ -1,18 +1,45 @@
-\chapter{Diseño de un sistema BDI en Unreal Engine 5}
+\chapter{Diseño de un sistema BDI en un motor de videojuegos}
 \label{cap:BDI}
 \chapterquote{contador de 'me cago en Unreal': 21}{Inés Olimpia Primo López}
 
 
+Se quería desarrollar un sistema de comportamiento para agentes basado en el sistema BDI ya que se considera que el concepto de priorizar tanto las creencias como deseos e intenciones de un individuo puede llegar a dar resultados más creibles a la hora de simular cualquier situación. \\
+
 En este capítulo se desarrolla y explica la parte de la implementación del sistema BDI en el motor de videojuegos Unreal Engine, se describe el funcionamiento principal de la parte interactuable con el usuario del sistema de simulación junto con el proceso de ampliación para desarrolladores que usen el sistema. \\
 
-En el motor se encuentra implementada la parte de las intenciones asi como la gestión de agentes e interacciones del jugador o usuario con el sistema. Para conectarlo con el resto del sistema BDI se ha hecho uso de un módulo de C++ conectado después con el sistema en el motor. La parte desarrollada en C++ puro se encarga de la comunicación con el LLM asi como las definiciones de los tipos básicos del modelo. De esta manera, la estructura del sistema BDI implementado en Unreal se ve de la siguiente manera: \\
+\section{Arquitectura del sistema}
+
+El sistema BDI es un sistema de comportamiento para agentes basado en tres tipos de estructuras de información que guardan la perspectiva del agente del mundo asi como sus acciones. Estos agentes describen su versión del mundo mediante sus creencias, las cuales guardan la información que el agente considera verdades sobre el mundo; para definir qué objetivos tiene el agente, este guarda sus deseos, donde se definen sus acciones deseadas pero aun no puestas en acción; para poder completar o empezar una acción, el agente debe poseer la intención de hacerla. Para que un agente funcione y reaccione al mundo, estos tres conceptos han de trabajar de la mano, describiendo asi la perspectiva única del agente, sus acciones deseadas y las acciones que decide hacer. \\
+
+\subsection{Flujo del sistema}
+
+Para el desarrollo de una arquitectura basada en este sistema BDI se han definido diferentes bloques asi como se ven en la siguiente figura.\\
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.95\linewidth]{Imagenes/Esquemas/Agente.png}
-    \caption{Esquema de la estructura de la parte del sistema BDI implementada en Unreal Engine 5}
+    \caption{Esquema de la arquitectura del sistema BDI presentado}
     \label{fig:placeholder}
 \end{figure}
+
+El flujo del sistema, por lo tanto, funciona de la siguiente manera:\\
+
+Los agentes se ejecutan individualmente, si estos tienen intenciones que hacer entonces ellos mismos van cumpliendo sus intenciones. Cuando un agente tiene una intención esta se divide en varias capas: toda intención se puede completar de distintas maneras por lo que se considera la posibilidad de distintos planes que lleguen a completar una misma intención; asimismo, un plan está compuesto por distintas tareas más pequeñas ya que estas tareas se pueden repetir en distintos planes de la misma intención asi como de diferentes intenciones; estas mismas tareas pueden dar a eventos los cuales pueden cambiar el esquema del mundo de un agente que haya presenciado esa tarea llevarse a cabo. \\
+
+Por otro lado, los agentes han de saber qué intenciones tienen segun sus creencias y sus deseos. En otras interpretaciones del sistema BDI se hace uso de un sistema de reglas para definir el funcionamiento objetivo del mundo con las cuales se define, mediante un conjunto de creencias y de deseos, la intención resultante. \\
+
+
+\subsubsection{detalles ig}
+
+TODO
+
+\section{Implementación del sistema BDI}
+
+Intro a la implementacion (que es c++, que son los bp, que es ue5)
+
+\subsection{compatibilidad con C++ y los Blueprints de Unreal}
+
+En el motor se encuentra implementada la parte de las intenciones así como la gestión de agentes e interacciones del jugador o usuario con el sistema. Para conectarlo con el resto del sistema BDI se ha hecho uso de un módulo de C++ conectado después con el sistema en el motor. La parte desarrollada en C++ puro se encarga de la comunicación con el LLM asi como las definiciones de los tipos básicos del modelo. De esta manera, la estructura del sistema BDI implementado en Unreal se ve de la siguiente manera: \\
 
 Para el desarrollo de este sistema, es necesaria una interfaz visual e interactuable con el fin de poner a prueba el nivel de coherencia e inmersion de la simulación. Unreal Engine 5 es uno de los motores principales en la industria del videojuego, el cual cuenta con varios sistemas y herramientas ya implementadas para un proceso de trabajo más ágil. En este proyeco, Unreal Engine sirve como la plataforma para la simulación física y visual en este proyecto.\\
 
@@ -31,7 +58,7 @@ A continuación se profundiza en la arquitectura y las distintas partes que comp
 
 % HABLAR PRIMERO DE LAS DEFINICIONES IGUAL¿?¿?¿?¿?¿
 
-\section{Definición de los tipos}
+\subsection{Definición de los tipos}
 
 Para la construcción del sistema BDI tanto en Unreal Engine 5 como con un módulo de C++ externo se cuenta con una manera de poder definir las posibilidades del mundo simulado. Al estar creando un entorno interactivo es necesario tener en cuenta que las posibles interacciones y componentes de este mundo están limitadas tanto por el motor como por el desarrollador. Este, por lo tanto, ha de ser consciente de qué incluir en su simulación y encontrar una manera de representarlo internamente.\\
 
@@ -56,7 +83,7 @@ Las intenciones también cuentan con una representación dentro de Unreal Engine
 
 [\textcolor{red}{Hablar del ticket (jimbo es tu momento)}]\\
 
-\section{Implementación de los agentes}
+\subsection{Implementación de los agentes}
 
 El objetivo principal del agente en este proyecto es simular el comportamiento de un posible personaje no jugable (NPC) o imitar el posible comportamiento de un jugador externo lo suficientemente creible como para que el usuario experimentando la simulación no salga de la inmersión. Es por esto que, siguiendo la filosofía común en el desarrollo de videojuegos, los agentes son actores individuales en la simulación por lo que mantienen su bucle principal independientemente de otros objetos o actores en la escena. \\
 
@@ -64,7 +91,7 @@ Estos agentes se basan en los \textit{Blueprint} de Unreal \textit{Character}, q
 
 Para el desarrollo del agente en el sistema BDI se ha implementado el componente \textit{BDIAgent} con el fin de gestionar toda la parte relacionada con el sistema. Este componente cuenta con las variables necesarias para: (1) identificarle, (2) comunicarse con el gestor de agente, (3) almacenar sus creencias y deseos y (4) almacenar sus intenciones. A continuación se profundiza en el funcionamiento interno del componente para explicar cada una de estas necesidades.
 
-\subsection{Identificación del agente}
+\subsubsection{Identificación del agente}
 
 Para indentificar al agente se cuenta tanto con una clave string asociada a su nombre asi como un identificador basado en el \textit{enum} AgentID definido en las definiciones (véase la sección \textcolor{red}{Definiciones 3.1.X}). Mediante al enum conseguimos identificar internamente al agente en el sistema BDI, es por esto que es crítico que el agente tenga un identificador único y no coincidente con ningún otro agente. \\
 \begin{figure}[h!]
@@ -74,7 +101,7 @@ Para indentificar al agente se cuenta tanto con una clave string asociada a su n
     \label{fig:placeholder}
 \end{figure}
 
-\subsection{Comunicación con el gestor de agentes}
+\subsubsection{Comunicación con el gestor de agentes}
 
 Los agentes estan planteados de manera que no son conocedores de las normas y reglas por las que se define el mundo, es por esto que no pueden tomar una decisión completa solamente con su entendimiento del mundo a su alrededor. Para poder tomar una decisión, el agente debe comunicarse con el gestor central de agentes (\textcolor{red}{véase sección 3.4}). Para su implementación se incluye una referencia al tipo de dato \textit{UActor\_Manager} en la cual se guarda el \textit{Blueprint} creado en el editor de Unreal Engine.\\
 
@@ -86,10 +113,9 @@ Esta referencia al gestor de agentes asistirá a la comunicación con la realida
     \includegraphics[width=1\linewidth]{Imagenes/Esquemas/comunicacion_agente_gestor.png}
     \caption{Esquema del flujo de la comunicación entre el agente y el gestor de agentes}
     \label{fig:placeholder}
-\end{figure}
+\end{figure}   
 
 En el la figura 3.3 podemos ver como la comunicación principal entre estas dos partes se basa en la unificación del conocimiento individual del agente y las reglas o lógica que definen al mundo en el que se encuentra. La comunicación directa siempre la empieza un agente, el cual le pide al gestor que le devuelva la respuesta más coherente con la estructura del mundo según la información que tiene el propio agente.\\
-
 
 \subsection{Almacenamiento de creencias (beliefs), deseos (desires), e intenciones (intentions)}
 
@@ -97,7 +123,7 @@ Para que un agente pueda tener una visión concreta del mundo que no solo defina
 
 Para que un agente pueda tener intenciones y acciones que ejecutar, estas se guardan en un \textit{array} de Unreal (\textit{TArray}) del tipo correspondiente al de las intenciones definido para Unreal (\textcolor{red}{véase sección 3.3}). 
 
-\subsection{Bucle principal de un agente \textcolor{red}{WIP}}
+\subsubsection{Bucle principal de un agente \textcolor{red}{WIP}}
 
 A la hora de procesar la información que tenga, el agente ejecutará el método \textbf{runAgentLoop()} en BDI\_Agent, este método ejecuta los siguientes comandos:
 
@@ -113,27 +139,27 @@ A la hora de procesar la información que tenga, el agente ejecutará el método
 
 
 
-\section{Implementación de las intenciones}
+\subsection{Implementación de las intenciones}
 
 En esta sección se describe la implementación en Unreal Engine 5 de las intenciones, asi como su comportamiento y flujo principal.
 
-\subsection{Intención}
+\subsubsection{Intención}
 UActor con el componente BDI\_Intention, guarda la lista de posibles planes para esa intención.
 
-\subsection{Plan}
+\subsubsection{Plan}
 UActor con el componente BDI\_Plan
 
 \subsection{Tarea}
 UActor con el componente BDI\_Task, implementadas mediante blueprints (visual scripting) con un metodo a overridear 
 
-\subsection{Evento}
+\subsubsection{Evento}
 FStruct que guarda los agentes que conciernen, el objeto si es que hay, y el belief que se actualiza (o desire)[...]\\
 
-\section{Implementación del gestor de agentes}
+\subsection{Implementación del gestor de agentes}
 
 [...]
 
-\section{Flujo para la creación de nuevas intenciones}
+\subsection{Flujo para la creación de nuevas intenciones}
 
 El proceso recomendado para agregar nuevas intenciones[Esta superficial, desarrollar y especirficar cosas]:
 \begin{enumerate}
