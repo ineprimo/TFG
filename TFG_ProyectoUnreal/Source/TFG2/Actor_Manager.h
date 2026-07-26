@@ -47,7 +47,7 @@ private:
 	bool llmDoingStuff;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "", meta = (AllowPrivateAccess = "true"))
-	FString url = "http://192.168.1.131:5000";
+	FString url = "http://localhost:5000";
 
 protected:
 	// Called when the game starts

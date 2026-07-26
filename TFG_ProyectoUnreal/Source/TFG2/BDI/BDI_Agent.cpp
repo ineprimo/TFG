@@ -104,6 +104,10 @@ void UBDI_Agent::setBDI(BDIDatabase* d)
 
 bool UBDI_Agent::runAgentLoop()
 {
+	if (manager == nullptr)
+	{
+		return false;
+	}
 
 	processEvents();
 

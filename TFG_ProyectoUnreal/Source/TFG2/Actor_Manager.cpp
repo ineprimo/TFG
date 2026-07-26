@@ -363,60 +363,60 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 	if (!bWasSuccessful || !Response.IsValid())
 	{
 		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
-
-		return;
 	}
-
-	TSharedPtr<FJsonObject> JsonObject;
-	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
-
-	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
+	else
 	{
-		if (currentRequest.type == RequestType::Dialogue)
-		{
-			FString response = JsonObject->GetStringField(TEXT("response"));
-			dialogueRequested(response);
-		}
-		else
-		{
-			// LLM devuelve un desire de un tipo
-			FString WhoStr = JsonObject->GetStringField(TEXT("who"));
-			FString TargetStr = JsonObject->GetStringField(TEXT("target"));
+		TSharedPtr<FJsonObject> JsonObject;
+		TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
 
-			// Sacamos los ids
-			AgentID TargetID = AgentID::Unknown;
-			AgentID WhoID = AgentID::Unknown;
-			const UEnum* myEnum = StaticEnum<AgentID>();
-			if (myEnum)
+		if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
+		{
+			if (currentRequest.type == RequestType::Dialogue)
 			{
-				int64 TargetValue = myEnum->GetValueByNameString(TargetStr);
-				if (TargetValue != INDEX_NONE)
-				{
-					TargetID = static_cast<AgentID>(TargetValue);
-				}
-				int64 WhoValue = myEnum->GetValueByNameString(WhoStr);
-				if (WhoValue != INDEX_NONE)
-				{
-					WhoID = static_cast<AgentID>(WhoValue);
-				}
-			}
-
-			if (currentRequest.type == RequestType::Desire)
-			{
-				desiresRequested(WhoID, TargetID, JsonObject);
+				FString response = JsonObject->GetStringField(TEXT("response"));
+				dialogueRequested(response);
 			}
 			else
 			{
-				intentionsRequested(WhoID, TargetID, JsonObject);
+				// LLM devuelve un desire de un tipo
+				FString WhoStr = JsonObject->GetStringField(TEXT("who"));
+				FString TargetStr = JsonObject->GetStringField(TEXT("target"));
+
+				// Sacamos los ids
+				AgentID TargetID = AgentID::Unknown;
+				AgentID WhoID = AgentID::Unknown;
+				const UEnum* myEnum = StaticEnum<AgentID>();
+				if (myEnum)
+				{
+					int64 TargetValue = myEnum->GetValueByNameString(TargetStr);
+					if (TargetValue != INDEX_NONE)
+					{
+						TargetID = static_cast<AgentID>(TargetValue);
+					}
+					int64 WhoValue = myEnum->GetValueByNameString(WhoStr);
+					if (WhoValue != INDEX_NONE)
+					{
+						WhoID = static_cast<AgentID>(WhoValue);
+					}
+				}
+
+				if (currentRequest.type == RequestType::Desire)
+				{
+					desiresRequested(WhoID, TargetID, JsonObject);
+				}
+				else
+				{
+					intentionsRequested(WhoID, TargetID, JsonObject);
+				}
 			}
 		}
-
-		// Reset
-		llmDoingStuff = false;
-		currentRequest.agent->setResponseQueue(false);
-		currentRequest = FTicket();
-		tryNextRequest();
 	}
+
+	// Reset
+	llmDoingStuff = false;
+	currentRequest.agent->setResponseQueue(false);
+	currentRequest = FTicket();
+	tryNextRequest();
 }
 
 void UActor_Manager::desiresRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
