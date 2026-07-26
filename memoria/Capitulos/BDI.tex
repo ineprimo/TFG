@@ -17,21 +17,46 @@ Para el desarrollo de una arquitectura basada en este sistema BDI se han definid
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.95\linewidth]{Imagenes/Esquemas/Agente.png}
+    \includegraphics[width=1\linewidth]{Imagenes/Esquemas/Agente.png}
     \caption{Esquema de la arquitectura del sistema BDI presentado}
     \label{fig:placeholder}
 \end{figure}
-
-El flujo del sistema, por lo tanto, funciona de la siguiente manera:\\
 
 Los agentes se ejecutan individualmente, si estos tienen intenciones que hacer entonces ellos mismos van cumpliendo sus intenciones. Cuando un agente tiene una intención esta se divide en varias capas: toda intención se puede completar de distintas maneras por lo que se considera la posibilidad de distintos planes que lleguen a completar una misma intención; asimismo, un plan está compuesto por distintas tareas más pequeñas ya que estas tareas se pueden repetir en distintos planes de la misma intención asi como de diferentes intenciones; estas mismas tareas pueden dar a eventos los cuales pueden cambiar el esquema del mundo de un agente que haya presenciado esa tarea llevarse a cabo. \\
 
 Por otro lado, los agentes han de saber qué intenciones tienen segun sus creencias y sus deseos. En otras interpretaciones del sistema BDI se hace uso de un sistema de reglas para definir el funcionamiento objetivo del mundo con las cuales se define, mediante un conjunto de creencias y de deseos, la intención resultante. \\
 
+En la versión propuesta en este trabajo se plantea el uso de un modelo de lenguaje como el creador de las reglas del mundo (véase el capítulo 4), es por esta razón que se presenta también el uso de un gestor de agentes que conecte los agentes con el modelo de lenguaje para que este pueda informarle al agente cuál es la intención que más cuadra con su conjunto de creencias y deseos.  \\
 
-\subsubsection{detalles ig}
+\subsection{Descripción de los módulos}
 
-TODO
+En este punto se profundizará en la teoría de cada una de las partes del flujo del sistema BDI explicado anteriormente. \\
+
+En primer lugar, el gestor de agentes será una estructura de datos que deberá guardar cada uno de los agentes presentes en la escena asi como la conexión con el lenguaje de modelo anteriormente mencionado (véase el capítulo 4). Esta parte del sistema tiene como función principal coger la información de los agentes, la cual incluye tanto el conjunto de creencias como el conjunto de deseos, y preguntarle al modelo de lenguaje qué intenciones deberia tener el agente segun su visión del mundo. De esta manera, el gestor de agentes también es responsable de actualizar las intenciones de cada uno de los agentes de la escena; sin la aportación del gestor, los agentes no podrian actuar ante sus deseos ya que nunca llegarían a tener intenciones que ejecutar. \\
+
+En segundo lugar, como se ha mencionado en el punto anterior, las intenciones, al poder completarse de distintas maneras, están formadas por distintas capas: \\
+
+Inicialmente, toda intención puede estar definida por varios planes; esto implica que una intención no esta definida por las acciones que la componen si no por el objetivo final al que pretende llegar. Siguiendo esta idea, el agente debería poder tomar distintos caminos para llegar a un mismo punto, estos caminos podrían, a su vez, dar lugar a distintos cambios en el esquema del mundo de ciertos agentes testigos de la acción. A estas posibles opciones se le llama planes, el agente podrá elegir qué plan elegir para llegar a cumplir su intención. \\
+
+
+% ejemplo guapisimo con una foto guapisima
+
+
+A continuación, todo plan ha de estar compuesto por distintas tareas ya que podrian existir distintas acciones que se repitan no solo en el el mismo plan si no en planes distintos. Para hacer una construcción más escalable y cómoda de los planes, se ha tomado la decisión represetar los planes como una sucesión lineal de acciones llamadas tareas. \\
+
+
+% ejemplo guapisimo con una foto guapisima
+
+
+Finalmente, toda acción puede dar a un cambio en el esquema del mundo de cualquier agente por lo que se considera también la posibilidad de lanzar un evento al acabar una tarea que notifique el cambio que ha generado a los agentes relevantes.
+
+% ejemplo guapisimo con una foto guapisima
+
+
+% agente, intencion, plan, tarea, evento
+% gestor
+% definiciones, base de datos
+
 
 \section{Implementación del sistema BDI}
 
