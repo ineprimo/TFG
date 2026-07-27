@@ -38,14 +38,14 @@
 \contentsline {subsection}{\numberline {3.2.3}Implementación del comportamiento de los agentes en el motor de videojuegos}{31}{subsection*.116}%
 \contentsline {subsubsection}{\numberline {3.2.3.1}Identificación del agente}{33}{subsubsection*.122}%
 \contentsline {subsubsection}{\numberline {3.2.3.2}Comunicación con el gestor de agentes}{34}{subsubsection*.124}%
-\contentsline {subsection}{\numberline {3.2.4}Almacenamiento de creencias (beliefs), deseos (desires), e intenciones (intentions)}{34}{subsection*.126}%
+\contentsline {subsection}{\numberline {3.2.4}Modelo BDI interno del agente}{35}{subsection*.126}%
 \contentsline {subsubsection}{\numberline {3.2.4.1}Bucle principal de un agente \textcolor {red}{WIP}}{35}{subsubsection*.127}%
 \contentsline {subsection}{\numberline {3.2.5}Implementación de las intenciones}{35}{subsection*.128}%
 \contentsline {subsubsection}{\numberline {3.2.5.1}Intención}{35}{subsubsection*.129}%
 \contentsline {subsubsection}{\numberline {3.2.5.2}Plan}{35}{subsubsection*.130}%
-\contentsline {subsection}{\numberline {3.2.6}Tarea}{35}{subsection*.131}%
-\contentsline {subsubsection}{\numberline {3.2.6.1}Evento}{35}{subsubsection*.132}%
-\contentsline {subsection}{\numberline {3.2.7}Implementación del gestor de agentes}{35}{subsection*.133}%
+\contentsline {subsection}{\numberline {3.2.6}Tarea}{36}{subsection*.131}%
+\contentsline {subsubsection}{\numberline {3.2.6.1}Evento}{36}{subsubsection*.132}%
+\contentsline {subsection}{\numberline {3.2.7}Implementación del gestor de agentes}{36}{subsection*.133}%
 \contentsline {subsection}{\numberline {3.2.8}Flujo para la creación de nuevas intenciones}{36}{subsection*.134}%
 \contentsline {chapter}{\numberline {4}LLMs}{37}{chapter*.139}%
 \contentsline {section}{\numberline {4.1}Modelo local}{37}{section*.140}%

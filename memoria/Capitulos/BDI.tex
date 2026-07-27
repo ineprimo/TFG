@@ -162,7 +162,7 @@ Los agentes que se plantean poseerán los siguientes componentes disponibles en 
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/componentes_basicos_agente.png}
+    \includegraphics[width=0.6\linewidth]{Imagenes/Esquemas/componentes_basicos_agente.png}
     \caption{Esquema de los componentes que definen a un objeto agente genérico.}
 \end{figure}
 
@@ -170,19 +170,28 @@ Para el desarrollo del agente en el sistema BDI se ha implementado el componente
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/componentes_lucia_agente.png}
+    \includegraphics[width=0.6\linewidth]{Imagenes/Esquemas/componentes_lucia_agente.png}
     \caption{Esquema de los componentes que definen a un objeto agente Lucía.}
 \end{figure}
 
 \subsubsection{Identificación del agente}
 
-Para indentificar al agente se cuenta tanto con una clave string asociada a su nombre asi como un identificador basado en el \textit{enum} AgentID definido en las definiciones (véase la sección \textcolor{red}{Definiciones 3.1.X}). Mediante al enum conseguimos identificar internamente al agente en el sistema BDI, es por esto que es crítico que el agente tenga un identificador único y no coincidente con ningún otro agente. \\
+Para indentificar al agente se cuenta tanto con una clave string asociada a su nombre asi como un identificador basado en el \textit{enum} AgentID definido en las definiciones (véase la sección \textcolor{red}{Definiciones 3.1.X}). Mediante al enum conseguimos identificar internamente al agente en el sistema BDI, es por esto que es crítico que el agente tenga un identificador único y no coincidente con ningún otro agente dentro de la escena. \\ 
+
+Esto se debe a que, como el gestor de agentes guarda una única referencia de cada uno de los agentes de la simulación para poder conectarles con el modelo de lenguaje que les proporciona las intenciones relevantes con su conjunto de creencias y deseos, todo agente que no este conectado con el gestor no será un agente participante en la simulación. El hecho de tener varios agentes con el mismo identificador no rompe la simulación, pero se considera inútil.\\
+
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=1\linewidth]{Imagenes/Fuentes/identificacon_del_agente_ue5.png}
-    \caption{Ejemplo de indentificación del agente JYP mediante el string con su nombre y el enumerado en Unreal Engine}
-    \label{fig:placeholder}
+    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/ej_mulptiples_agentesID.png}
+    \caption{Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}
 \end{figure}
+
+Para poder participar en la simulación, todo agente deberá tener un identificador propio para asi poder referenciarle fácilmente en el gestor de agentes. Este gestor contiene una colección de agente en las cuales los agentes han de ser colocados en el mismo orden en el que se declaran en el enumerado de los identificadores. \\
+
+Por ejemplo, si el identificador \textit{Lucía} se encuentra en primer lugar, en la colección del gestor esta ha de ser su posición. En el caso en el que se coloquen en un orden distinto, el funcionamiento de los agentes no será el esperado. \\
+
+En el caso en el que existan varios agentes con el mismo identificador dentro de la escena pero solo uno referenciado en el gestor, solamente el referenciado en el gestor será participante de la simulación mientras que el otro agente estará fuera de esta. En la figura 3.9 se puede ver como el agente María tiene una copia llamada María 2 la cual no participa en la simulación al no estar referenciada en el gestor de agentes; el agente Maria 2 no es válido.
+
 
 \subsubsection{Comunicación con el gestor de agentes}
 
@@ -195,12 +204,11 @@ Esta referencia al gestor de agentes asistirá a la comunicación con la realida
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/Esquemas/comunicacion_agente_gestor.png}
     \caption{Esquema del flujo de la comunicación entre el agente y el gestor de agentes}
-    \label{fig:placeholder}
 \end{figure}   
 
 En el la figura 3.3 podemos ver como la comunicación principal entre estas dos partes se basa en la unificación del conocimiento individual del agente y las reglas o lógica que definen al mundo en el que se encuentra. La comunicación directa siempre la empieza un agente, el cual le pide al gestor que le devuelva la respuesta más coherente con la estructura del mundo según la información que tiene el propio agente.\\
 
-\subsection{Almacenamiento de creencias (beliefs), deseos (desires), e intenciones (intentions)}
+\subsection{Modelo BDI interno del agente}
 
 Para que un agente pueda tener una visión concreta del mundo que no solo defina cómo se va a comportar si no cómo es este agente, se deben almacenar de alguna manera tanto sus creencias como sus deseos, siguiendo el modelo BDI. Para esto, se hace uso de dos \textit{vectores} de C++ de los tipos \textit{Belief} y \textit{Desire} respectivamente (\textcolor{red}{véase sección 3.1}). Es mediante estos dos vectores que se definirá la visión y perspectiva del agente sobre su mundo y sobre las acciones que percibe de otros agentes.\\
 

@@ -25,7 +25,7 @@
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}}{31}{figure.caption.115}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Esquema de los componentes que definen a un objeto agente genérico.}}{32}{figure.caption.120}%
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema de los componentes que definen a un objeto agente Lucía.}}{33}{figure.caption.121}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación del agente JYP mediante el string con su nombre y el enumerado en Unreal Engine}}{33}{figure.caption.123}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{34}{figure.caption.123}%
 \contentsline {figure}{\numberline {3.10}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{34}{figure.caption.125}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{40}{figure.caption.162}%
