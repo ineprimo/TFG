@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.26)  27 JUL 2026 00:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.26)  27 JUL 2026 17:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1010,16 +1010,17 @@ LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 3.
 LaTeX Info: Redefining \% on input line 3.
-LaTeX Info: Redefining \. on input line 31.
-LaTeX Info: Redefining \% on input line 31.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [19]
+LaTeX Info: Redefining \. on input line 32.
+LaTeX Info: Redefining \% on input line 32.
 )
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [19] [20] (main.lot
+ [20] (main.lot
 LaTeX Info: Redefining \. on input line 1.
 LaTeX Info: Redefining \% on input line 1.
 LaTeX Info: Redefining \. on input line 3.
@@ -1124,7 +1125,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
  (Capitulos/EstadoDeLaCuestion.tex
 Cap\'itulo 2.
-<Imagenes/arduino-maquina-estados-finitos.png, id=628, 301.125pt x 256.96pt>
+<Imagenes/arduino-maquina-estados-finitos.png, id=633, 301.125pt x 256.96pt>
 File: Imagenes/arduino-maquina-estados-finitos.png Graphic file (type png)
 <use Imagenes/arduino-maquina-estados-finitos.png>
 Package pdftex.def Info: Imagenes/arduino-maquina-estados-finitos.png  used on input line 16.
@@ -1132,12 +1133,12 @@ Package pdftex.def Info: Imagenes/arduino-maquina-estados-finitos.png  used on i
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<Imagenes/200518114838-05-pac-man-40.jpg, id=629, 1114.1625pt x 1487.5575pt>
+<Imagenes/200518114838-05-pac-man-40.jpg, id=634, 1114.1625pt x 1487.5575pt>
 File: Imagenes/200518114838-05-pac-man-40.jpg Graphic file (type jpg)
 <use Imagenes/200518114838-05-pac-man-40.jpg>
 Package pdftex.def Info: Imagenes/200518114838-05-pac-man-40.jpg  used on input line 25.
 (pdftex.def)             Requested size: 213.39568pt x 284.90869pt.
-<Imagenes/arbol.jpeg, id=632, 475.7775pt x 337.26pt>
+<Imagenes/arbol.jpeg, id=637, 475.7775pt x 337.26pt>
 File: Imagenes/arbol.jpeg Graphic file (type jpg)
 <use Imagenes/arbol.jpeg>
 Package pdftex.def Info: Imagenes/arbol.jpeg  used on input line 34.
@@ -1151,7 +1152,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 ]
-<Imagenes/VERT_Pathfinding_A_Star.png, id=638, 431.6125pt x 311.1625pt>
+<Imagenes/VERT_Pathfinding_A_Star.png, id=643, 431.6125pt x 311.1625pt>
 File: Imagenes/VERT_Pathfinding_A_Star.png Graphic file (type png)
 <use Imagenes/VERT_Pathfinding_A_Star.png>
 Package pdftex.def Info: Imagenes/VERT_Pathfinding_A_Star.png  used on input line 49.
@@ -1160,12 +1161,12 @@ Package pdftex.def Info: Imagenes/VERT_Pathfinding_A_Star.png  used on input lin
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg, id=645, 4015.0pt x 2007.5pt>
+<Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg, id=650, 4015.0pt x 2007.5pt>
 File: Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg Graphic file (type jpg)
 <use Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg>
 Package pdftex.def Info: Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg  used on input line 64.
 (pdftex.def)             Requested size: 192.0548pt x 96.0005pt.
-<Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg, id=646, 2379.89125pt x 1426.32875pt>
+<Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg, id=651, 2379.89125pt x 1426.32875pt>
 File: Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg Graphic file (type jpg)
 <use Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg>
 Package pdftex.def Info: Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg  used on input line 70.
@@ -1218,7 +1219,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [7 <./Imagenes/200518114838-05-pac-man-40.jpg>]
-<Imagenes/Fuentes/btejemplo.png, id=677, 306.39468pt x 152.82094pt>
+<Imagenes/Fuentes/btejemplo.png, id=682, 306.39468pt x 152.82094pt>
 File: Imagenes/Fuentes/btejemplo.png Graphic file (type png)
 <use Imagenes/Fuentes/btejemplo.png>
 Package pdftex.def Info: Imagenes/Fuentes/btejemplo.png  used on input line 123.
@@ -1337,7 +1338,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [11]
-<Imagenes/Fuentes/GOAPexample.png, id=710, 651.93562pt x 447.17062pt>
+<Imagenes/Fuentes/GOAPexample.png, id=715, 651.93562pt x 447.17062pt>
 File: Imagenes/Fuentes/GOAPexample.png Graphic file (type png)
 <use Imagenes/Fuentes/GOAPexample.png>
 Package pdftex.def Info: Imagenes/Fuentes/GOAPexample.png  used on input line 212.
@@ -1386,7 +1387,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 232--233
 
  []
 
-<Imagenes/Fuentes/ineraccionhumanomaquina.jpg, id=730, 203.37929pt x 194.42549pt>
+<Imagenes/Fuentes/ineraccionhumanomaquina.jpg, id=735, 203.37929pt x 194.42549pt>
 File: Imagenes/Fuentes/ineraccionhumanomaquina.jpg Graphic file (type jpg)
 <use Imagenes/Fuentes/ineraccionhumanomaquina.jpg>
 Package pdftex.def Info: Imagenes/Fuentes/ineraccionhumanomaquina.jpg  used on input line 236.
@@ -1418,7 +1419,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 245--246
 
  []
 
-<Imagenes/Fuentes/folkpsychology1.png, id=746, 540.51938pt x 301.8778pt>
+<Imagenes/Fuentes/folkpsychology1.png, id=751, 540.51938pt x 301.8778pt>
 File: Imagenes/Fuentes/folkpsychology1.png Graphic file (type png)
 <use Imagenes/Fuentes/folkpsychology1.png>
 Package pdftex.def Info: Imagenes/Fuentes/folkpsychology1.png  used on input line 249.
@@ -1508,7 +1509,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 289--291
 
  []
 
-<Imagenes/Fuentes/bdi basic reasoning pipeline.png, id=780, 578.91281pt x 240.9pt>
+<Imagenes/Fuentes/bdi basic reasoning pipeline.png, id=785, 578.91281pt x 240.9pt>
 File: Imagenes/Fuentes/bdi basic reasoning pipeline.png Graphic file (type png)
 <use Imagenes/Fuentes/bdi basic reasoning pipeline.png>
 Package pdftex.def Info: Imagenes/Fuentes/bdi basic reasoning pipeline.png  used on input line 298.
@@ -1585,7 +1586,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 346--347
 
  []
 
-<Imagenes/Fuentes/vesnaexample.jpg, id=823, 395.91391pt x 432.04892pt>
+<Imagenes/Fuentes/vesnaexample.jpg, id=828, 395.91391pt x 432.04892pt>
 File: Imagenes/Fuentes/vesnaexample.jpg Graphic file (type jpg)
 <use Imagenes/Fuentes/vesnaexample.jpg>
 Package pdftex.def Info: Imagenes/Fuentes/vesnaexample.jpg  used on input line 372.
@@ -1653,12 +1654,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 12--13
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 16--17
+Underfull \hbox (badness 10000) in paragraph at lines 14--15
 
  []
 
 
-Underfull \vbox (badness 5578) has occurred while \output is active []
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+
+ []
+
+
+Underfull \vbox (badness 1655) has occurred while \output is active []
 
  [23
 
@@ -1666,31 +1672,31 @@ Underfull \vbox (badness 5578) has occurred while \output is active []
 
 
 ]
-<Imagenes/Esquemas/Agente.png, id=855, 905.63344pt x 444.15938pt>
+<Imagenes/Esquemas/Agente.png, id=860, 905.63344pt x 444.15938pt>
 File: Imagenes/Esquemas/Agente.png Graphic file (type png)
 <use Imagenes/Esquemas/Agente.png>
-Package pdftex.def Info: Imagenes/Esquemas/Agente.png  used on input line 20.
+Package pdftex.def Info: Imagenes/Esquemas/Agente.png  used on input line 22.
 (pdftex.def)             Requested size: 426.79135pt x 209.31067pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 24--25
-
- []
-
 
 Underfull \hbox (badness 10000) in paragraph at lines 26--27
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 32--33
+Underfull \hbox (badness 10000) in paragraph at lines 28--29
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
 
  []
 
 
 Underfull \vbox (badness 2538) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 33.
-LaTeX Info: Redefining \% on input line 33.
+LaTeX Info: Redefining \. on input line 35.
+LaTeX Info: Redefining \% on input line 35.
 
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
@@ -1700,32 +1706,32 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [24 <./Imagenes/Esquemas/Agente.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 34--35
+Underfull \hbox (badness 10000) in paragraph at lines 37--38
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 36--37
+Underfull \hbox (badness 10000) in paragraph at lines 40--41
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 38--39
+Underfull \hbox (badness 10000) in paragraph at lines 42--43
 
  []
 
-<Imagenes/Esquemas/esquema_planes_intencion_ej.png, id=860, 701.62125pt x 261.97874pt>
+<Imagenes/Esquemas/esquema_planes_intencion_ej.png, id=865, 701.62125pt x 261.97874pt>
 File: Imagenes/Esquemas/esquema_planes_intencion_ej.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_planes_intencion_ej.png>
-Package pdftex.def Info: Imagenes/Esquemas/esquema_planes_intencion_ej.png  used on input line 42.
+Package pdftex.def Info: Imagenes/Esquemas/esquema_planes_intencion_ej.png  used on input line 46.
 (pdftex.def)             Requested size: 426.79135pt x 159.36308pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 46--47
+Underfull \hbox (badness 10000) in paragraph at lines 50--51
 
  []
 
-LaTeX Info: Redefining \. on input line 47.
-LaTeX Info: Redefining \% on input line 47.
+LaTeX Info: Redefining \. on input line 51.
+LaTeX Info: Redefining \% on input line 51.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1734,39 +1740,61 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [25 <./Imagenes/Esquemas/esquema_planes_intencion_ej.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 48--49
+Underfull \hbox (badness 10000) in paragraph at lines 52--53
 
  []
 
-<Imagenes/Esquemas/esquema_plan_tareas.png, id=865, 704.6325pt x 330.48468pt>
+<Imagenes/Esquemas/esquema_plan_tareas.png, id=870, 704.6325pt x 330.48468pt>
 File: Imagenes/Esquemas/esquema_plan_tareas.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_plan_tareas.png>
-Package pdftex.def Info: Imagenes/Esquemas/esquema_plan_tareas.png  used on input line 52.
+Package pdftex.def Info: Imagenes/Esquemas/esquema_plan_tareas.png  used on input line 56.
 (pdftex.def)             Requested size: 426.79135pt x 200.1733pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 57--58
+Underfull \hbox (badness 10000) in paragraph at lines 61--62
 
  []
 
-<Imagenes/Esquemas/esquema_tareas_eventos.png, id=866, 704.6325pt x 384.6872pt>
+<Imagenes/Esquemas/esquema_tareas_eventos.png, id=871, 704.6325pt x 384.6872pt>
 File: Imagenes/Esquemas/esquema_tareas_eventos.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_tareas_eventos.png>
-Package pdftex.def Info: Imagenes/Esquemas/esquema_tareas_eventos.png  used on input line 61.
+Package pdftex.def Info: Imagenes/Esquemas/esquema_tareas_eventos.png  used on input line 65.
 (pdftex.def)             Requested size: 426.79135pt x 233.00354pt.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 66--67
+Underfull \hbox (badness 10000) in paragraph at lines 69--70
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 69--71
+Underfull \hbox (badness 10000) in paragraph at lines 71--72
 
  []
 
+<Imagenes/Esquemas/esquema_ej_evento.png, id=872, 578.91281pt x 426.84468pt>
+File: Imagenes/Esquemas/esquema_ej_evento.png Graphic file (type png)
+<use Imagenes/Esquemas/esquema_ej_evento.png>
+Package pdftex.def Info: Imagenes/Esquemas/esquema_ej_evento.png  used on input line 75.
+(pdftex.def)             Requested size: 341.43437pt x 251.745pt.
 
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 79--80
+
+ []
+
+LaTeX Info: Redefining \. on input line 82.
+LaTeX Info: Redefining \% on input line 82.
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
+
+[26 <./Imagenes/Esquemas/esquema_plan_tareas.png (PNG copy)>]
 Underfull \hbox (badness 10000) in paragraph at lines 82--83
 
  []
@@ -1780,61 +1808,33 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[26 <./Imagenes/Esquemas/esquema_plan_tareas.png (PNG copy)>]
+[27 <./Imagenes/Esquemas/esquema_tareas_eventos.png (PNG copy)> <./Imagenes/Esquemas/esquema_ej_evento.png (PNG copy)>]
 Underfull \hbox (badness 10000) in paragraph at lines 84--85
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 86--87
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
 
  []
 
 
-Underfull \vbox (badness 4608) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 88.
-LaTeX Info: Redefining \% on input line 88.
-
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
-
-[27 <./Imagenes/Esquemas/esquema_tareas_eventos.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 88--89
+Underfull \hbox (badness 10000) in paragraph at lines 89--90
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 90--91
+Underfull \hbox (badness 10000) in paragraph at lines 98--99
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 92--93
+Underfull \hbox (badness 10000) in paragraph at lines 100--101
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 103--104
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 105--106
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 107--108
-
- []
-
-LaTeX Info: Redefining \. on input line 109.
-LaTeX Info: Redefining \% on input line 109.
+LaTeX Info: Redefining \. on input line 101.
+LaTeX Info: Redefining \% on input line 101.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1843,17 +1843,27 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [28]
-Underfull \hbox (badness 10000) in paragraph at lines 114--115
+Underfull \hbox (badness 10000) in paragraph at lines 102--103
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 116--117
+Underfull \hbox (badness 10000) in paragraph at lines 104--105
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 118--119
+Underfull \hbox (badness 10000) in paragraph at lines 106--107
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 108--109
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 119--120
 
  []
 
@@ -1862,18 +1872,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 121--122
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 124--125
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 128--129
-
- []
-
-LaTeX Info: Redefining \. on input line 129.
-LaTeX Info: Redefining \% on input line 129.
+LaTeX Info: Redefining \. on input line 122.
+LaTeX Info: Redefining \% on input line 122.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1882,26 +1882,32 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [29]
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 130--131
 
  []
 
-<Imagenes/Fuentes/identificacon_del_agente_ue5.png, id=887, 522.45187pt x 202.50656pt>
-File: Imagenes/Fuentes/identificacon_del_agente_ue5.png Graphic file (type png)
-<use Imagenes/Fuentes/identificacon_del_agente_ue5.png>
-Package pdftex.def Info: Imagenes/Fuentes/identificacon_del_agente_ue5.png  used on input line 139.
-(pdftex.def)             Requested size: 426.79135pt x 165.42915pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 146--147
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
 
  []
 
 
-Underfull \vbox (badness 2027) has occurred while \output is active []
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
 
-LaTeX Info: Redefining \. on input line 147.
-LaTeX Info: Redefining \% on input line 147.
+ []
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 137--138
+
+ []
+
+LaTeX Info: Redefining \. on input line 138.
+LaTeX Info: Redefining \% on input line 138.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1909,33 +1915,36 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[30 <./Imagenes/Fuentes/identificacon_del_agente_ue5.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 148--149
-
- []
-
-<Imagenes/Esquemas/comunicacion_agente_gestor.png, id=895, 609.02531pt x 255.20343pt>
-File: Imagenes/Esquemas/comunicacion_agente_gestor.png Graphic file (type png)
-<use Imagenes/Esquemas/comunicacion_agente_gestor.png>
-Package pdftex.def Info: Imagenes/Esquemas/comunicacion_agente_gestor.png  used on input line 153.
-(pdftex.def)             Requested size: 426.79135pt x 178.84756pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 158--159
+[30]
+Underfull \hbox (badness 10000) in paragraph at lines 140--141
 
  []
 
 
-Overfull \hbox (4.5939pt too wide) in paragraph at lines 160--160
-|[]\T1/cmr/bx/n/14.4 Almacenamiento de creen-cias (be-liefs), de-seos (desires),
+Underfull \hbox (badness 10000) in paragraph at lines 144--145
+
  []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 146--147
+
+ []
+
+<Imagenes/Fuentes/identificacon_del_agente_ue5.png, id=897, 522.45187pt x 202.50656pt>
+File: Imagenes/Fuentes/identificacon_del_agente_ue5.png Graphic file (type png)
+<use Imagenes/Fuentes/identificacon_del_agente_ue5.png>
+Package pdftex.def Info: Imagenes/Fuentes/identificacon_del_agente_ue5.png  used on input line 155.
+(pdftex.def)             Requested size: 426.79135pt x 165.42915pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 162--163
 
  []
 
-LaTeX Info: Redefining \. on input line 165.
-LaTeX Info: Redefining \% on input line 165.
+LaTeX Info: Redefining \. on input line 163.
+LaTeX Info: Redefining \% on input line 163.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1943,13 +1952,37 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[31 <./Imagenes/Esquemas/comunicacion_agente_gestor.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 196--197
+[31]
+Underfull \hbox (badness 10000) in paragraph at lines 164--165
 
  []
 
-LaTeX Info: Redefining \. on input line 206.
-LaTeX Info: Redefining \% on input line 206.
+<Imagenes/Esquemas/comunicacion_agente_gestor.png, id=904, 609.02531pt x 255.20343pt>
+File: Imagenes/Esquemas/comunicacion_agente_gestor.png Graphic file (type png)
+<use Imagenes/Esquemas/comunicacion_agente_gestor.png>
+Package pdftex.def Info: Imagenes/Esquemas/comunicacion_agente_gestor.png  used on input line 169.
+(pdftex.def)             Requested size: 426.79135pt x 178.84756pt.
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--175
+
+ []
+
+
+Overfull \hbox (4.5939pt too wide) in paragraph at lines 176--176
+|[]\T1/cmr/bx/n/14.4 Almacenamiento de creen-cias (be-liefs), de-seos (desires),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 178--179
+
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 179.
+LaTeX Info: Redefining \% on input line 179.
+
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1957,7 +1990,21 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[32])
+[32 <./Imagenes/Fuentes/identificacon_del_agente_ue5.png> <./Imagenes/Esquemas/comunicacion_agente_gestor.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 212--213
+
+ []
+
+LaTeX Info: Redefining \. on input line 213.
+LaTeX Info: Redefining \% on input line 213.
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
+
+[33])
 LaTeX Info: Redefining \. on input line 99.
 LaTeX Info: Redefining \% on input line 99.
 
@@ -1968,15 +2015,10 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[33]
+[34]
 \openout2 = `Capitulos/LLMs.aux'.
 
- (Capitulos/LLMs.tex [34
-
-
-
-
-]
+ (Capitulos/LLMs.tex
 Cap\'itulo 4.
 
 Underfull \hbox (badness 10000) in paragraph at lines 9--10
@@ -1986,7 +2028,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 9--10
 
 Underfull \vbox (badness 5403) has occurred while \output is active []
 
- [35]
+ [35
+
+
+
+
+]
 Underfull \hbox (badness 10000) in paragraph at lines 35--39
 
  []
@@ -2009,7 +2056,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [36]
-<Imagenes/Screenshot_1.png, id=934, 262.73157pt x 171.64125pt>
+<Imagenes/Screenshot_1.png, id=940, 262.73157pt x 171.64125pt>
 File: Imagenes/Screenshot_1.png Graphic file (type png)
 <use Imagenes/Screenshot_1.png>
 Package pdftex.def Info: Imagenes/Screenshot_1.png  used on input line 82.
@@ -2275,20 +2322,20 @@ L3 programming layer <2026-06-18>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5E401D651422D477CF4F6B2C36C0EA5B;13416.
+(rerunfilecheck)             Checksum: CA1ED497A8EAD1EF2F4BDC2C555B8DCA;13416.
  ) 
 Here is how much of TeX's memory you used:
- 40059 strings out of 467510
- 906563 string characters out of 5409280
- 1650012 words of memory out of 5000000
- 67967 multiletter control sequences out of 15000+600000
+ 40069 strings out of 467510
+ 906932 string characters out of 5409280
+ 1650242 words of memory out of 5000000
+ 67976 multiletter control sequences out of 15000+600000
  645170 words of font info for 70 fonts, out of 8000000 for 9000
  1379 hyphenation exceptions out of 8191
  99i,12n,109p,1040b,1951s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2488.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-Output written on main.pdf (86 pages, 3760951 bytes).
+Output written on main.pdf (86 pages, 3798258 bytes).
 PDF statistics:
- 1861 PDF objects out of 2073 (max. 8388607)
- 313 named destinations out of 1000 (max. 500000)
- 761 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1867 PDF objects out of 2073 (max. 8388607)
+ 314 named destinations out of 1000 (max. 500000)
+ 766 words of extra memory for PDF output out of 10000 (max. 10000000)
 
