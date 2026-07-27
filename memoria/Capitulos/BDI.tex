@@ -195,10 +195,7 @@ En el caso en el que existan varios agentes con el mismo identificador dentro de
 
 \subsubsection{Comunicación con el gestor de agentes}
 
-Los agentes estan planteados de manera que no son conocedores de las normas y reglas por las que se define el mundo, es por esto que no pueden tomar una decisión completa solamente con su entendimiento del mundo a su alrededor. Para poder tomar una decisión, el agente debe comunicarse con el gestor central de agentes (\textcolor{red}{véase sección 3.4}). Para su implementación se incluye una referencia al tipo de dato \textit{UActor\_Manager} en la cual se guarda el \textit{Blueprint} creado en el editor de Unreal Engine.\\
-
-Esta referencia al gestor de agentes asistirá a la comunicación con la realidad de la simulación, el flujo entre ambos se vería de la siguiente manera: \\
-
+Los agentes estan planteados de manera que no son conocedores de las normas y reglas por las que se define el mundo, es por esto que no pueden tomar una decisión completa solamente con su entendimiento del mundo a su alrededor. Para poder tomar una decisión, el agente debe comunicarse con el gestor de agentes (véase sección 3.1.1). Para su implementación se incluye una referencia al tipo de dato \textit{UActor\_Manager} en la cual se guarda el \textit{blueprint} creado en el editor de Unreal Engine.\\
 
 \begin{figure}[h!]
     \centering
@@ -206,7 +203,7 @@ Esta referencia al gestor de agentes asistirá a la comunicación con la realida
     \caption{Esquema del flujo de la comunicación entre el agente y el gestor de agentes}
 \end{figure}   
 
-En el la figura 3.3 podemos ver como la comunicación principal entre estas dos partes se basa en la unificación del conocimiento individual del agente y las reglas o lógica que definen al mundo en el que se encuentra. La comunicación directa siempre la empieza un agente, el cual le pide al gestor que le devuelva la respuesta más coherente con la estructura del mundo según la información que tiene el propio agente.\\
+En el la figura 3.10 podemos ver como la comunicación principal entre estas dos partes se basa en el flijo entre el conocimiento individual del agente y las reglas o lógica que definen al mundo en el que se encuentra. El gestor de agentes se ocupa de recorrer los distintos agentes para poder actualizar el estado de sus intenciones, cogiendo del agente el estado de su visión del mundo.\\
 
 \subsection{Modelo BDI interno del agente}
 
