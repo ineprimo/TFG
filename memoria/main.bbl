@@ -1,4 +1,4 @@
-\begin{thebibliography}{32}
+\begin{thebibliography}{33}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{API({\natexlab{a}})}]{navmesh}
@@ -141,6 +141,13 @@
   a la psicología evolucionaria.
 \newblock {\em Papers. Revista de Sociologia\/}, vol.\ 80, p\'agina 257–281,
   2006.
+
+\bibitem[{Muratet y Garbarini(2020)}]{muratet2020accessibility}
+{\sc Muratet, M.} y {\sc Garbarini, D.}
+\newblock Accessibility and serious games: What about entity-component-system
+  software architecture?
+\newblock En {\em International Conference on Games and Learning Alliance\/},
+  p\'aginas 3--12. Springer, 2020.
 
 \bibitem[{Rao(1996)}]{rao1996agentspeak}
 {\sc Rao, A.~S.}

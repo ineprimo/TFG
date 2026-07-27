@@ -29,7 +29,7 @@ Por otro lado, los agentes han de saber qué intenciones tienen segun sus creenc
 
 En la versión propuesta en este trabajo se plantea el uso de un modelo de lenguaje como el creador de las reglas del mundo (véase el capítulo 4), es por esta razón que se presenta también el uso de un gestor de agentes que conecte los agentes con el modelo de lenguaje para que este pueda informarle al agente cuál es la intención que más cuadra con su conjunto de creencias y deseos. 
 
-\subsection{Descripción de los módulos}
+\subsection{Descripción de las partes del flujo}
 
 En este punto se profundizará en la teoría de cada una de las partes del flujo del sistema BDI explicado anteriormente. \\
 
@@ -91,19 +91,21 @@ Mientras que la parte de definiciones es una parte meramente auxiliar para los d
 
 \section{Implementación del sistema BDI}
 
-Intro a la implementacion (que es c++, que son los bp, que es ue5)
+A la hora de poner en práctica el modelo anteriormente explicado en el punto 3.1, se propone una versión utilizando el motor Unreal Engine para aprovechar tanto el entorno que proporciona el motor asi como su compatibilidad con el lenguaje de programación C++. \\
 
-\subsection{compatibilidad con C++ y los Blueprints de Unreal}
+En los siguientes puntos se explicarán las distintas partes desarrolladas, justificando la toma de decisiones para ciertas partes de la arquitectura así como detalles de la propia implementación. \\
+
+\subsection{Compatibilidad con C++ y los Blueprints de Unreal}
 
 En el motor se encuentra implementada la parte de las intenciones así como la gestión de agentes e interacciones del jugador o usuario con el sistema. Para conectarlo con el resto del sistema BDI se ha hecho uso de un módulo de C++ conectado después con el sistema en el motor. La parte desarrollada en C++ puro se encarga de la comunicación con el LLM asi como las definiciones de los tipos básicos del modelo. De esta manera, la estructura del sistema BDI implementado en Unreal se ve de la siguiente manera: \\
 
-Para el desarrollo de este sistema, es necesaria una interfaz visual e interactuable con el fin de poner a prueba el nivel de coherencia e inmersion de la simulación. Unreal Engine 5 es uno de los motores principales en la industria del videojuego, el cual cuenta con varios sistemas y herramientas ya implementadas para un proceso de trabajo más ágil. En este proyeco, Unreal Engine sirve como la plataforma para la simulación física y visual en este proyecto.\\
+Para el desarrollo de este sistema es necesaria una interfaz visual e interactuable con el fin de poner a prueba el nivel de coherencia e inmersion de la simulación. Unreal Engine 5 es uno de los motores principales en la industria del videojuego, el cual cuenta con varios sistemas y herramientas ya implementadas para un proceso de trabajo más ágil. En este proyeco, Unreal Engine sirve como la plataforma para la simulación física y visual en este proyecto.\\
 
-Unreal Engine esta basado en el lenguaje de progaramación C++; mientras que el desarrollo por código del motor no usa exactamente el mismo lenguaje, comparte grandes rasgos con este. Este motor está orientado principalmente a su uso mediante el \textit{Visual Scripting} o más conocido como \textit{Blueprints}. El desarrollo con esta herramienta es una manera amena y visual de crear sistemas con ayuda de las funciones ya hechas por la plataforma, aun asi, existe la opción de usar C++ puro para crear sistemas propios y conectarlos con el motor puesto que este funciona con C++ por debajo. \\ 
+Unreal Engine esta programado en el lenguaje de progaramación C++; está orientado principalmente a su uso mediante el \textit{visual scripting} o más conocido como \textit{blueprints}. El desarrollo con esta herramienta es una manera sencilla y visual de crear sistemas con ayuda de las funciones ya hechas por la plataforma, aún asi, existe la opción de usar C++ para crear sistemas propios y conectarlos con el motor puesto que este funciona con C++ por debajo. \\ 
 
 Su compatibilidad con C++ asi como su capacidad de aligerar implementaciones internas con los \textit{Blueprints} son parte de las razones por las cuales se ha elegido este motor como la plataforma principal para la simulación del sistema multiagente. Asimismo, se ha querido aprovechar este proyecto para expandir el conocimiento en el motor y entender parte de su funcionamiento.\\
 
-A la hora de implementar el sistema BDI, se tuvieron en cuenta ambas opciones por lo que la parte relacionada con el comportamiento de los agentes asi como la interacción con el usuario se ha desarrollado en Unreal Engine tanto con programación del C++ adaptado de Unreal como con los \textit{Blueprints} y la parte relacionada con la conexión con el sistema de LLM y lógica de mundo con Creencias y Deseos se ha mantenido en C++ puro.\\
+A la hora de implementar el sistema BDI, se tuvieron en cuenta ambas opciones por lo que la parte relacionada con el comportamiento de los agentes asi como la interacción con el usuario se ha desarrollado en Unreal Engine tanto con programación del C++ adaptado de Unreal como con los \textit{Blueprints} y la parte relacionada con la conexión con el sistema de LLM y lógica de mundo con Creencias y Deseos se ha mantenido en C++.\\
 
 A continuación se profundiza en la arquitectura y las distintas partes que componen todo lo relacionado con Unreal Engine. \\
 
@@ -114,36 +116,50 @@ A continuación se profundiza en la arquitectura y las distintas partes que comp
 
 % HABLAR PRIMERO DE LAS DEFINICIONES IGUAL¿?¿?¿?¿?¿
 
-\subsection{Definición de los tipos}
+\subsection{Definición del modelo de datos}
 
-Para la construcción del sistema BDI tanto en Unreal Engine 5 como con un módulo de C++ externo se cuenta con una manera de poder definir las posibilidades del mundo simulado. Al estar creando un entorno interactivo es necesario tener en cuenta que las posibles interacciones y componentes de este mundo están limitadas tanto por el motor como por el desarrollador. Este, por lo tanto, ha de ser consciente de qué incluir en su simulación y encontrar una manera de representarlo internamente.\\
+Para la definición del modelo de datos del sistema BDI dentro de un motor como Unreal Engine 5, se han tomado varias decisiones de diseño relevantes a la hora tanto de construir el sistema como de usarlo. Esto significa que tanto el desarrollador como el usuario del sistem han de ser conscientes de su potenical y sus limitaciones para maximizar su uso. \\
+
+Al estar creando un entorno interactivo es necesario tener en cuenta que las posibles interacciones y componentes de este mundo están limitadas tanto por el motor como por el desarrollador. Este, por lo tanto, ha de ser consciente de qué incluir en su simulación y encontrar una manera de representarlo internamente.\\
 
 El proyecto por lo tanto cuenta con diversos tipos de identificaciones para las representaciones de la habilidad cognitiva posible de los agente unificados en un solo archivo. Para su correcta representación se ha considerado definir estas interacciones o posibilidades mediante el tipo de dato \textit{enum class uint8} de Unreal Engine 5. Esta identificación incluye tanto los nombres de los posibles agentes, como los títulos de las posibles creencias, deseos e intenciones que un agent puede llegar a tener en cierto momento. Se ha decidio usar directamente un tipo de Unreal Engine 5 ya que se necesita que este tipo de dato este disponible en el motor para su creación (\textcolor{red}{véase sección 3.5}), es por esto que también se ha incluido la cabecera de Unreal Engine 5 correspondiente para que este campo se pueda visualizar en los \textit{Blueprints} de Unreal Engine 5.\\
 
 Todos los tipos de datos de tipo \textit{enum class} cuentan con un primer valor para los casos en los que el valor deba ser nulo: tanto en las creencias como deseos e intenciones se cuenta con un valor \textit{None}; en el caso del identificador del agente no solo se cuenta con el valor para los datos no identificádos (\textit{No\_one}), también se incluyen las identificaciones para referirse a uno mismo (\textit{Me}) y a un agente desconocido pero no nulo (\textit{Unknown}).\\
 
-Asimismo, también se han de definir las propias estructuras de datos de los conceptos de creencia, deseo e intención. Para esto se han definido tres \textit{structs} de C++ diferentes con las especificaciones necesarias de cada tipo de información:
+Asimismo, también se han de definir las propias estructuras de datos de los conceptos de creencia, deseo e intención. Para esto se han definido tres estructuras de C++ diferentes con las especificaciones necesarias de cada tipo de información:
 
 \begin{enumerate}
-    \item \textbf{Creencia}: Para definir las creencias se hace uso de un \textit{struct} Belief en el cual se almacenan tanto (1) el tipo de la creencia con el \textit{enum} mencionado anteriormente, (2) el nombre de la creencia, (3) el identificador del agente que se considera el sujeto de la creencia, (4) el identificador del agente que se considere el agente receptor o en el que recae la acción del sujeto (\textcolor{red}{complemento directo? agente directo?}) y, finalmente, (5) el \textit{string} o identificador del posible objeto en el que recae la acción si es que esta no recae en otro agente. Para este último caso el desarrollo aun es superficial puesto que el sistema que se esta definiendo se basa en interacciones agente-agente principalmente. Además, el \textit{struct} Belief también cuenta con una manera facil de comparar dos variables del mismo tipo para facilitar su uso más adelante.
+    \item \textbf{Creencia}: Para definir las creencias se hace uso de un \textit{struct} Belief en el cual se almacenan tanto (1) el tipo de la creencia con el \textit{enum} mencionado anteriormente, (2) el nombre de la creencia, (3) el identificador del agente que se considera el sujeto de la creencia, (4) el identificador del agente que se considere el agente receptor o en el que recae la acción del agente y, finalmente, (5) el \textit{string} o identificador del posible objeto en el que recae la acción si es que esta no recae en otro agente. Para este último caso el desarrollo aun es superficial puesto que el sistema que se esta definiendo se basa en interacciones agente-agente principalmente. Además, el \textit{struct} Belief también cuenta con una manera fácil de comparar dos variables del mismo tipo para facilitar su uso más adelante.
     \item \textbf{Deseo}: Asi como en el punto anterior, el \textit{struct} Desires se asemeja considerablemente al de Beliefs puesto que este cuenta con: (1) el tipo de deseo con el \textit{enum} correspondiente, (2) el nombre del deseo, (3) el agente sujeto del deseo, y (4) el agente en el que recae la acción del deseo. También cuenta con un metódo para facilitar la comparacion entre distintos deseos.
-    \item \textbf{Intención}: Finalmente, las intenciones se definien mediante la misma estructura que los deseos: (1) el tipo de intención, (2) el \textit{string} con el nombre de la inteción, (3) el agente sujeto, (4) el agente en el que reace la acción, asi como un metodo de comparación. \\
+    \item \textbf{Intención}: Finalmente, las intenciones se definien mediante la misma estructura que los deseos: (1) el tipo de intención, (2) el \textit{string} con el nombre de la inteción, (3) el agente sujeto, (4) el agente en el que reace la acción, así como un metodo de comparación. \\
 
-[\textcolor{red}{lo de poner conectores en las enumeraciones estas se puede hacer o?}]\\
-
-Las intenciones también cuentan con una representación dentro de Unreal Engine 5 (\textcolor{red}{véase sección 3.3}), que es la que realmente se usa a la hora de ejecutar el sistema, pero por razones de coherencia, diversas pruebas posteriores y por no perder su capacidad de expansión, se ha mantenido tanto su representación en C++ puro como en Unreal Engine 5.\\
+Las intenciones también cuentan con una representación dentro de Unreal Engine 5 (\textcolor{red}{véase sección 3.3}), que es la que realmente se usa a la hora de ejecutar el sistema, pero por razones de coherencia, diversas pruebas posteriores y por no perder su capacidad de expansión, se ha mantenido tanto su representación en C++ como en Unreal Engine 5.\\
 \end{enumerate}
 
-[\textcolor{red}{deberia meter aqui una foto con un esquema a lo uml de cómo se verian las tres clases/struct o se ve demasiado reiterativo?}]\\
-
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/uml_tipos.png}
+    \caption{Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}
+\end{figure}
 
 [\textcolor{red}{Hablar del ticket (jimbo es tu momento)}]\\
 
-\subsection{Implementación de los agentes}
+\subsection{Implementación del comportamiento de los agentes en el motor de videojuegos}
 
-El objetivo principal del agente en este proyecto es simular el comportamiento de un posible personaje no jugable (NPC) o imitar el posible comportamiento de un jugador externo lo suficientemente creible como para que el usuario experimentando la simulación no salga de la inmersión. Es por esto que, siguiendo la filosofía común en el desarrollo de videojuegos, los agentes son actores individuales en la simulación por lo que mantienen su bucle principal independientemente de otros objetos o actores en la escena. \\
+El objetivo principal del agente en este proyecto es simular el comportamiento de un posible personaje no jugable (NPC) o imitar el posible comportamiento de un jugador externo lo suficientemente creible como para que el usuario experimentando la simulación no salga de la inmersión. Es por esto que, como en todo proceso de desarrollo de videojuegos común, los agentes son actores en una escena los cuales ejecutan su propio bucle principal independientemente de otros objetos o actores en la escena. \\
 
-Estos agentes se basan en los \textit{Blueprint} de Unreal \textit{Character}, que facilitan el uso de personajes en la simulación. Este tipo de entiedad cuenta con un componente \textit{Collider} para gestionar las colisiones con otros agentes, objetos y terrenos; y el componente \textit{Mesh}, para darle la representación visual correspondiente. Asimismo, también cuenta con el componente \textit{Character Movement} para gestionar el movimiento del agente. \\
+Estos agentes se basan en los \textit{blueprint} de Unreal \textit{character}, que facilitan el uso de personajes en la simulación. Como se mencionó previamente, los \textit{blueprints} son un sistema de programación visual que permite crear lógica para el juego mediante bloques llamados nodos. Estos bloques se van conectando para crear secuencias lógias sin necesidad de escribir código.\\ 
+
+Siguiendo el patrón entidad-relación (EC) en el cual se basa la arquitectura de multiples motores de videojuegos, toda entidad será definida por el conjunto de componentes que contiene. Estos componentes le proporcionarán funcionalidades diferentes a la entidad dependiendo de cuáles posea. Este patrón ayuda a hacer el proceso de desarrollo para videojuegos iterativo, permitiendo hacer pequeños ciclos de desarrollo donde añadir, modificar o elimiar mecánicas de juego, interacciones o funcionalidades según se va desarrollando y probando el juego (\cite{muratet2020accessibility}). \\
+
+Los agentes que se plantean poseerán los siguientes componentes disponibles en Unreal Engine: \\
+
+\begin{enumerate}
+    \item \textbf{Collider (colisionador)}: componente para dotar al objeto o agente de juego la capacidad física de colisionar con otros objetos con el mismo componente.
+    \item \textbf{Mesh (malla)}: componentes para proporcionarle al objeto un modelo 3D.
+    \item \textbf{Character Movement (movimiento del personaje)}: componente que permite al objeto tener el movimiento báscio esperable de un personaje jugable en un videojuego de tres dimensiones de tercera persona asi como la entrada para que el jugador lo utilice. Entre estos movimientos básicos se encuentran, por ejemplo, andar en todas direcciones y saltar, asi como otras funcionalidades, como la presencia de gravedad en el personaje.
+\end{enumerate}
+
 
 Para el desarrollo del agente en el sistema BDI se ha implementado el componente \textit{BDIAgent} con el fin de gestionar toda la parte relacionada con el sistema. Este componente cuenta con las variables necesarias para: (1) identificarle, (2) comunicarse con el gestor de agente, (3) almacenar sus creencias y deseos y (4) almacenar sus intenciones. A continuación se profundiza en el funcionamiento interno del componente para explicar cada una de estas necesidades.
 

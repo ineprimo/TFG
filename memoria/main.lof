@@ -22,10 +22,11 @@
 \contentsline {figure}{\numberline {3.3}{\ignorespaces Esquema del ejemplo donde María ha tomado la decisión de disparar a Lucía para matarla, se definen las tareas que componen el plan de disparar.}}{26}{figure.caption.106}%
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}}{27}{figure.caption.107}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}}{27}{figure.caption.108}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Ejemplo de indentificación del agente JYP mediante el string con su nombre y el enumerado en Unreal Engine}}{32}{figure.caption.117}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{32}{figure.caption.119}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}}{31}{figure.caption.115}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Ejemplo de indentificación del agente JYP mediante el string con su nombre y el enumerado en Unreal Engine}}{33}{figure.caption.121}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{33}{figure.caption.123}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{38}{figure.caption.156}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{40}{figure.caption.160}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
