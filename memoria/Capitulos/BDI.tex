@@ -226,21 +226,30 @@ Después, el agente seguirá ejecutando sus intenciones. Para esto, el agente pr
     \caption{Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}
 \end{figure}   
 
-\subsection{Flujo de las intenciones}
+\subsection{Flujo y modelo de las intenciones}
 
-En esta sección se describe la implementación en Unreal Engine 5 de las intenciones, asi como su comportamiento y flujo principal.
+Como se ha mencionado en la sección anterior, cuando un agente quiere completar una acción este ha de ejecutarla. En esta sección se profundizará sobre el funcionamiento y flujo de la ejecución de las intenciones.\\
 
-\subsubsection{Intención}
-UActor con el componente BDI\_Intention, guarda la lista de posibles planes para esa intención.
+Para la ejecución de las intenciones se ha diseñado una estructura de datos \textit{ABDI\_Intention} con la cual pueden interactuar los agentes. Estas estructuras heredan de la clase \textit{AActor} de la que dispone Unreal Engine, esa clase hace que todoa entidad que herede de ella pueda ser tratado como un actor en escena, eso implica que estas entidades podrán ser instanciadas en escena en cualquier momento de la ejecución. De esta manera, podemos permitirle a los agentes tener disintas instancias de una misma intención para que estas, aun siguiendo la misma secuencia de órdenes, se ejecuten como procesos independientes y separados. \\
 
-\subsubsection{Plan}
-UActor con el componente BDI\_Plan
+Por otro lado, esta estructura que define las intenciones también cuenta con una referencia al plan que incluye la intención, asi como los identificadores del tipo enumerado \textit{AgentID} del agente que hace la acción y el agente que recibe la accióny el identificador de tipo enumerado \textit{IntentionType} del tipo de intención. Para el uso de las intenciones se han desarrollado ciertas funciones auxiliares que permiten añadir planes según un plan que se le pase a la función, eliminar un plan y ejecutar la propia intención. \\
 
-\subsection{Tarea}
-UActor con el componente BDI\_Task, implementadas mediante blueprints (visual scripting) con un metodo a overridear 
+Una vez que el agente ha ejecutado la intención, esta primero valida el plan que vaya a ejecutar para después ejecutarlo si es que puede. En caso de haber acabado el plan, se limpian los actores que haya que limpiar en escena. \\
 
-\subsubsection{Evento}
-FStruct que guarda los agentes que conciernen, el objeto si es que hay, y el belief que se actualiza (o desire)[...]\\
+Para que el plan se ejecute este tiene que llamar a las tareas secuencialmente, la diferencia en este punto del flujo es que las tareas están definidas mediante el metodo de programación visual de Unreal, los \textit{blueprints}. Esto permite una implementación más comoda para las tareas, las cuales en su mayoría estan pensadas para usar métodos y funciones que ofrece Unreal.  \\
+
+Para el uso de Estos bloques lógicos montados en el entorno visual hacen falta implementar algunas variables auxiliares para gestionar el comienzo y final de las tareas de manera más directa, por esto se ha incluido una variable de tipo boleano para saber si la tarea ha terminado con éxito. El plan recoger esta variable y, en caso de haber acabado con éxito, el plan ejecuta la siguiente tarea del plan. Si no quedan ya tareas es porque el plan se ha terminado, en ese caso, se indica que la ejecución del plan ha terminado. \\
+
+Para la implementación de los bloques lógicos mediante la programación visual del motor con la parte de programación tradicional, Unreal cuenta con un función \textit{BlueprintImplementableEvent} para hacer cualquier función implementable mediante su sistema de \textit{blueprints}. \\
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{Imagenes/Esquemas/flujo_tareas.png}
+    \caption{Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}
+\end{figure}   
+
+Como se ha mencionado antes, la clase de las intenciones hereda de la clase que ofrece Unreal \textit{AActor}, esta característica también la comparten las otras dos clases mencionadas para los planes y las tareas. Estas tres clases tienen entonces la capacidad de ser instanciadas en escena para poder seguir la misma estructura pero ejecutándose de manera independiente. No obstante, esto también implica que, al instanciarse, se convierten en entidades de la escena, por lo que hay que eliminarlas cuando dejan de ser necesarias, es decir, cuando se terminan de ejecutar. Para esto, cuando el plan se ha completado, este llama a una función auxiliar que elimina de la escena a todas las tareas que lo componen. Además, cuando la intención es informada de que se ha terminado de ejecutar el plan, cuando las tareas ya han sido eliminadas, este también elimina de la escena el propio plan para que, cuando el agente se entere que la intención se ha completado, este borré también de la escena la inteción. \\
 
 \subsection{Implementación del gestor de agentes}
 
