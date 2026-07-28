@@ -360,6 +360,10 @@ void UActor_Manager::requestDesiresFromLLM()
 
 void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
 {
+	// Reset
+	llmDoingStuff = false;
+	currentRequest.agent->setResponseQueue(false);
+
 	if (!bWasSuccessful || !Response.IsValid())
 	{
 		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
@@ -412,9 +416,7 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		}
 	}
 
-	// Reset
-	llmDoingStuff = false;
-	currentRequest.agent->setResponseQueue(false);
+	// Next
 	currentRequest = FTicket();
 	tryNextRequest();
 }
