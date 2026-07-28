@@ -25,7 +25,7 @@
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}}{31}{figure.caption.115}%
 \contentsline {figure}{\numberline {3.7}{\ignorespaces Esquema de los componentes que definen a un objeto agente genérico.}}{32}{figure.caption.120}%
 \contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema de los componentes que definen a un objeto agente Lucía.}}{33}{figure.caption.121}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{34}{figure.caption.123}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{33}{figure.caption.123}%
 \contentsline {figure}{\numberline {3.10}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{34}{figure.caption.125}%
 \contentsline {figure}{\numberline {3.11}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{36}{figure.caption.128}%
 \contentsline {figure}{\numberline {3.12}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{38}{figure.caption.130}%

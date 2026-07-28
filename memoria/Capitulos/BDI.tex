@@ -253,7 +253,21 @@ Como se ha mencionado antes, la clase de las intenciones hereda de la clase que 
 
 \subsection{Implementación del gestor de agentes}
 
-[...]
+El  gestor de agentes es una pieza fundamental del sistema planteado para la comunicación de los agentes con el modelo de lenguaje puesto que es el gestor el que hace los envios al modelo. \\
+
+Para esto, se ha definido el gestor de agentes como un componente que pueda poseer una entidad, heredando de la clase que ofrece Unreal \textit{UActorComponent}. El gestor también cuenta con un cojunto de agentes donde se guardará la referencia de los agentes de la escena en el orden declarado en las definiciones de los identificadores de los agentes (véase el punto 3.2.3.1). \\
+
+Por otro lado, el gestor de agentes también tiene referencia en orden a las entidades de las intenciones: como estas son entidades instanciables en escena, se deben guardar en algún lado para que se puedan crear sus instancias cuando toque, es por esto que, para unificar su almacenamiento, se ha decidido guardarlas en el gestor y pasárselas a los agentes una vez instanciadas. También se tiene una referencia a la base de datos desarrollada directamente por código para poder inicializar el estado de los agentes, es decir, sus creencias y deseos iniciales, asi como sus intenciones. \\
+
+Asimismo, el gestor de agentes contiene una cola del tipo \textit{FBDI_UpdateEvent} para almacenar los eventos que los agentes hayan lanzado en sus respectivas tareas. Estos eventos serán luego los que recojan los agentes para procesar y modificar su visión de la realidad (véase la sección 3.2.4.1). \\
+
+
+\textcolor{red}{Esquema guapisimo}
+
+
+Finalmente, se incluyen [...]
+\textcolor{red}{TODO JIMBO}
+
 
 \subsection{Flujo para la creación de nuevas intenciones}
 
