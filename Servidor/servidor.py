@@ -31,7 +31,7 @@ print(f"{INFO}[STATUS] Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
 # Mistral RP es un modelo entrenado para ser mas creativo, bueno para rpgs guiño guiño, puede ser interesante compararlo con el normal tmb
-MISTRAL_ROLEPLAY_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.2.Q4_K_M.gguf")
+MISTRAL_ROLEPLAY_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.2-Q6_K.gguf")
 MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-Instruct-2407-Q6_K.gguf")
 # Este es un modelo llama pequeño normal
 LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf")
@@ -40,7 +40,7 @@ GEMMA_PATH = os.path.join(BASE_DIR, "Modelos", "google_gemma-4-31B-it-Q5_K_S.ggu
 
 cpp_model = Llama(
     model_path=MISTRAL_ROLEPLAY_PATH,
-    n_gpu_layers=-1,
+    n_gpu_layers=20,
     n_ctx=2048,
     use_mmap=False,
     verbose=False

@@ -351,6 +351,7 @@ void UActor_Manager::requestDesiresFromLLM()
 	FJsonSerializer::Serialize(JsonObject.ToSharedRef(), Writer);
 
 	// Cosas de la llamada http
+	Request->SetTimeout(120.0f);
 	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onLLMResponseReceived);
 	Request->SetVerb("POST");
 	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
