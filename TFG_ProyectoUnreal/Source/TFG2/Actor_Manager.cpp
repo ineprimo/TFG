@@ -314,6 +314,7 @@ void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponse
 
 void UActor_Manager::requestDesiresFromLLM()
 {
+
 	// Inicializando la llamada y el json
 	FHttpModule* Http = &FHttpModule::Get();
 	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
@@ -330,6 +331,7 @@ void UActor_Manager::requestDesiresFromLLM()
 		Request->SetURL(url + "/evaluar_beliefs");
 		break;
 	case RequestType::Intention:
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("requesting a desire")));
 		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText()); // Texto comun para el llm
 		Request->SetURL(url + "/evaluar_desires");
 		break;
@@ -360,6 +362,9 @@ void UActor_Manager::requestDesiresFromLLM()
 
 void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
 {
+	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("GOT AN ANSWER")));
+
+
 	if (!bWasSuccessful || !Response.IsValid())
 	{
 		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
