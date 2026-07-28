@@ -31,7 +31,7 @@ print(f"{INFO}[STATUS] Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
 # Mistral RP es un modelo entrenado para ser mas creativo, bueno para rpgs guiño guiño, puede ser interesante compararlo con el normal tmb
-MISTRAL_ROLEPLAY_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.2.Q4_K_M.gguf")
+MISTRAL_ROLEPLAY_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.2-Q6_K.gguf")
 MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-Instruct-2407-Q6_K.gguf")
 # Este es un modelo llama pequeño normal
 LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.gguf")
@@ -39,8 +39,8 @@ LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.
 GEMMA_PATH = os.path.join(BASE_DIR, "Modelos", "google_gemma-4-31B-it-Q5_K_S.gguf")
 
 cpp_model = Llama(
-    model_path=LLAMA_PATH,
-    n_gpu_layers=-1,
+    model_path=MISTRAL_ROLEPLAY_PATH,
+    n_gpu_layers=20,
     n_ctx=2048,
     use_mmap=False,
     verbose=False
@@ -143,7 +143,6 @@ def evaluar_beliefs():
     agent = datos_recibidos["agent"]
     beliefs_texto = datos_recibidos['beliefs']
 
-    print(f"\n{INFO}[LLM] Evaluando beliefs..., paso 1")
     # Prompt especificando todo
     prompt = f"""You are an NPC character in a fictional video game. 
 You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive.
@@ -155,13 +154,10 @@ CRITICAL JSON RULES:
 - "target": The ID of the agent RECEIVING the action.
 Based on these beliefs, calculate your most logical desire and target."""
 
-    print(f"\n{INFO}[LLM] Evaluando beliefs..., paso 2")
-
     try:
         with guidance.user():
             lm = llm + prompt
 
-        print(f"\n{INFO}[LLM] Evaluando beliefs..., paso 3")
         # Estructra json
         with guidance.assistant():
             lm += "{\n"
@@ -181,8 +177,6 @@ Based on these beliefs, calculate your most logical desire and target."""
     except Exception as e:
         print(f"\n{ERROR}[LLM] Error generando el deseo")
         return jsonify({"error": str(e)}), 500
-    
-    
     
 @app.route('/evaluar_desires', methods=['POST'])
 def evaluar_desires():

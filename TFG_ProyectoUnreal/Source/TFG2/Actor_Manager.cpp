@@ -314,7 +314,6 @@ void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponse
 
 void UActor_Manager::requestDesiresFromLLM()
 {
-
 	// Inicializando la llamada y el json
 	FHttpModule* Http = &FHttpModule::Get();
 	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = Http->CreateRequest();
@@ -331,7 +330,6 @@ void UActor_Manager::requestDesiresFromLLM()
 		Request->SetURL(url + "/evaluar_beliefs");
 		break;
 	case RequestType::Intention:
-		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("requesting a desire")));
 		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText()); // Texto comun para el llm
 		Request->SetURL(url + "/evaluar_desires");
 		break;
@@ -353,6 +351,7 @@ void UActor_Manager::requestDesiresFromLLM()
 	FJsonSerializer::Serialize(JsonObject.ToSharedRef(), Writer);
 
 	// Cosas de la llamada http
+	Request->SetTimeout(120.0f);
 	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onLLMResponseReceived);
 	Request->SetVerb("POST");
 	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
@@ -362,8 +361,9 @@ void UActor_Manager::requestDesiresFromLLM()
 
 void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
 {
-	GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Purple, FString::Printf(TEXT("GOT AN ANSWER")));
-
+	// Reset
+	llmDoingStuff = false;
+	currentRequest.agent->setResponseQueue(false);
 
 	if (!bWasSuccessful || !Response.IsValid())
 	{
@@ -417,9 +417,7 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		}
 	}
 
-	// Reset
-	llmDoingStuff = false;
-	currentRequest.agent->setResponseQueue(false);
+	// Next
 	currentRequest = FTicket();
 	tryNextRequest();
 }
