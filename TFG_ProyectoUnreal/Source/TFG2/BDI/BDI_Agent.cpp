@@ -34,8 +34,11 @@ void UBDI_Agent::BeginPlay()
 {
 	Super::BeginPlay();
 
+
 	if (UAIPerceptionComponent* PerceptionComp = GetOwner()->FindComponentByClass<UAIPerceptionComponent>())
 	{
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Yellow, FString::Printf(TEXT("percepting")));
+
 		PerceptionComp->OnTargetPerceptionUpdated.AddDynamic(this, &UBDI_Agent::OnTargetPerceptionUpdated);
 	}
 }
@@ -236,6 +239,8 @@ void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 
 	if (!hasDesire(desire.name)) 
 	{
+		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Asking for an intention")));
+
 		agent_desires.push_back(desire);
 		sendTicket(RequestType::Intention);
 	}
@@ -288,8 +293,8 @@ void UBDI_Agent::processEvents()
 		return;
 
 	// si esta viendo al target o al who entonces sigue 
-	/*if (!(isSeeingAgent(event.who) || isSeeingAgent(event.target)))
-		return;*/
+	if (!(isSeeingAgent(event.who) || isSeeingAgent(event.target)))
+		return;
 	
 	for (int i = 0; i < event.beliefTypesToUpdate.Num(); i++) {
 

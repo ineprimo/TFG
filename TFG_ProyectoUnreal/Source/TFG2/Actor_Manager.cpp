@@ -363,7 +363,7 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 {
 	// Reset
 	llmDoingStuff = false;
-	currentRequest.agent->setResponseQueue(false);
+
 
 	if (!bWasSuccessful || !Response.IsValid())
 	{
@@ -371,6 +371,7 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 	}
 	else
 	{
+
 		TSharedPtr<FJsonObject> JsonObject;
 		TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
 
@@ -417,6 +418,8 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		}
 	}
 
+	currentRequest.agent->setResponseQueue(false);
+
 	// Next
 	currentRequest = FTicket();
 	tryNextRequest();
@@ -437,6 +440,7 @@ void UActor_Manager::desiresRequested(AgentID who, AgentID target, const TShared
 		}
 	}
 
+
 	// Parseo
 	currentRequest.agent->addDesire(DesireTy, who, target);
 }
@@ -455,6 +459,7 @@ void UActor_Manager::intentionsRequested(AgentID who, AgentID target, const TSha
 			IntentionTy = static_cast<IntentionType>(IntentionValue);
 		}
 	}
+
 
 	// Parseo
 	currentRequest.agent->addIntention(IntentionTy, who, target);
