@@ -69,7 +69,18 @@ enum class BeliefType: uint8 {
 	Love,
 	See,
 	Dead,
-	Kissed
+	Kissed,
+	Killed,
+	Is,
+	Eats,
+	Flies,
+	Knows,
+	Hurts,
+	TalksTo,
+	Hides,
+	RunsAway,
+	IsChilling,
+	IsDanching
 };
 
 static std::string build_belief_name()

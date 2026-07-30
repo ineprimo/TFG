@@ -143,9 +143,6 @@ bool UBDI_Agent::runAgentLoop()
 
 		if (success) {
 
-			// lanza el evento
-			manager->addEvent(Intentions[0]);
-
 			Intentions[0]->deletePlan();
 			Intentions.RemoveAt(0);
 		}

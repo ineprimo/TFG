@@ -23,20 +23,24 @@ struct Belief {
 		object = "None";
 		who = AgentID::No_one;
 		target = AgentID::No_one;
+		negate = false;
 	}
 	Belief(BeliefType ty, AgentID w, std::string o) : type(ty), who(w), object(o) {
 		name = build_belief_name(ty, w, o);
 		target = AgentID::No_one;
+		negate = false;
 	}
 	Belief(BeliefType ty, AgentID w, AgentID t) : type(ty), who(w), target(t) {
 		name = build_belief_name(ty, w, t);
 		object = "None";
+		negate = false;
 	}
 
 	BeliefType type;
 	std::string name;
 	AgentID who;
 	AgentID target;
+	bool negate;
 
 	std::string object;
 	
@@ -52,6 +56,11 @@ struct Belief {
 			&& b.target == target
 			&& b.object == object;
 	}
+
+	void negate(bool a) {
+		negate = a;
+	}
+
 };
 
 #pragma endregion

@@ -49,6 +49,10 @@ bool ABDI_Plan::run(AActor* who, AActor* target, UActor_Manager* m) {
 
 		// si la tarea no era la ultima resetteamos y devolvemos false
 		if (current_task < tasks.Num()) {
+
+			// lanza el evento de la tarea
+			m->addEvent(i->event);
+
 			processingTask = false;
 			//GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Emerald, FString::Printf(TEXT("tarea actual be like %d"), current_task));
 			nextTask();
