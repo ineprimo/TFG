@@ -10,14 +10,6 @@
 
 #include "Perception/AIPerceptionComponent.h"
 
-#include "Templates/Casts.h"
-#include "UObject/Class.h"
-
-#include "Serialization/JsonSerializer.h"
-#include "Dom/JsonObject.h"
-#include "Dom/JsonValue.h"
-#include "Serialization/JsonWriter.h"
-
 // Sets default values for this component's properties
 UBDI_Agent::UBDI_Agent(): agentID(), manager(nullptr)
 {

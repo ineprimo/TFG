@@ -11,8 +11,6 @@
 #include "../Actor_Manager.h"
 #include "BDI/BDIDatabase.h"
 
-#include "Interfaces/IHttpRequest.h"
-
 #include "BDI_Agent.generated.h"
 
 enum class AgentID : uint8;

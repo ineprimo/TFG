@@ -8,8 +8,6 @@
 #include "BDI/BDI_Agent.h"
 #include "Engine/Engine.h"
 #include "BDI/BDIDatabase.h"
-#include "Components/SceneComponent.h"
-#include "UObject/UObjectGlobals.h"
 #include "BDI/Intentions/BDI_Intention.h"
 #include "Components/WidgetComponent.h"
 #include "Interfaces/IHttpResponse.h"
