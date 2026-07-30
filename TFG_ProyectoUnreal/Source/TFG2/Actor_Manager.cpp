@@ -89,12 +89,13 @@ void UActor_Manager::tryNextRequest()
 {
 	if (!llmDoingStuff && !pendingTickets.IsEmpty()) 
 	{
-		pendingTickets.HeapPop(currentRequest);
+		FTicket newTicket;
+		pendingTickets.HeapPop(newTicket);
 
-		if (IsValid(currentRequest.agent))
+		if (IsValid(newTicket.agent))
 		{
 			llmDoingStuff = true;
-			requestDesiresFromLLM();
+			requestDesiresFromLLM(newTicket);
 		}
 	}
 }
@@ -312,7 +313,7 @@ void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponse
 	tryNextRequest();
 }
 
-void UActor_Manager::requestDesiresFromLLM()
+void UActor_Manager::requestDesiresFromLLM(const FTicket& ticket)
 {
 	// Inicializando la llamada y el json
 	FHttpModule* Http = &FHttpModule::Get();
@@ -320,24 +321,24 @@ void UActor_Manager::requestDesiresFromLLM()
 	TSharedPtr<FJsonObject> JsonObject = MakeShareable(new FJsonObject());
 
 	// El agente siempre viaja
-	JsonObject->SetStringField(TEXT("agent"), FString(enum_to_string(currentRequest.agent->getAgentID()).c_str()));
+	JsonObject->SetStringField(TEXT("agent"), FString(enum_to_string(ticket.agent->getAgentID()).c_str()));
 
 	// Segun el tipo de peticion
-	switch (currentRequest.type)
+	switch (ticket.type)
 	{
 	case RequestType::Desire:
-		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText()); // Texto comun para el llm
+		JsonObject->SetStringField(TEXT("beliefs"), ticket.agent->beliefsToText()); // Texto comun para el llm
 		Request->SetURL(url + "/evaluar_beliefs");
 		break;
 	case RequestType::Intention:
-		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText()); // Texto comun para el llm
+		JsonObject->SetStringField(TEXT("desires"), ticket.agent->desiresToText()); // Texto comun para el llm
 		Request->SetURL(url + "/evaluar_desires");
 		break;
 	case RequestType::Dialogue:
-		JsonObject->SetStringField(TEXT("prompt"), currentRequest.payloadText);
-		JsonObject->SetStringField(TEXT("beliefs"), currentRequest.agent->beliefsToText());
-		JsonObject->SetStringField(TEXT("desires"), currentRequest.agent->desiresToText());
-		JsonObject->SetStringField(TEXT("intentions"), currentRequest.agent->intentionsToText());
+		JsonObject->SetStringField(TEXT("prompt"), ticket.payloadText);
+		JsonObject->SetStringField(TEXT("beliefs"), ticket.agent->beliefsToText());
+		JsonObject->SetStringField(TEXT("desires"), ticket.agent->desiresToText());
+		JsonObject->SetStringField(TEXT("intentions"), ticket.agent->intentionsToText());
 		Request->SetURL(url + "/generar_respuesta");
 		break;
 	case RequestType::None:
@@ -352,18 +353,21 @@ void UActor_Manager::requestDesiresFromLLM()
 
 	// Cosas de la llamada http
 	Request->SetTimeout(120.0f);
-	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onLLMResponseReceived);
+	Request->OnProcessRequestComplete().BindUObject(this, &UActor_Manager::onLLMResponseReceived, ticket);
 	Request->SetVerb("POST");
 	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
 	Request->SetContentAsString(OutputString);
 	Request->ProcessRequest();
 }
 
-void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
+void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful, FTicket currentTicket)
 {
 	// Reset
 	llmDoingStuff = false;
-
+	if (IsValid(currentTicket.agent))
+	{
+		currentTicket.agent->setResponseQueue(false);
+	}
 
 	if (!bWasSuccessful || !Response.IsValid())
 	{
@@ -377,10 +381,10 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 
 		if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
 		{
-			if (currentRequest.type == RequestType::Dialogue)
+			if (currentTicket.type == RequestType::Dialogue)
 			{
 				FString response = JsonObject->GetStringField(TEXT("response"));
-				dialogueRequested(response);
+				dialogueRequested(currentTicket.agent, response);
 			}
 			else
 			{
@@ -406,26 +410,23 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 					}
 				}
 
-				if (currentRequest.type == RequestType::Desire)
+				if (currentTicket.type == RequestType::Desire)
 				{
-					desiresRequested(WhoID, TargetID, JsonObject);
+					desiresRequested(currentTicket.agent, WhoID, TargetID, JsonObject);
 				}
 				else
 				{
-					intentionsRequested(WhoID, TargetID, JsonObject);
+					intentionsRequested(currentTicket.agent, WhoID, TargetID, JsonObject);
 				}
 			}
 		}
 	}
 
-	currentRequest.agent->setResponseQueue(false);
-
 	// Next
-	currentRequest = FTicket();
 	tryNextRequest();
 }
 
-void UActor_Manager::desiresRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
+void UActor_Manager::desiresRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
 {
 	FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
 
@@ -442,10 +443,10 @@ void UActor_Manager::desiresRequested(AgentID who, AgentID target, const TShared
 
 
 	// Parseo
-	currentRequest.agent->addDesire(DesireTy, who, target);
+	agent->addDesire(DesireTy, who, target);
 }
 
-void UActor_Manager::intentionsRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
+void UActor_Manager::intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
 {
 	FString IntentionStr = JsonObject->GetStringField(TEXT("intention-type"));
 
@@ -462,12 +463,12 @@ void UActor_Manager::intentionsRequested(AgentID who, AgentID target, const TSha
 
 
 	// Parseo
-	currentRequest.agent->addIntention(IntentionTy, who, target);
+	agent->addIntention(IntentionTy, who, target);
 }
 
-void UActor_Manager::dialogueRequested(const FString& response) const
+void UActor_Manager::dialogueRequested(UBDI_Agent* agent, const FString& response) const
 {
-	UWidgetComponent* widgetComp = currentRequest.agent->GetOwner()->FindComponentByClass<UWidgetComponent>();
+	UWidgetComponent* widgetComp = agent->GetOwner()->FindComponentByClass<UWidgetComponent>();
 	if (widgetComp && widgetComp->GetUserWidgetObject())
 	{
 		UUserWidget* widget = widgetComp->GetUserWidgetObject();

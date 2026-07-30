@@ -43,7 +43,6 @@ private:
 	std::unique_ptr<BDIDatabase> database;
 
 	TArray<FTicket> pendingTickets;
-	FTicket currentRequest;
 	bool llmDoingStuff;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "", meta = (AllowPrivateAccess = "true"))
@@ -81,10 +80,10 @@ public:
 
 private:
 	void onInitFinished(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
-	void requestDesiresFromLLM();
-	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful);
+	void requestDesiresFromLLM(const FTicket& ticket);
+	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful, FTicket currentTicket);
 
-	void desiresRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
-	void intentionsRequested(AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
-	void dialogueRequested(const FString& response) const;
+	void desiresRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
+	void intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
+	void dialogueRequested(UBDI_Agent* agent, const FString& response) const;
 };

@@ -39,7 +39,7 @@ LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.
 GEMMA_PATH = os.path.join(BASE_DIR, "Modelos", "google_gemma-4-31B-it-Q5_K_S.gguf")
 
 cpp_model = Llama(
-    model_path=MISTRAL_ROLEPLAY_PATH,
+    model_path=LLAMA_PATH,
     n_gpu_layers=20,
     n_ctx=2048,
     use_mmap=False,
