@@ -57,7 +57,7 @@ struct Belief {
 			&& b.object == object;
 	}
 
-	void negate(bool a) {
+	void Negate(bool a) {
 		negate = a;
 	}
 

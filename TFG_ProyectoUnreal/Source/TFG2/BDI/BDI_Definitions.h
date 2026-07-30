@@ -105,7 +105,14 @@ enum class DesireType : uint8 {
 	Kiss,
 	Dance,
 	Drink,
-	Chill
+	Chill,
+	ShowOff,
+	Sing,
+	AskOut,
+	BeFriendsWith,
+	TalkShitAbout,
+	GoAway,
+	Die
 };
 
 static std::string build_desire_name(DesireType type, AgentID who, AgentID target)
