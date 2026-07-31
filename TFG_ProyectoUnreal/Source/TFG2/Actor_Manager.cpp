@@ -302,7 +302,7 @@ void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponse
 {
 	llmDoingStuff = false;
 
-	if (!bWasSuccessful || !Response.IsValid())
+	if (!bWasSuccessful || !Response.IsValid() || Response->GetResponseCode() != 200)
 	{
 		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
 
@@ -371,29 +371,32 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 		currentTicket.agent->setResponseQueue(false);
 	}
 
-	if (!bWasSuccessful || !Response.IsValid())
+	if (!bWasSuccessful || !Response.IsValid() || Response->GetResponseCode() != 200)
 	{
 		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
+		tryNextRequest();
+		return;
 	}
-	else
+	
+	TSharedPtr<FJsonObject> JsonObject;
+	TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
+
+	if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
 	{
-
-		TSharedPtr<FJsonObject> JsonObject;
-		TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
-
-		if (FJsonSerializer::Deserialize(Reader, JsonObject) && JsonObject.IsValid())
+		if (currentTicket.type == RequestType::Dialogue)
 		{
-			if (currentTicket.type == RequestType::Dialogue)
-			{
-				FString response = JsonObject->GetStringField(TEXT("response"));
+			FString response;
+			if (JsonObject->TryGetStringField(TEXT("response"), response))
 				dialogueRequested(currentTicket.agent, response);
-			}
-			else
-			{
-				// LLM devuelve un desire de un tipo
-				FString WhoStr = JsonObject->GetStringField(TEXT("who"));
-				FString TargetStr = JsonObject->GetStringField(TEXT("target"));
+		}
+		else
+		{
+			// LLM devuelve un desire de un tipo
+			FString WhoStr, TargetStr;
 
+			if (JsonObject->TryGetStringField(TEXT("who"), WhoStr)
+				&& JsonObject->TryGetStringField(TEXT("target"), TargetStr))
+			{
 				// Sacamos los ids
 				AgentID TargetID = AgentID::Unknown;
 				AgentID WhoID = AgentID::Unknown;
@@ -428,9 +431,10 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 	tryNextRequest();
 }
 
-void UActor_Manager::desiresRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
+void UActor_Manager::desiresRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject)
 {
-	FString DesireStr = JsonObject->GetStringField(TEXT("desire-type"));
+	FString DesireStr;
+	if (!JsonObject->TryGetStringField(TEXT("desire-type"), DesireStr)) return;
 
 	DesireType DesireTy = DesireType::None;
 	const UEnum* myEnum = StaticEnum<DesireType>();
@@ -448,9 +452,10 @@ void UActor_Manager::desiresRequested(UBDI_Agent* agent, AgentID who, AgentID ta
 	agent->addDesire(DesireTy, who, target);
 }
 
-void UActor_Manager::intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const
+void UActor_Manager::intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject)
 {
-	FString IntentionStr = JsonObject->GetStringField(TEXT("intention-type"));
+	FString IntentionStr;
+	if (!JsonObject->TryGetStringField(TEXT("intention-type"), IntentionStr)) return;
 
 	IntentionType IntentionTy = IntentionType::None;
 	const UEnum* myEnum = StaticEnum<IntentionType>();
@@ -468,7 +473,7 @@ void UActor_Manager::intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID
 	agent->addIntention(IntentionTy, who, target);
 }
 
-void UActor_Manager::dialogueRequested(UBDI_Agent* agent, const FString& response) const
+void UActor_Manager::dialogueRequested(const UBDI_Agent* agent, const FString& response)
 {
 	UWidgetComponent* widgetComp = agent->GetOwner()->FindComponentByClass<UWidgetComponent>();
 	if (widgetComp && widgetComp->GetUserWidgetObject())

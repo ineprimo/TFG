@@ -83,7 +83,7 @@ private:
 	void requestDesiresFromLLM(const FTicket& ticket);
 	void onLLMResponseReceived(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful, FTicket currentTicket);
 
-	void desiresRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
-	void intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject) const;
-	void dialogueRequested(UBDI_Agent* agent, const FString& response) const;
+	static void desiresRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject);
+	static void intentionsRequested(UBDI_Agent* agent, AgentID who, AgentID target, const TSharedPtr<FJsonObject>& JsonObject);
+	static void dialogueRequested(const UBDI_Agent* agent, const FString& response);
 };
