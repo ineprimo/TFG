@@ -300,6 +300,8 @@ void UActor_Manager::initLLM()
 
 void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponsePtr Response, const bool bWasSuccessful)
 {
+	llmDoingStuff = false;
+
 	if (!bWasSuccessful || !Response.IsValid())
 	{
 		UE_LOG(LogTemp, Error, TEXT("Error conectando con el LLM"));
@@ -307,7 +309,6 @@ void UActor_Manager::onInitFinished(FHttpRequestPtr Request, const FHttpResponse
 		return;
 	}
 
-	llmDoingStuff = false;
 	tryNextRequest();
 }
 
@@ -340,6 +341,9 @@ void UActor_Manager::requestDesiresFromLLM(const FTicket& ticket)
 		Request->SetURL(url + "/generar_respuesta");
 		break;
 	case RequestType::None:
+		llmDoingStuff = false;
+		tryNextRequest();
+		return;
 	default:
 		break;
 	}
