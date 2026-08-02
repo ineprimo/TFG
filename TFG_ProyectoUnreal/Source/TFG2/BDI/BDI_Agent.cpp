@@ -56,6 +56,39 @@ void UBDI_Agent::sendDialogueTicket(const FString& text)
 	manager->addAgentToPendingRequests(dialogueTicket);
 }
 
+bool UBDI_Agent::getTicketFromBuffer(FTicket& ticket)
+{
+	if (bufferedTickets.IsEmpty())
+	{
+		return false;
+	}
+
+	bool bFound = false;
+	FTicket BestTicket;
+
+	// Se busca el ticket con mayor prioridad (el que tenga el tipo de request mas alto)
+	for (const auto& Pair : bufferedTickets)
+	{
+		// Si el que estamos mirando es MAYOR (tiene mas prioridad) que nuestro BestTicket actual
+		if (!bFound || BestTicket < Pair.Value)
+		{
+			BestTicket = Pair.Value;
+			bFound = true;
+		}
+	}
+
+	if (bFound)
+	{
+		// Lo copiamos al parámetro de salida
+		ticket = BestTicket;
+		// Lo eliminamos del mapa usando su tipo como llave
+		bufferedTickets.Remove(BestTicket.type);
+		return true;
+	}
+
+	return false;
+}
+
 AgentID UBDI_Agent::getAgentID()
 {
 	return agentID;

@@ -75,11 +75,17 @@ void UActor_Manager::resetIntentions()
 
 void UActor_Manager::addAgentToPendingRequests(FTicket t)
 {
-	if (IsValid(t.agent) && !t.agent->isOnResponseQueue())
+	if (!IsValid(t.agent)) return;
+
+	if(!t.agent->isOnResponseQueue())
 	{
 		t.agent->setResponseQueue(true);
 		pendingTickets.HeapPush(t);
 		tryNextRequest();
+	}
+	else
+	{
+		t.agent->addTicketToBuffer(t);
 	}
 }
 
@@ -369,6 +375,14 @@ void UActor_Manager::onLLMResponseReceived(FHttpRequestPtr Request, const FHttpR
 	if (IsValid(currentTicket.agent))
 	{
 		currentTicket.agent->setResponseQueue(false);
+
+		// Para tickets atrasados
+		FTicket newTicket;
+
+		if (currentTicket.agent->getTicketFromBuffer(newTicket))
+		{
+			addAgentToPendingRequests(newTicket);
+		}
 	}
 
 	if (!bWasSuccessful || !Response.IsValid() || Response->GetResponseCode() != 200)

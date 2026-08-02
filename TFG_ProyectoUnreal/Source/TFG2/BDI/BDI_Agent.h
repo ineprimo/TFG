@@ -40,11 +40,11 @@ private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "BDI", meta = (AllowPrivateAccess = "true"))
 	TArray<ABDI_Intention*> Intentions = TArray<ABDI_Intention*>();
 
-
-
 	std::vector<Belief> agent_beliefs = std::vector<Belief>();
 	std::vector<Desire> agent_desires = std::vector<Desire>();
 	std::vector<Intention> agent_intentions = std::vector<Intention>();
+
+	TMap<RequestType, FTicket> bufferedTickets;
 
 	UPROPERTY()
 	UActor_Manager* manager;
@@ -61,6 +61,9 @@ public:
 
 	bool isOnResponseQueue() const { return requestedLLMResponse; }
 	void setResponseQueue(bool b) { requestedLLMResponse = b; }
+
+	void addTicketToBuffer(const FTicket& t) { bufferedTickets.Add(t.type, t); }
+	bool getTicketFromBuffer(FTicket& ticket);
 
 	AgentID getAgentID();
 	void setBDI(BDIDatabase* d);

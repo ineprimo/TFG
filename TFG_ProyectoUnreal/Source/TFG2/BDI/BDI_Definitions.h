@@ -25,8 +25,8 @@ static std::string enum_to_string(const T& a)
 UENUM(BlueprintType)
 enum class RequestType : uint8 {
 	None,
-	Desire,
 	Intention,
+	Desire,
 	Dialogue
 };
 
