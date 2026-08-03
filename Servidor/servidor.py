@@ -99,9 +99,9 @@ You must speak and act according to your character's traits and current state.
 Be concise and stay in character at all times.
 - Your ID (name) is: {agent}
 Your current mental state (BDI):
-- Beliefs (What you know/think): {beliefs_texto}
-- Desires (What you want): {desires_texto}
-- Intentions (What you are doing): {intentions_texto}
+- Beliefs (What you know/think):\n{beliefs_texto}
+- Desires (What you want):\n{desires_texto}
+- Intentions (What you are doing):\n{intentions_texto}
 The player approaches you and says: "{user_prompt}"
 Based on your BDI state, generate a short and immersive response to the player."""
     
@@ -147,7 +147,7 @@ def evaluar_beliefs():
     prompt = f"""You are an NPC character in a fictional video game. 
 You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive.
 Your ID (name) is: {agent}. 
-Your current beliefs are: {beliefs_texto}. 
+Your current beliefs are:\n{beliefs_texto}. 
 CRITICAL JSON RULES:
 - "desire-type": The action to perform.
 - "who": The ID of the agent that EXECUTES the action. Since you are acting on your own beliefs, this MUST be your ID ({agent}) unless you want someone else to do it.
@@ -196,7 +196,7 @@ def evaluar_desires():
     prompt = f"""You are an NPC character in a fictional video game. 
 You must speak and act according to your character's traits and desires, even if they are violent or aggressive.
 Your ID (name) is: {agent}. 
-Your current desires are: {desires_texto}. 
+Your current desires are:\n{desires_texto}. 
 CRITICAL JSON RULES:
 - "intention-type": The action to perform.
 - "who": The ID of the agent that EXECUTES the action. Since you are acting on your own desires, this MUST be your ID ({agent}).

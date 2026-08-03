@@ -403,30 +403,58 @@ bool UBDI_Agent::hasIntention(const std::string& IntentionName) const
 
 FString UBDI_Agent::beliefsToText() const
 {
+	// Si no hay beliefs, para evitar alucinaciones
+	if (agent_beliefs.empty())
+	{
+		return TEXT("No active beliefs.\n");
+	}
+
 	FString ContextText = "";
 	for (const auto& belief : agent_beliefs)
 	{
-		ContextText += FString(belief.name.c_str()) + ". ";
+		FString BeliefName = FString(UTF8_TO_TCHAR(belief.name.c_str()));
+
+		// Distinguir entre creencia normal o negada
+		if (belief.negate)
+		{
+			ContextText += TEXT("- NOT ") + BeliefName + TEXT("\n");
+		}
+		else
+		{
+			ContextText += TEXT("- ") + BeliefName + TEXT("\n");
+		}
 	}
 	return ContextText;
 }
 
 FString UBDI_Agent::desiresToText() const
 {
+	// Si no hay deseos, para evitar alucinaciones
+	if (agent_desires.empty())
+	{
+		return TEXT("No active desires.\n");
+	}
+
 	FString ContextText = "";
 	for (const auto& desire : agent_desires)
 	{
-		ContextText += FString(desire.name.c_str()) + ". ";
+		ContextText += TEXT("- ") + FString(UTF8_TO_TCHAR(desire.name.c_str())) + TEXT("\n");
 	}
 	return ContextText;
 }
 
 FString UBDI_Agent::intentionsToText() const
 {
+	// Si no hay intenciones, para evitar alucinaciones
+	if (agent_intentions.empty())
+	{
+		return TEXT("No active intentions.\n");
+	}
+
 	FString ContextText = "";
 	for (const auto& intention : agent_intentions)
 	{
-		ContextText += FString(intention.name.c_str()) + ". ";
+		ContextText += TEXT("- ") + FString(UTF8_TO_TCHAR(intention.name.c_str())) + TEXT("\n");
 	}
 	return ContextText;
 }
