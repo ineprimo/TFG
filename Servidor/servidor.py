@@ -99,9 +99,9 @@ You must speak and act according to your character's traits and current state.
 Be concise and stay in character at all times.
 - Your ID (name) is: {agent}
 Your current mental state (BDI):
-- Beliefs (What you know/think):\n{beliefs_texto}
-- Desires (What you want):\n{desires_texto}
-- Intentions (What you are doing):\n{intentions_texto}
+Beliefs (What you know/think):\n{beliefs_texto}
+Desires (What you want):\n{desires_texto}
+Intentions (What you are doing):\n{intentions_texto}
 The player approaches you and says: "{user_prompt}"
 Based on your BDI state, generate a short and immersive response to the player."""
     
@@ -112,7 +112,7 @@ Based on your BDI state, generate a short and immersive response to the player."
 
         # Forzamos la estructura json
         with guidance.assistant():
-            lm += gen(name="texto", max_tokens=70, stop=".")
+            lm += gen(name="texto", max_tokens=20, stop=".")
 
         # Extraer datos y guardar el archivo localmente
         datos_limpios = lm["texto"]
