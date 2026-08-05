@@ -253,17 +253,21 @@ bool UBDI_Agent::hasBelief(const std::string& beliefName) const
 void UBDI_Agent::addDesire(DesireType ty, AgentID w, AgentID t)
 {
 
-	Desire desire = manager->getDatabase()->getDesire(build_desire_name(	ty, w, t));
+	Desire desire = manager->getDatabase()->getDesire(build_desire_name(ty, w, t));
 	if (desire.type == DesireType::None)
 	{
 		desire = manager->getDatabase()->createDesire(ty, w, t);
 	}
+
 
 	if (!hasDesire(desire.name)) 
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 15.0f, FColor::Red, FString::Printf(TEXT("Asking for an intention")));
 
 		agent_desires.push_back(desire);
+
+		cleanDesires();
+
 		sendTicket(RequestType::Intention);
 	}
 }
@@ -289,6 +293,24 @@ bool UBDI_Agent::hasDesire(const std::string& DesireName) const
 		}
 	}
 	return false;
+}
+
+void UBDI_Agent::cleanDesires()
+{
+	int s = agent_desires.size();
+	if (s <= 2)
+		return;
+
+	std::vector<Desire> aux = std::vector<Desire>();
+	
+	aux.push_back(agent_desires[s - 1]);
+	aux.push_back(agent_desires[s - 2]);
+
+	agent_desires.clear();
+
+	agent_desires.push_back(aux[0]);
+	agent_desires.push_back(aux[1]);
+
 }
 
 void UBDI_Agent::addIntention(IntentionType ty, AgentID w, AgentID t)

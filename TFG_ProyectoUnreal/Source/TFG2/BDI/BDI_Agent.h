@@ -152,6 +152,10 @@ public:
 	/// <param name="DesireName">Nombre del desire</param>
 	/// <returns>Devuelve true si existe un desire con ese nombre, de lo contrario devuelve false</returns>
 	bool hasDesire(const std::string& DesireName) const;
+	/// <summary>
+	/// 
+	/// </summary>
+	void cleanDesires();
 	
 	/// <summary>
 	/// procesa los eventos
