@@ -8,8 +8,8 @@
 \contentsline {figure}{\numberline {2.3}{\ignorespaces Representacion de un arbol de comportamiento genérico donde se van tomando decisiones seguún las decisiones anteriores. Se aprecia como hay decisiones (combatir, relajarse y disparar) que dan lugar a más posibilidades mientras que hay algunas (buscar, luchar, acercarse, fumar, patrullar, granada y arma) que terminan el flujo del árbol.n}}{8}{figure.caption.64}%
 \contentsline {figure}{\numberline {2.4}{\ignorespaces El alcance de la IA explicable}}{11}{figure.caption.68}%
 \contentsline {figure}{\numberline {2.5}{\ignorespaces Los constituyentes de la psicología popular}}{12}{figure.caption.69}%
-\contentsline {figure}{\numberline {2.6}{\ignorespaces Ciclo básico de un agente BDI en el cual de describe como un agente BDI observa su entorno (percepción), evalua sus planes y objetivos (deliberación), elige qué hacer, realiza esa intencion (ejecución), actualiza el entorno a causa de sus acciones y vuelve a empezar.}}{15}{figure.caption.74}%
-\contentsline {figure}{\numberline {2.7}{\ignorespaces Ejemplo del uso hipotético de VEsNA}}{19}{figure.caption.88}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Ciclo básico de un agente BDI en el cual de describe como un agente BDI observa su entorno (percepción), evalua sus planes y objetivos (deliberación), elige qué hacer, realiza esa intencion (ejecución), actualiza el entorno a causa de sus acciones y vuelve a empezar.}}{14}{figure.caption.74}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Ejemplo del uso hipotético de VEsNA}}{18}{figure.caption.88}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {3.1}{\ignorespaces Esquema visual de la arquitectura del sistema BDI propuesto, con la descripción del flujo de las intenciones que ejecuta el agente asi como la comunicacion del gestor de agentes con los propios agentes.}}{22}{figure.caption.93}%
 \contentsline {figure}{\numberline {3.2}{\ignorespaces Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes.}}{23}{figure.caption.95}%

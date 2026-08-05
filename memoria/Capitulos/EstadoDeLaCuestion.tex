@@ -55,9 +55,7 @@ Una de las ventajas de usar árboles de comportamiento frente a otras opciones e
 
 \begin{figure}[h]
     \centering
-    \resizebox{\textwidth}{!}{
-        \includegraphics[width=0.45\linewidth]{Imagenes/Esquemas/estado_del_arte/dt.png}
-    }
+    \includegraphics[width=0.6\linewidth]{Imagenes/Esquemas/estado_del_arte/dt.png}
     \caption{Representacion de un arbol de comportamiento genérico donde se van tomando decisiones seguún las decisiones anteriores. Se aprecia como hay decisiones (combatir, relajarse y disparar) que dan lugar a más posibilidades mientras que hay algunas (buscar, luchar, acercarse, fumar, patrullar, granada y arma) que terminan el flujo del árbol.n}
 \end{figure}
 
@@ -164,16 +162,15 @@ A la hora de operar el sistema, el intérprete del PRS establecerá ciertos obje
 Por otro lado, AgentSpeak(L) es un lenguaje de programacion orientado a agentes basado en la programación lógica y en el modelo BDI para la creación de agentes inteligentes. Esta propuesta permite programar e interpretar el comportamiento del agente de manera similar a las disyunciones literales lógicas (\cite{rao1996agentspeak}). \\
 AgentSpeak(L) se considera una evolución del PRS y, a su vez, de su evolución más reciente, dMARS (Distributed Multi-Agent Reasoning System). A esta última se le suele referir como la 'segunda generación del PRS' ya que este no solo es una arquitectura si no que es una distribución de la propia arquitectura PRS implementada en C++. \\
 
-Finalmente, el ciclo principal de un agente con el modelo BDI se veria como en la figura 2.11, en la cual podemos presenciar como el agente observa el entorno, delibera sobre los planes y objetivos, se decide en una intención, ejecuta el plan de dicha intención y el se actualiza el entorno para, una vez más, objservar y analizar el entorno.
-
 \begin{figure}[h]
     \centering
     \resizebox{\textwidth}{!}{
     \includegraphics[width=0.5\linewidth]{Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png}
     }
     \caption{Ciclo básico de un agente BDI en el cual de describe como un agente BDI observa su entorno (percepción), evalua sus planes y objetivos (deliberación), elige qué hacer, realiza esa intencion (ejecución), actualiza el entorno a causa de sus acciones y vuelve a empezar.}
-    \label{fig:placeholder}
 \end{figure}
+
+Finalmente, el ciclo principal de un agente con el modelo BDI se veria como en la figura 2.11, en la cual podemos presenciar como el agente observa el entorno, delibera sobre los planes y objetivos, se decide en una intención, ejecuta el plan de dicha intención y el se actualiza el entorno para, una vez más, objservar y analizar el entorno. \\
 
 Asi como el Utility AI o el GOAP, el modelo BDI no tiene una implementación directa en el motor de Unreal Engine y depende de que los desarrolladores interesados hagan su propia implementación de este para poder ser usado en este contexto.
 
