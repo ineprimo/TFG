@@ -89,6 +89,11 @@ bool UBDI_Agent::getTicketFromBuffer(FTicket& ticket)
 	return false;
 }
 
+FText UBDI_Agent::getAgentDialogue()
+{
+	return agentDialogue;
+}
+
 AgentID UBDI_Agent::getAgentID()
 {
 	return agentID;

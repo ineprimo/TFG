@@ -65,10 +65,13 @@ public:
 	void addTicketToBuffer(const FTicket& t) { bufferedTickets.Add(t.type, t); }
 	bool getTicketFromBuffer(FTicket& ticket);
 
+	UFUNCTION()
+	FText getAgentDialogue();
 	AgentID getAgentID();
 	void setBDI(BDIDatabase* d);
 	bool runAgentLoop();
 	void setBDIManager(UActor_Manager* m);
+
 
 	/// <summary>
 	/// Busca la intencion que se desee (desde las reglas ya que hay que pasarle el struct de las reglas) y genera un objeto con el plan de la intencion
