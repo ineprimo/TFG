@@ -4,29 +4,27 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {2.1}{\ignorespaces Representacion de una FSM con un grafo en el cual se ven tres posibles estados: s0, s1 y s2. El grafo muestra como se comienza en el estado s0, si los valores binarios pasan a ser 1/0, se pasa del estado s0 al s1 mientras que si pasan a 0/0 se pasa al estado s2. Al estar en el estado s1, se puede o bien mantener si los valores pasan a ser 1/1 o puede ir al estado s2 si pasan a ser 1/0. Al estar en el estado s2, se puede mantener si los valores siguen en 0/0 o puede pasar al estado s1 si los valores pasan a ser 1/0.}}{6}{figure.caption.57}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces A estrella busca el camino mas corto en una cuadrícula.}}{6}{figure.caption.60}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces A estrella busca el camino mas corto en una cuadrícula, llegando desde la casilla 0 hasta la casilla 12 usando la menor cantidad de casillas posibles.}}{6}{figure.caption.60}%
 \contentsline {figure}{\numberline {2.3}{\ignorespaces Representacion de un arbol de comportamiento genérico donde se van tomando decisiones seguún las decisiones anteriores. Se aprecia como hay decisiones (combatir, relajarse y disparar) que dan lugar a más posibilidades mientras que hay algunas (buscar, luchar, acercarse, fumar, patrullar, granada y arma) que terminan el flujo del árbol.n}}{8}{figure.caption.64}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Funciones para la puntuación en Utility AI.}}{10}{figure.caption.69}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Visualización de un posible plan de acción GOAP}}{11}{figure.caption.71}%
-\contentsline {figure}{\numberline {2.6}{\ignorespaces El alcance de la IA explicable}}{13}{figure.caption.73}%
-\contentsline {figure}{\numberline {2.7}{\ignorespaces Los constituyentes de la psicología popular}}{14}{figure.caption.74}%
-\contentsline {figure}{\numberline {2.8}{\ignorespaces Ciclo básico de un agente BDI en el cual de describe como un agente BDI observa su entorno (percepción), evalua sus planes y objetivos (deliberación), elige qué hacer, realiza esa intencion (ejecución), actualiza el entorno a causa de sus acciones y vuelve a empezar.}}{16}{figure.caption.79}%
-\contentsline {figure}{\numberline {2.9}{\ignorespaces Ejemplo del uso hipotético de VEsNA}}{20}{figure.caption.93}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces El alcance de la IA explicable}}{11}{figure.caption.68}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Los constituyentes de la psicología popular}}{12}{figure.caption.69}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Ciclo básico de un agente BDI en el cual de describe como un agente BDI observa su entorno (percepción), evalua sus planes y objetivos (deliberación), elige qué hacer, realiza esa intencion (ejecución), actualiza el entorno a causa de sus acciones y vuelve a empezar.}}{15}{figure.caption.74}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Ejemplo del uso hipotético de VEsNA}}{19}{figure.caption.88}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Esquema visual de la arquitectura del sistema BDI propuesto, con la descripción del flujo de las intenciones que ejecuta el agente asi como la comunicacion del gestor de agentes con los propios agentes.}}{24}{figure.caption.98}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes.}}{25}{figure.caption.100}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Esquema del ejemplo donde María ha tomado la decisión de disparar a Lucía para matarla, se definen las tareas que componen el plan de disparar.}}{26}{figure.caption.101}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}}{27}{figure.caption.102}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}}{27}{figure.caption.103}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}}{31}{figure.caption.110}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Esquema de los componentes que definen a un objeto agente genérico.}}{32}{figure.caption.115}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema de los componentes que definen a un objeto agente Lucía.}}{33}{figure.caption.116}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{34}{figure.caption.118}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{34}{figure.caption.120}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{36}{figure.caption.123}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{38}{figure.caption.125}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Esquema visual de la arquitectura del sistema BDI propuesto, con la descripción del flujo de las intenciones que ejecuta el agente asi como la comunicacion del gestor de agentes con los propios agentes.}}{22}{figure.caption.93}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes.}}{23}{figure.caption.95}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Esquema del ejemplo donde María ha tomado la decisión de disparar a Lucía para matarla, se definen las tareas que componen el plan de disparar.}}{24}{figure.caption.96}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}}{25}{figure.caption.97}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}}{25}{figure.caption.98}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}}{29}{figure.caption.105}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Esquema de los componentes que definen a un objeto agente genérico.}}{30}{figure.caption.110}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema de los componentes que definen a un objeto agente Lucía.}}{31}{figure.caption.111}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{32}{figure.caption.113}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{32}{figure.caption.115}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{34}{figure.caption.118}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{36}{figure.caption.120}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{44}{figure.caption.155}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{42}{figure.caption.150}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
