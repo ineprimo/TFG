@@ -17,26 +17,17 @@ Más tarde llegaron los árboles de comportamiento y el método del árbol de b�
 
 \begin{figure}[h!]
     \centering
-    \begin{minipage}{0.45\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Imagenes/Esquemas/estado_del_arte/fms.png}
-        \caption{Representacion de una FSM con un grafo en el cual se ven tres posibles estados: s0, s1 y s2. El grafo muestra como se comienza en el estado s0, si los valores binarios pasan a ser 1/0, se pasa del estado s0 al s1 mientras que si pasan a 0/0 se pasa al estado s2. Al estar en el estado s1, se puede o bien mantener si los valores pasan a ser 1/1 o puede ir al estado s2 si pasan a ser 1/0. Al estar en el estado s2, se puede mantener si los valores siguen en 0/0 o puede pasar al estado s1 si los valores pasan a ser 1/0.}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.45\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Imagenes/Esquemas/estado_del_arte/dt.png}
-        \caption{Representacion de un arbol de comportamiento genérico donde se van tomando decisiones seguún las decisiones anteriores. Se aprecia como hay decisiones (combatir, relajarse y disparar) que dan lugar a más posibilidades mientras que hay algunas (buscar, luchar, acercarse, fumar, patrullar, granada y arma) que terminan el flujo del árbol.}
-    \end{minipage}
+    \includegraphics[width= 0.5\linewidth]{Imagenes/Esquemas/estado_del_arte/fms.png}
+    \caption{Representacion de una FSM con un grafo en el cual se ven tres posibles estados: s0, s1 y s2. El grafo muestra como se comienza en el estado s0, si los valores binarios pasan a ser 1/0, se pasa del estado s0 al s1 mientras que si pasan a 0/0 se pasa al estado s2. Al estar en el estado s1, se puede o bien mantener si los valores pasan a ser 1/1 o puede ir al estado s2 si pasan a ser 1/0. Al estar en el estado s2, se puede mantener si los valores siguen en 0/0 o puede pasar al estado s1 si los valores pasan a ser 1/0.}
 \end{figure}
 
-\subsection{Caminos}
+\subsection{Caminos \textcolor{red}{SINTETIZAR!}}
 
 Otro problema importante en los videojuegos es la necesidad de encontrar caminos entre distintos puntos, el algoritmo más reconocido es A* (o A estrella), un algoritmo de búsqueda de grafos de tipo informado que siempre encuentra el camino de menor coste. Para ello utiliza una función de evaluación 
 \begin{equation}
     f(n) = g(n) + h'(n)
 \end{equation}
-donde $g(n)$ representa el coste del camino hasta llegar al nodo actual $n$ y $h'(n)$ representa la heurística de dicho nodo hasta el final.
+donde $g(n)$ representa el coste del camino hasta llegar al nodo actual $n$ y $h'(n)$ representa la heurística de dicho nodo hasta el final. \\
 
 \begin{figure}[h]
     \centering
@@ -50,72 +41,22 @@ Así un NPC de un videojuego podría encontrar el camino hasta su destino de for
 
 En general estos avances han permitido pasar de enemigos concretos simples como el Goomba en Super Mario Bros hasta comportamientos mucho más avanzados, posiblemente uno de los ejemplos de comportamiento más sonado en los últimos años es el Xenomorfo de Alien: Isolation, que usa un sistema de doble cerebro: un ``director`` y un ``actor`` (\cite{alien}). O incluso de forma mas social, dos grandes ejemplos de este caso pueden ser Spore o Red Dead Redemption 2, estos juegos intentan simular sociedades complejas a parte del jugador y no a pesar de este. En el caso del Red Dead Redemption 2 y la casi enfermiza obsesión de Rockstar por el realismo sus NPCs tienen rutinas diarias, relaciones entre ellos y recuerdan encuentros con el jugador.
 
-\begin{figure}[h!]
-    \centering
-    \begin{minipage}{0.45\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg}
-        \caption{NPCs haciendo cosas de NPCs}
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.45\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg}
-        \caption{Xenomorfo buscando al jugador}
-    \end{minipage}
-\end{figure}
-
 \section{La IA de comportamiento y motores de Videojuegos}
 
 Unreal Engine es un motor de videojuegos que facilita a los desarrolladores distintos sistemas para la creación de sus proyectos. Entre ellos, facilita sistemas de comportamiento inteligente para el desarrollo de NPCs o agentes autónomos inteligentes. La principal opcion que proponen los motores de videojuegos para la implementación de agentes inteligentes son los árboles de comportamiento o Behaviour Trees (\cite{UE5BehavourTrees}). En el mundo de los videojuegos, el modelo de árboles de comportamiento ha generado cada vez más atención gracias a su lógica orientada a agentes. En la industria podemos ver ejemplos de esto con juegos como Spore (\cite{Hecker2007BTHaloStyle}), Halo 2 (\cite{Isla2005Halo2}) o Halo 3 (\cite{Isla2008Halo3}). \\
 
 \subsection{Árboles de comportamiento}
 
-Estos árboles se definen por ser árboles dirigidos mediante nodos y aristas, donde dos nodos se unen mediante una arista en una dirección concreta siendo el nodo del que parte la arista el nodo padre y el nodo que recibe la arista el nodo hijo. Cuando un nodo no tiene hijo se le denomina una hoja mientas que el nodo sin padre se le denomina raiz.
-
-Existen varios tipos de nodos, dependiendo de las aristas que contenga, definidos en la siguiente tabla: \\
-
-\begin{table}[h]
-\centering
-\resizebox{\textwidth}{!}
-{
-    \begin{tabular}{|c|c|c|c|}\hline
-         Tipo de nodo&  Éxito&  Fracaso& Ejecutándose\\\hline
-         Selector&  si un hijo tiene éxito&  si todos los hijos fallan& si un hijo sigue\\\hline
-         Secuencia&  si todos los hijos tienen éxito&  si un hijo falla& si un hijo se esta sigue\\\hline
-         Paralelo&  si N hijos tienen éxito&  si M - N hijos fallan& si todos los hijos estan ejecutándos\\\hline
-         Decordador&  depende&  depende& depende\\ \hline
-    \end{tabular}
-}
-    \caption{Tipos de nodos si no son hojas}
-    \label{tab:BTnodosNoHojas}
-\end{table}
-
-En caso de que los nodos sean hojas, existen dos tipos diferentes a los que pueden pertenecer: \\
-
-\begin{table}[h]
-\centering
-\resizebox{\textwidth}{!}
-{
-    \begin{tabular}{|c|c|c|c|}\hline
-         Tipo de nodo&  Éxito&  Fracaso& Ejecutándose\\\hline
-         Acción&  cuando acabe&  cuando sea imposible& mientras se ejecuta\\\hline
-         Condición&  si True&  si False& nunca\\ \hline
-    \end{tabular}
-}
-    \caption{Tipos de nodos si son hojas}
-    \label{tab:BTnodosHojas}
-\end{table}
+Estos árboles se definen por ser árboles dirigidos mediante nodos y aristas, donde dos nodos se unen mediante una arista en una dirección concreta siendo el nodo del que parte la arista el nodo padre y el nodo que recibe la arista el nodo hijo. Cuando un nodo no tiene hijo se le denomina una hoja mientas que el nodo sin padre se le denomina raiz. \\
 
 Una de las ventajas de usar árboles de comportamiento frente a otras opciones es la estructura arbórea que facilita la decifinición de cada estado, haciendo los BT modulares. Es sencillo ampilar el árbol mediante nuevos subárboles con conextiones simples entre nodos, prescindiendo de la prueba constante de las distintas transiciones ya que se puede ir probando poco a poco. Los dos nodos más usados son el selector y el secuenciador, que representan los operadores OR y AND respectivamente (\cite{ogren2012BT}). \\
 
 \begin{figure}[h]
     \centering
     \resizebox{\textwidth}{!}{
-        \includegraphics[width=0.5\linewidth]{Imagenes/Fuentes/btejemplo.png}
+        \includegraphics[width=0.45\linewidth]{Imagenes/Esquemas/estado_del_arte/dt.png}
     }
-    \caption{Un árbol de decision con selector, secuenciador, condición y acción definido en}
-    \label{fig:placeholder}
+    \caption{Representacion de un arbol de comportamiento genérico donde se van tomando decisiones seguún las decisiones anteriores. Se aprecia como hay decisiones (combatir, relajarse y disparar) que dan lugar a más posibilidades mientras que hay algunas (buscar, luchar, acercarse, fumar, patrullar, granada y arma) que terminan el flujo del árbol.n}
 \end{figure}
 
 Dentro de UE5, Behavoir Tree es un asset que ejecuta las ramas del arbol que a su vez contienen la lógica. Para determinar qué ramas ejecutar, el asset utiliza el concepto de blackboard o pizarra a  modo de cerebero del árbol de decisiones. \\
@@ -123,7 +64,7 @@ Dentro de UE5, Behavoir Tree es un asset que ejecuta las ramas del arbol que a s
 La pizarra contiene diversas claves definidas por el usuario que el árbol de decisión usará para tomar las decisiones pertinentes. Esta pizarra guardará información sobre el mundo. Por ejemplo, la pizarra podria tener una variable booleana que describa si ha ocurrido X evento, si la variable se encuentra en True, un nodo selector podria llevar la ejecución por una rama concreta mientras que si no ha ocurrido el evento y el booleano se encuentra en False llevaría a otra.
 
 
-\subsection{Utility AI}
+\subsection{Utility AI \textcolor{red}{SINTETIZAR!}}
 
 Utility AI es un sistema de toma de decisiones para agente inteligentes y autónomos en sistemas. Este sistema intenta encontrar la mejor decisión posible en la situación actual según un modelo de puntuación nomalizada del 0 al 1 donde elige la opción con mayor puntuación. 
 La puntuación se calcula según la utilidad que tiene la opción en la situación en la que se encuentre, de ahí el nombre \emph{Utility AI}: \\
@@ -190,7 +131,7 @@ La \textbf{aleatorización de decisiones} no implica que la toma de estas no sea
 
 En Unreal Engine no exite una implementación o extensión oficial del sistema de Utility AI como con los árboles de comportamiento. Si un usuario desea hacer uso de este modelo de toma de decisiones debe o bien encontrar una extensión en la tienda de assets de Unreal FAB o implementar uno él mismo.
 
-\section{GOAP}
+\section{GOAP \textcolor{red}{rehacer esquema!}}
 
 GOAP o Goal-Oriented Action Planning es una estrategia de inteligencia artificial que se centra en tomar decisiones para llegar a un cierto objetivo en vez de reaccionar según el entorno. Un sistema basado en GOAP define tres pilares básicos:
 
@@ -226,9 +167,8 @@ Para esto podemos tomar nota de las ciencias sociales (\cite{ai_social_sciences}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/Fuentes/ineraccionhumanomaquina.jpg}
+    \includegraphics[width=0.5\linewidth]{Imagenes/Esquemas/estado_del_arte/ia_explicable.png}
     \caption{El alcance de la IA explicable}
-    \label{fig:placeholder}
 \end{figure}
 
 La psicología popular, o \textit{folk-psychology} en inglés, es el nombre tradicionalmente usado para referirise a nuestra manera de comprender acciones intencionales en nuestro dia a dia. Este ámbito también es referido en la literatura filosófica como la psicologia del sentido común, psicologiía ingenua o psicología del \textit{Homo sapiens} entre otros. Uno de sus muchos otros nombres es la psicología de creencias y deseos, \textit{belief-desire psychology} en inglés.\\
@@ -239,7 +179,7 @@ Por otro lado, el concepto popular de intencionalidad se basa en las precondicio
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/Fuentes/folkpsychology1.png}
+    \includegraphics[width=0.5\linewidth]{Imagenes/Esquemas/estado_del_arte/psicologia_popular.png}
     \caption{Los constituyentes de la psicología popular}
 \end{figure}
 
@@ -287,15 +227,15 @@ Finalmente, el ciclo principal de un agente con el modelo BDI se veria como en l
 \begin{figure}[h]
     \centering
     \resizebox{\textwidth}{!}{
-    \includegraphics[width=0.5\linewidth]{Imagenes/Fuentes/bdi basic reasoning pipeline.png}
+    \includegraphics[width=0.5\linewidth]{Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png}
     }
-    \caption{Ciclo básico de un agente BDI}
+    \caption{Ciclo básico de un agente BDI en el cual de describe como un agente BDI observa su entorno (percepción), evalua sus planes y objetivos (deliberación), elige qué hacer, realiza esa intencion (ejecución), actualiza el entorno a causa de sus acciones y vuelve a empezar.}
     \label{fig:placeholder}
 \end{figure}
 
 Asi como el Utility AI o el GOAP, el modelo BDI no tiene una implementación directa en el motor de Unreal Engine y depende de que los desarrolladores interesados hagan su propia implementación de este para poder ser usado en este contexto.
 
-\section{Modelos extensos de lenguaje (LLMs)}
+\section{Modelos extensos de lenguaje (LLMs) \textcolor{red}{Jimbo trbaja!}}
 Con modelos extensos de lenguaje nos referimos a modelos de lenguaje de aprendizaje profundo que tienen una red neuronal de miles de millones de parametros y que son entrenados con grandes cantidades de texto mediante aprendizaje autosupervisado o semisupervisado. Este entrenamiento se realiza mediante preentrenamiento generativo, dado un texto el modelo predice los siguientes tokens (\cite{inproceedings}). \\
 
 En última instancia lo que hace un modelo de lenguaje es predecir cuál es la siguiente palabra más probable. Esto se realiza por medio de información estadística asociada con un vocabulario específico, que tiene el objetivo de predecir las palabras con más probabilidades de ser utilizadas de entre su vocabulario. El LLM genera un vector $v$ de $X$ entradas donde $X$ es el vocabulario. Este vector se pasa por una función exponencial normalizada que genera otro vector cuyas entradas suman 1, por lo que podemos interpretarlo como una distribución de probabilidad sobre su vocabulario.
