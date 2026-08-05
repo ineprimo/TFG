@@ -627,13 +627,6 @@ INPUT .\Imagenes\Esquemas\estado_del_arte\ciclo_bdi.png
 INPUT .\Imagenes\Esquemas\estado_del_arte\ciclo_bdi.png
 INPUT .\Imagenes\Esquemas\estado_del_arte\ciclo_bdi.png
 INPUT .\Imagenes\Esquemas\estado_del_arte\ciclo_bdi.png
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
-INPUT .\Imagenes\Fuentes\vesnaexample.jpg
 INPUT .\Capitulos\BDI.tex
 INPUT .\Capitulos\BDI.tex
 OUTPUT Capitulos\BDI.aux
@@ -724,7 +717,6 @@ INPUT .\Imagenes\Esquemas\flujo_tareas.png
 INPUT .\Imagenes\Esquemas\flujo_tareas.png
 INPUT .\Imagenes\Esquemas\flujo_tareas.png
 INPUT .\Imagenes\Esquemas\flujo_tareas.png
-INPUT C:\Users\Ines\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecbi1200.tfm
 INPUT .\Capitulos\LLMs.tex
 INPUT .\Capitulos\LLMs.tex
 OUTPUT Capitulos\LLMs.aux
@@ -876,8 +868,6 @@ INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\tcrm1095.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1095.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1095.pk
-INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbi1200.pk
-INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbi1200.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1200.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1200.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1200.pk

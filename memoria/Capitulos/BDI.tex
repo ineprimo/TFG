@@ -268,13 +268,3 @@ Asimismo, el gestor de agentes contiene una cola del tipo \textit{FBDI\_UpdateEv
 Finalmente, se incluyen [...]
 \textcolor{red}{TODO JIMBO}
 
-
-\subsection{Flujo para la creación de nuevas intenciones}
-
-El proceso recomendado para agregar nuevas intenciones[Esta superficial, desarrollar y especirficar cosas]:
-\begin{enumerate}
-    \item \textbf{Creación del Intention en UE5}:  Crear un Objeto de tipo \textit{\textbf{Intention\textit{}}} en \textit{Content Browser} de UE5, asi como el objeto \textit{\textbf{Plan}} correspondiente formado por los objetos \textbf{\textit{Task}} que sean necesarios
-    \item \textbf{Adición en la base de datos}: En la clase BDI\_Definitions.h, añadir el identificador de la nueva intención en el enum \textit{IntentionType}, se recomienda añadirlo al final del todo para no modificar las intenciones ya definidas.
-    \item \textbf{Adición a la simulación}: Entrar en el objeto Manager (BDI\_Manager) y añadir en el índice correspondiente el objeto previamente creado en el array \textit{Intentions}.
-    \item \textbf{Reglas (opcional)}: El usuario podrá definir sus propias reglas si asi lo desea.
-\end{enumerate}
