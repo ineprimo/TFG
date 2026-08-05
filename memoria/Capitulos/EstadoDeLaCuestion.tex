@@ -9,28 +9,25 @@ La inteligencia artificial en videojuegos se refiere a la capacidad de crear com
 
 \subsection{Máquinas de Estado Finitas y Monte Carlo}
 
-Uno de los primeros algoritmos formales para desarrollar IA fueron las Máquinas de Estados Finitas (o FSM de sus siglas en inglés) que permitían cambiar la acción del NPC según el estado, que cambia dependiendo de la entrada (Si pasa A entonces ocurre B).
+Uno de los primeros algoritmos formales para desarrollar IA fueron las Máquinas de Estados Finitas (o FSM de sus siglas en inglés) que permitían cambiar la acción del NPC según el estado, que cambia dependiendo de la entrada (Si pasa A entonces ocurre B). \\
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/arduino-maquina-estados-finitos.png}
-    \caption{Representacion de una FSM con un grafo.}
-\end{figure}
-
-Pero como su propio nombre indica este método se ve frenado por el número finito de estados, haciendo que el jugador pueda verlo todo y cansarse. Aún así gracias a las FSM se lograron inteligencias avanzadas para la época como en el Pac-Man (que cada fantasma tenía un comportamiento distinto). 
-
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/200518114838-05-pac-man-40.jpg}
-    \caption{Videojuego Pac-Man.}
-\end{figure}
+Pero como su propio nombre indica este método se ve frenado por el número finito de estados, haciendo que el jugador pueda verlo todo y cansarse. Aún así gracias a las FSM se lograron inteligencias avanzadas para la época como en el Pac-Man (que cada fantasma tenía un comportamiento distinto). \\
 
 Más tarde llegaron los árboles de comportamiento y el método del árbol de búsqueda de Monte Carlo (en inglés MCTS), este último permite conseguir que la IA compruebe escenarios futuros y elija la mejor opción (\cite{6145622}). Esto fue un gran paso sobre las FSM y se ve sobretodo en juegos de estrategia como el Civilization.
 
-\begin{figure}[h]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.5\linewidth]{Imagenes/arbol.jpeg}
-    \caption{Representacion de un arbol de comportamiento genérico.}
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Imagenes/Esquemas/estado_del_arte/fms.png}
+        \caption{Representacion de una FSM con un grafo en el cual se ven tres posibles estados: s0, s1 y s2. El grafo muestra como se comienza en el estado s0, si los valores binarios pasan a ser 1/0, se pasa del estado s0 al s1 mientras que si pasan a 0/0 se pasa al estado s2. Al estar en el estado s1, se puede o bien mantener si los valores pasan a ser 1/1 o puede ir al estado s2 si pasan a ser 1/0. Al estar en el estado s2, se puede mantener si los valores siguen en 0/0 o puede pasar al estado s1 si los valores pasan a ser 1/0.}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Imagenes/Esquemas/estado_del_arte/dt.png}
+        \caption{Representacion de un arbol de comportamiento genérico donde se van tomando decisiones seguún las decisiones anteriores. Se aprecia como hay decisiones (combatir, relajarse y disparar) que dan lugar a más posibilidades mientras que hay algunas (buscar, luchar, acercarse, fumar, patrullar, granada y arma) que terminan el flujo del árbol.}
+    \end{minipage}
 \end{figure}
 
 \subsection{Caminos}
@@ -45,7 +42,6 @@ donde $g(n)$ representa el coste del camino hasta llegar al nodo actual $n$ y $h
     \centering
     \includegraphics[width=0.5\linewidth]{Imagenes/VERT_Pathfinding_A_Star.png}
     \caption{A estrella busca el camino mas corto en una cuadrícula.}
-    \label{fig:placeholder}
 \end{figure}
 
 Así un NPC de un videojuego podría encontrar el camino hasta su destino de forma automática dividiendo el mundo en distintos nodos. Hoy en día la búsqueda de caminos es trivial y motores como Unity (\cite{navmesh}) y Unreal Engine (\cite{unrealNav}) ya vienen con componentes capaces de realizar estos cálculos. Pero se pueden usar como componentes para desarrollar sistema mas complejos de IA.

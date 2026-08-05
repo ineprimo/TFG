@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.26)  28 JUL 2026 21:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.26)  5 AUG 2026 17:52
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -774,8 +774,25 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'spanish'.
+ (main.aux (Cascaras/cover.aux)
+LaTeX Info: Redefining \. on input line 13.
+LaTeX Info: Redefining \% on input line 13.
+Package babel Info: 'spanish' activates 'spanish' shorthands.
+(babel)             Reported on input line 13.
+ (Cascaras/cleon.aux) (Cascaras/dedicatoria.aux) (Cascaras/agradecimientos.aux) (Cascaras/resumen.aux) (Cascaras/abstract.aux) (TeXiS/TeXiS_toc.aux)
+LaTeX Info: Redefining \. on input line 21.
+LaTeX Info: Redefining \% on input line 21.
+ (Capitulos/Introduccion.aux) (Capitulos/EstadoDeLaCuestion.aux
 
-No file main.aux.
+LaTeX Warning: Label `fig:placeholder' multiply defined.
+
+
+LaTeX Warning: Label `fig:placeholder' multiply defined.
+
+) (Capitulos/BDI.aux) (Capitulos/LLMs.aux) (Capitulos/Pruebas.aux) (Capitulos/ConclusionesTrabajoFuturo.aux) (Capitulos/Introduction.aux) (Capitulos/ConclusionsFutureWork.aux) (Capitulos/ContribucionesPersonales.aux)
+LaTeX Info: Redefining \. on input line 32.
+LaTeX Info: Redefining \% on input line 32.
+ (Cascaras/bibliografia.aux) (Apendices/appendixA.aux) (Apendices/appendixB.aux) (Cascaras/fin.aux))
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 61.
@@ -798,9 +815,8 @@ LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 61.
 LaTeX Font Info:    ... okay on input line 61.
 LaTeX Info: Redefining \. on input line 61.
 LaTeX Info: Redefining \% on input line 61.
-Package babel Info: 'spanish' activates 'spanish' shorthands.
-(babel)             Reported on input line 61.
 Package hyperref Info: Link coloring OFF on input line 61.
+ (main.out) (main.out)
 \@outlinefile=\write6
 \openout6 = `main.out'.
 
@@ -809,7 +825,7 @@ Package caption Info: subfig package v1.3 is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: End \AtBeginDocument code.
 \c@lstlisting=\count377
-(C:\Users\Ines\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+ (C:\Users\Ines\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count378
 \scratchdimen=\dimen329
@@ -886,7 +902,7 @@ Package babel Info: Main language set to 'spanish'.
 \evensidemarginOriginal=\skip92
 \oddsidemarginOriginal=\skip93
 \longTitulo=\skip94
-<Imagenes/Bitmap/escudoUCMcolor.png, id=6, 600.3228pt x 678.3744pt>
+<Imagenes/Bitmap/escudoUCMcolor.png, id=326, 600.3228pt x 678.3744pt>
 File: Imagenes/Bitmap/escudoUCMcolor.png Graphic file (type png)
 <use Imagenes/Bitmap/escudoUCMcolor.png>
 Package pdftex.def Info: Imagenes/Bitmap/escudoUCMcolor.png  used on input line 187.
@@ -953,26 +969,49 @@ LaTeX Info: Redefining \% on input line 82.
 
 
 
-]
-No file main.toc.
+] (main.toc
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+LaTeX Info: Redefining \. on input line 3.
+LaTeX Info: Redefining \% on input line 3.
+ [15] [16]
+LaTeX Info: Redefining \. on input line 80.
+LaTeX Info: Redefining \% on input line 80.
+)
 \tf@toc=\write7
 \openout7 = `main.toc'.
 
-[15] [16
+ [17] [18
 
-]
-No file main.lof.
+] (main.lof
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+LaTeX Info: Redefining \. on input line 3.
+LaTeX Info: Redefining \% on input line 3.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [19]
+LaTeX Info: Redefining \. on input line 36.
+LaTeX Info: Redefining \% on input line 36.
+)
 \tf@lof=\write8
 \openout8 = `main.lof'.
 
-[17] [18
-
-]
-No file main.lot.
+ [20] (main.lot
+LaTeX Info: Redefining \. on input line 1.
+LaTeX Info: Redefining \% on input line 1.
+LaTeX Info: Redefining \. on input line 3.
+LaTeX Info: Redefining \% on input line 3.
+LaTeX Info: Redefining \. on input line 13.
+LaTeX Info: Redefining \% on input line 13.
+)
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
-[19]) [20
+ [21
+
+]) [22
 
 
 
@@ -1064,86 +1103,74 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 
  (Capitulos/EstadoDeLaCuestion.tex
 Cap\'itulo 2.
-<Imagenes/arduino-maquina-estados-finitos.png, id=177, 301.125pt x 256.96pt>
-File: Imagenes/arduino-maquina-estados-finitos.png Graphic file (type png)
-<use Imagenes/arduino-maquina-estados-finitos.png>
-Package pdftex.def Info: Imagenes/arduino-maquina-estados-finitos.png  used on input line 16.
-(pdftex.def)             Requested size: 213.39568pt x 182.10567pt.
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
 
-<Imagenes/200518114838-05-pac-man-40.jpg, id=178, 1114.1625pt x 1487.5575pt>
-File: Imagenes/200518114838-05-pac-man-40.jpg Graphic file (type jpg)
-<use Imagenes/200518114838-05-pac-man-40.jpg>
-Package pdftex.def Info: Imagenes/200518114838-05-pac-man-40.jpg  used on input line 24.
-(pdftex.def)             Requested size: 213.39568pt x 284.90869pt.
+ []
 
-Package natbib Warning: Citation `6145622' on page 5 undefined on input line 28.
 
-<Imagenes/arbol.jpeg, id=179, 475.7775pt x 337.26pt>
-File: Imagenes/arbol.jpeg Graphic file (type jpg)
-<use Imagenes/arbol.jpeg>
-Package pdftex.def Info: Imagenes/arbol.jpeg  used on input line 32.
-(pdftex.def)             Requested size: 213.39568pt x 151.26642pt.
+Underfull \hbox (badness 10000) in paragraph at lines 14--15
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+ []
 
-[5
+<Imagenes/Esquemas/estado_del_arte/fms.png, id=656, 889.07156pt x 586.44093pt>
+File: Imagenes/Esquemas/estado_del_arte/fms.png Graphic file (type png)
+<use Imagenes/Esquemas/estado_del_arte/fms.png>
+Package pdftex.def Info: Imagenes/Esquemas/estado_del_arte/fms.png  used on input line 22.
+(pdftex.def)             Requested size: 192.0548pt x 126.68187pt.
+<Imagenes/Esquemas/estado_del_arte/dt.png, id=657, 1474.75969pt x 1303.87125pt>
+File: Imagenes/Esquemas/estado_del_arte/dt.png Graphic file (type png)
+<use Imagenes/Esquemas/estado_del_arte/dt.png>
+Package pdftex.def Info: Imagenes/Esquemas/estado_del_arte/dt.png  used on input line 28.
+(pdftex.def)             Requested size: 192.0548pt x 169.78775pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5
 
 
 
 
 ]
-<Imagenes/VERT_Pathfinding_A_Star.png, id=189, 431.6125pt x 311.1625pt>
+<Imagenes/VERT_Pathfinding_A_Star.png, id=663, 431.6125pt x 311.1625pt>
 File: Imagenes/VERT_Pathfinding_A_Star.png Graphic file (type png)
 <use Imagenes/VERT_Pathfinding_A_Star.png>
-Package pdftex.def Info: Imagenes/VERT_Pathfinding_A_Star.png  used on input line 46.
+Package pdftex.def Info: Imagenes/VERT_Pathfinding_A_Star.png  used on input line 43.
 (pdftex.def)             Requested size: 213.39568pt x 153.84311pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
+LaTeX Info: Redefining \. on input line 52.
+LaTeX Info: Redefining \% on input line 52.
 
-Package natbib Warning: Citation `navmesh' on page 6 undefined on input line 51.
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-
-Package natbib Warning: Citation `unrealNav' on page 6 undefined on input line 51.
-
-
-Package natbib Warning: Citation `alien' on page 6 undefined on input line 55.
-
-<Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg, id=190, 4015.0pt x 2007.5pt>
+[6 <./Imagenes/Esquemas/estado_del_arte/fms.png (PNG copy)> <./Imagenes/Esquemas/estado_del_arte/dt.png (PNG copy)>]
+<Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg, id=680, 4015.0pt x 2007.5pt>
 File: Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg Graphic file (type jpg)
 <use Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg>
-Package pdftex.def Info: Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg  used on input line 61.
+Package pdftex.def Info: Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg  used on input line 57.
 (pdftex.def)             Requested size: 192.0548pt x 96.0005pt.
-<Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg, id=191, 2379.89125pt x 1426.32875pt>
+<Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg, id=681, 2379.89125pt x 1426.32875pt>
 File: Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg Graphic file (type jpg)
 <use Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg>
-Package pdftex.def Info: Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg  used on input line 67.
+Package pdftex.def Info: Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg  used on input line 63.
 (pdftex.def)             Requested size: 192.0548pt x 115.08801pt.
 
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-
-Package natbib Warning: Citation `UE5BehavourTrees' on page 6 undefined on input line 74.
-
-
-Package natbib Warning: Citation `Hecker2007BTHaloStyle' on page 6 undefined on input line 74.
-
-
-Package natbib Warning: Citation `Isla2005Halo2' on page 6 undefined on input line 74.
-
-
-Package natbib Warning: Citation `Isla2008Halo3' on page 6 undefined on input line 74.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 74--75
+Underfull \hbox (badness 10000) in paragraph at lines 70--71
 
  []
 
-LaTeX Info: Redefining \. on input line 75.
-LaTeX Info: Redefining \% on input line 75.
+LaTeX Info: Redefining \. on input line 71.
+LaTeX Info: Redefining \% on input line 71.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1151,51 +1178,31 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[6 <./Imagenes/arduino-maquina-estados-finitos.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 80--81
+[7 <./Imagenes/VERT_Pathfinding_A_Star.png> <./Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg> <./Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg>]
+Underfull \hbox (badness 10000) in paragraph at lines 76--77
 
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 98--99
+Underfull \hbox (badness 10000) in paragraph at lines 94--95
 
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-
-Package natbib Warning: Citation `ogren2012BT' on page 7 undefined on input line 114.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 114--115
+Underfull \hbox (badness 10000) in paragraph at lines 110--111
 
  []
 
-LaTeX Info: Redefining \. on input line 115.
-LaTeX Info: Redefining \% on input line 115.
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
-
-[7 <./Imagenes/200518114838-05-pac-man-40.jpg>]
-<Imagenes/Fuentes/btejemplo.png, id=210, 306.39468pt x 152.82094pt>
+<Imagenes/Fuentes/btejemplo.png, id=699, 306.39468pt x 152.82094pt>
 File: Imagenes/Fuentes/btejemplo.png Graphic file (type png)
 <use Imagenes/Fuentes/btejemplo.png>
-Package pdftex.def Info: Imagenes/Fuentes/btejemplo.png  used on input line 120.
+Package pdftex.def Info: Imagenes/Fuentes/btejemplo.png  used on input line 116.
 (pdftex.def)             Requested size: 213.39568pt x 106.43524pt.
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 125--126
+Underfull \hbox (badness 10000) in paragraph at lines 121--122
 
  []
 
@@ -1208,8 +1215,18 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[8 <./Imagenes/arbol.jpeg> <./Imagenes/VERT_Pathfinding_A_Star.png> <./Imagenes/18VoEMMSyKWL5sHDPad7akUu7xqyCu9T.jpg> <./Imagenes/alien-isolation-pc-mac-game-steam-wallpaper-5.jpg>]
-Underfull \hbox (badness 10000) in paragraph at lines 132--134
+[8]
+Underfull \hbox (badness 10000) in paragraph at lines 128--130
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 131--132
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 133--134
 
  []
 
@@ -1218,21 +1235,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 135--136
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 137--138
-
- []
-
-
-Package natbib Warning: Citation `mcCollum2023utilityAI' on page 9 undefined on input line 139.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 139--140
-
- []
-
-LaTeX Info: Redefining \. on input line 140.
-LaTeX Info: Redefining \% on input line 140.
+LaTeX Info: Redefining \. on input line 136.
+LaTeX Info: Redefining \% on input line 136.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1240,22 +1244,23 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[9]
-
-Package natbib Warning: Citation `mark2010imporvingUtilityAI' on page 10 undefined on input line 141.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 141--142
+[9 <./Imagenes/Fuentes/btejemplo.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 137--138
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 147--148
+Underfull \hbox (badness 10000) in paragraph at lines 143--144
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--154
+Underfull \hbox (badness 10000) in paragraph at lines 149--150
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 157--158
 
  []
 
@@ -1263,20 +1268,16 @@ Underfull \hbox (badness 10000) in paragraph at lines 153--154
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 161--162
+Underfull \hbox (badness 10000) in paragraph at lines 181--182
 
  []
 
-LaTeX Info: Redefining \. on input line 183.
-LaTeX Info: Redefining \% on input line 183.
 
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
+Underfull \hbox (badness 10000) in paragraph at lines 183--184
 
-[10 <./Imagenes/Fuentes/btejemplo.png>]
+ []
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 185--186
 
  []
@@ -1291,18 +1292,37 @@ Underfull \hbox (badness 10000) in paragraph at lines 189--190
 
  []
 
+LaTeX Info: Redefining \. on input line 190.
+LaTeX Info: Redefining \% on input line 190.
 
-Underfull \hbox (badness 10000) in paragraph at lines 191--192
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
+
+[10]
+<Imagenes/Fuentes/GOAPexample.png, id=730, 651.93562pt x 447.17062pt>
+File: Imagenes/Fuentes/GOAPexample.png Graphic file (type png)
+<use Imagenes/Fuentes/GOAPexample.png>
+Package pdftex.def Info: Imagenes/Fuentes/GOAPexample.png  used on input line 205.
+(pdftex.def)             Requested size: 320.0935pt x 219.55902pt.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 209--210
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 193--194
+Underfull \hbox (badness 10000) in paragraph at lines 211--212
 
  []
 
-LaTeX Info: Redefining \. on input line 197.
-LaTeX Info: Redefining \% on input line 197.
+LaTeX Info: Redefining \. on input line 212.
+LaTeX Info: Redefining \% on input line 212.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1311,26 +1331,14 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [11]
-<Imagenes/Fuentes/GOAPexample.png, id=244, 651.93562pt x 447.17062pt>
-File: Imagenes/Fuentes/GOAPexample.png Graphic file (type png)
-<use Imagenes/Fuentes/GOAPexample.png>
-Package pdftex.def Info: Imagenes/Fuentes/GOAPexample.png  used on input line 209.
-(pdftex.def)             Requested size: 320.0935pt x 219.55902pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--214
+Underfull \hbox (badness 10000) in paragraph at lines 217--218
 
  []
 
 
-Package natbib Warning: Citation `tiilikainen2025GOAP' on page 12 undefined on input line 215.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 215--216
+Underfull \hbox (badness 10000) in paragraph at lines 219--220
 
  []
-
-
-Package natbib Warning: Citation `bmresourcebound' on page 12 undefined on input line 221.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 221--222
@@ -1347,10 +1355,6 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [12 <./Imagenes/Fuentes/GOAPexample.png>]
-
-Package natbib Warning: Citation `robotTrust' on page 13 undefined on input line 223.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 223--224
 
  []
@@ -1360,77 +1364,42 @@ Underfull \hbox (badness 10000) in paragraph at lines 225--226
 
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 227--228
-
- []
-
-
-Package natbib Warning: Citation `ai_social_sciences' on page 13 undefined on input line 229.
-
-
-Package natbib Warning: Citation `kahneman2011thinking' on page 13 undefined on input line 229.
-
-
-Package natbib Warning: Citation `hilton1990conversational' on page 13 undefined on input line 229.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 229--230
-
- []
-
-<Imagenes/Fuentes/ineraccionhumanomaquina.jpg, id=254, 203.37929pt x 194.42549pt>
+<Imagenes/Fuentes/ineraccionhumanomaquina.jpg, id=756, 203.37929pt x 194.42549pt>
 File: Imagenes/Fuentes/ineraccionhumanomaquina.jpg Graphic file (type jpg)
 <use Imagenes/Fuentes/ineraccionhumanomaquina.jpg>
-Package pdftex.def Info: Imagenes/Fuentes/ineraccionhumanomaquina.jpg  used on input line 233.
+Package pdftex.def Info: Imagenes/Fuentes/ineraccionhumanomaquina.jpg  used on input line 229.
 (pdftex.def)             Requested size: 213.39568pt x 204.00444pt.
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+Underfull \hbox (badness 10000) in paragraph at lines 234--235
+
+ []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 236--237
+
+ []
+
+LaTeX Info: Redefining \. on input line 237.
+LaTeX Info: Redefining \% on input line 237.
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
+
+[13 <./Imagenes/Fuentes/ineraccionhumanomaquina.jpg>]
 Underfull \hbox (badness 10000) in paragraph at lines 238--239
 
  []
 
-LaTeX Info: Redefining \. on input line 239.
-LaTeX Info: Redefining \% on input line 239.
-
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
-
-[13]
-
-Package natbib Warning: Citation `folk_psycology_jordi' on page 14 undefined on input line 240.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 240--241
-
- []
-
-
-Package natbib Warning: Citation `folkpsychologicalinterpretation' on page 14 undefined on input line 242.
-
-
-Package natbib Warning: Citation `malle1997folk' on page 14 undefined on input line 242.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 242--243
-
- []
-
-<Imagenes/Fuentes/folkpsychology1.png, id=259, 540.51938pt x 301.8778pt>
+<Imagenes/Fuentes/folkpsychology1.png, id=770, 540.51938pt x 301.8778pt>
 File: Imagenes/Fuentes/folkpsychology1.png Graphic file (type png)
 <use Imagenes/Fuentes/folkpsychology1.png>
-Package pdftex.def Info: Imagenes/Fuentes/folkpsychology1.png  used on input line 246.
+Package pdftex.def Info: Imagenes/Fuentes/folkpsychology1.png  used on input line 242.
 (pdftex.def)             Requested size: 213.39568pt x 119.17824pt.
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-LaTeX Info: Redefining \. on input line 254.
-LaTeX Info: Redefining \% on input line 254.
+LaTeX Info: Redefining \. on input line 251.
+LaTeX Info: Redefining \% on input line 251.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1438,9 +1407,15 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[14 <./Imagenes/Fuentes/ineraccionhumanomaquina.jpg>]
+[14 <./Imagenes/Fuentes/folkpsychology1.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 256--257
 
-Package natbib Warning: Citation `le2013new' on page 15 undefined on input line 256.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 258--259
+
+ []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 260--261
@@ -1453,15 +1428,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 262--263
  []
 
 
-Package natbib Warning: Citation `bmresourcebound' on page 15 undefined on input line 264.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 264--265
+Underfull \hbox (badness 10000) in paragraph at lines 269--270
 
  []
 
-LaTeX Info: Redefining \. on input line 265.
-LaTeX Info: Redefining \% on input line 265.
+
+Underfull \hbox (badness 10000) in paragraph at lines 271--272
+
+ []
+
+LaTeX Info: Redefining \. on input line 272.
+LaTeX Info: Redefining \% on input line 272.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1469,16 +1446,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[15 <./Imagenes/Fuentes/folkpsychology1.png>]
-
-Package natbib Warning: Citation `le2013new' on page 16 undefined on input line 266.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 266--267
-
- []
-
-
+[15]
 Underfull \hbox (badness 10000) in paragraph at lines 273--274
 
  []
@@ -1489,30 +1457,34 @@ Underfull \hbox (badness 10000) in paragraph at lines 275--276
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--278
+Underfull \hbox (badness 10000) in paragraph at lines 277--279
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 279--280
+Underfull \hbox (badness 10000) in paragraph at lines 280--281
 
  []
 
 
-Package natbib Warning: Citation `mascardi2005bdilanguages' on page 16 undefined on input line 281.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 281--283
+Underfull \hbox (badness 10000) in paragraph at lines 282--284
 
  []
 
+<Imagenes/Fuentes/bdi basic reasoning pipeline.png, id=799, 578.91281pt x 240.9pt>
+File: Imagenes/Fuentes/bdi basic reasoning pipeline.png Graphic file (type png)
+<use Imagenes/Fuentes/bdi basic reasoning pipeline.png>
+Package pdftex.def Info: Imagenes/Fuentes/bdi basic reasoning pipeline.png  used on input line 291.
+(pdftex.def)             Requested size: 213.39568pt x 88.79709pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 284--285
+LaTeX Warning: `h' float specifier changed to `ht'.
 
- []
 
-LaTeX Info: Redefining \. on input line 285.
-LaTeX Info: Redefining \% on input line 285.
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 297.
+LaTeX Info: Redefining \% on input line 297.
+
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1521,29 +1493,21 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [16]
-
-Package natbib Warning: Citation `rao1996agentspeak' on page 17 undefined on input line 286.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 286--288
+Underfull \hbox (badness 10000) in paragraph at lines 299--300
 
  []
 
-<Imagenes/Fuentes/bdi basic reasoning pipeline.png, id=279, 578.91281pt x 240.9pt>
-File: Imagenes/Fuentes/bdi basic reasoning pipeline.png Graphic file (type png)
-<use Imagenes/Fuentes/bdi basic reasoning pipeline.png>
-Package pdftex.def Info: Imagenes/Fuentes/bdi basic reasoning pipeline.png  used on input line 295.
-(pdftex.def)             Requested size: 213.39568pt x 88.79709pt.
 
-Package natbib Warning: Citation `inproceedings' on page 17 undefined on input line 303.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 303--304
+Underfull \hbox (badness 10000) in paragraph at lines 307--308
 
  []
 
-LaTeX Info: Redefining \. on input line 306.
-LaTeX Info: Redefining \% on input line 306.
+
+Underfull \vbox (badness 2302) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 308.
+LaTeX Info: Redefining \% on input line 308.
+
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1552,15 +1516,14 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [17 <./Imagenes/Fuentes/bdi basic reasoning pipeline.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 311--312
+Underfull \hbox (badness 10000) in paragraph at lines 309--310
 
  []
 
 
-Package natbib Warning: Citation `7410368' on page 18 undefined on input line 313.
+Underfull \hbox (badness 10000) in paragraph at lines 311--312
 
-
-Package natbib Warning: Citation `jm3' on page 18 undefined on input line 313.
+ []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 313--314
@@ -1568,7 +1531,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 313--314
  []
 
 
-Package natbib Warning: Citation `ai' on page 18 undefined on input line 315.
+Underfull \hbox (badness 10000) in paragraph at lines 315--316
+
+ []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 315--316
@@ -1576,25 +1541,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 315--316
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 317--318
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- []
+LaTeX Info: Redefining \. on input line 323.
+LaTeX Info: Redefining \% on input line 323.
 
-
-Package natbib Warning: Citation `ai' on page 18 undefined on input line 319.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 319--320
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 319--320
-
- []
-
-LaTeX Info: Redefining \. on input line 320.
-LaTeX Info: Redefining \% on input line 320.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1603,25 +1554,17 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [18]
-
-Package natbib Warning: Citation `ai' on page 19 undefined on input line 321.
-
-
-Package natbib Warning: Citation `10.1145/3571730' on page 19 undefined on input line 326.
-
-
-Package natbib Warning: Citation `becker2014multi' on page 19 undefined on input line 337.
-
-
-Package natbib Warning: Citation `vesnatoolkit2023' on page 19 undefined on input line 341.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 341--342
+Underfull \hbox (badness 10000) in paragraph at lines 337--338
 
  []
 
-LaTeX Info: Redefining \. on input line 342.
-LaTeX Info: Redefining \% on input line 342.
+
+Underfull \hbox (badness 10000) in paragraph at lines 339--340
+
+ []
+
+LaTeX Info: Redefining \. on input line 345.
+LaTeX Info: Redefining \% on input line 345.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1630,32 +1573,27 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [19]
-
-Package natbib Warning: Citation `gatti2023vesna' on page 20 undefined on input line 343.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 343--344
-
- []
-
-<Imagenes/Fuentes/vesnaexample.jpg, id=303, 395.91391pt x 432.04892pt>
+<Imagenes/Fuentes/vesnaexample.jpg, id=849, 395.91391pt x 432.04892pt>
 File: Imagenes/Fuentes/vesnaexample.jpg Graphic file (type jpg)
 <use Imagenes/Fuentes/vesnaexample.jpg>
-Package pdftex.def Info: Imagenes/Fuentes/vesnaexample.jpg  used on input line 369.
+Package pdftex.def Info: Imagenes/Fuentes/vesnaexample.jpg  used on input line 365.
 (pdftex.def)             Requested size: 320.0935pt x 349.31165pt.
+
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-Package natbib Warning: Citation `stucchi2025city20' on page 20 undefined on input line 378.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 378--379
+Underfull \hbox (badness 10000) in paragraph at lines 374--375
 
  []
 
-LaTeX Info: Redefining \. on input line 379.
-LaTeX Info: Redefining \% on input line 379.
+)
+Underfull \hbox (badness 10000) in paragraph at lines 376--98
+
+ []
+
+LaTeX Info: Redefining \. on input line 98.
+LaTeX Info: Redefining \% on input line 98.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1664,16 +1602,9 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [20]
-
-Package natbib Warning: Citation `stucchi2025city20' on page 21 undefined on input line 380.
-
-)
-Underfull \hbox (badness 10000) in paragraph at lines 380--98
-
- []
-
 LaTeX Info: Redefining \. on input line 98.
 LaTeX Info: Redefining \% on input line 98.
+
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -1720,7 +1651,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 18--19
 Underfull \vbox (badness 1655) has occurred while \output is active []
 
  [23]
-<Imagenes/Esquemas/Agente.png, id=333, 905.63344pt x 444.15938pt>
+<Imagenes/Esquemas/Agente.png, id=879, 905.63344pt x 444.15938pt>
 File: Imagenes/Esquemas/Agente.png Graphic file (type png)
 <use Imagenes/Esquemas/Agente.png>
 Package pdftex.def Info: Imagenes/Esquemas/Agente.png  used on input line 22.
@@ -1768,7 +1699,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 42--43
 
  []
 
-<Imagenes/Esquemas/esquema_planes_intencion_ej.png, id=340, 701.62125pt x 261.97874pt>
+<Imagenes/Esquemas/esquema_planes_intencion_ej.png, id=884, 701.62125pt x 261.97874pt>
 File: Imagenes/Esquemas/esquema_planes_intencion_ej.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_planes_intencion_ej.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_planes_intencion_ej.png  used on input line 46.
@@ -1792,7 +1723,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 52--53
 
  []
 
-<Imagenes/Esquemas/esquema_plan_tareas.png, id=346, 704.6325pt x 330.48468pt>
+<Imagenes/Esquemas/esquema_plan_tareas.png, id=889, 704.6325pt x 330.48468pt>
 File: Imagenes/Esquemas/esquema_plan_tareas.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_plan_tareas.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_plan_tareas.png  used on input line 56.
@@ -1802,7 +1733,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 61--62
 
  []
 
-<Imagenes/Esquemas/esquema_tareas_eventos.png, id=347, 704.6325pt x 384.6872pt>
+<Imagenes/Esquemas/esquema_tareas_eventos.png, id=890, 704.6325pt x 384.6872pt>
 File: Imagenes/Esquemas/esquema_tareas_eventos.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_tareas_eventos.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_tareas_eventos.png  used on input line 65.
@@ -1820,7 +1751,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 71--72
 
  []
 
-<Imagenes/Esquemas/esquema_ej_evento.png, id=348, 578.91281pt x 426.84468pt>
+<Imagenes/Esquemas/esquema_ej_evento.png, id=891, 578.91281pt x 426.84468pt>
 File: Imagenes/Esquemas/esquema_ej_evento.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_ej_evento.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_ej_evento.png  used on input line 75.
@@ -1969,7 +1900,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [30]
-<Imagenes/Esquemas/uml_tipos.png, id=379, 895.84688pt x 438.8897pt>
+<Imagenes/Esquemas/uml_tipos.png, id=916, 895.84688pt x 438.8897pt>
 File: Imagenes/Esquemas/uml_tipos.png Graphic file (type png)
 <use Imagenes/Esquemas/uml_tipos.png>
 Package pdftex.def Info: Imagenes/Esquemas/uml_tipos.png  used on input line 135.
@@ -1990,9 +1921,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 145--146
  []
 
 
-Package natbib Warning: Citation `muratet2020accessibility' on page 31 undefined on input line 147.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 147--148
 
  []
@@ -2011,12 +1939,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 149--150
 
  []
 
-<Imagenes/Esquemas/componentes_basicos_agente.png, id=386, 383.93437pt x 272.51813pt>
+<Imagenes/Esquemas/componentes_basicos_agente.png, id=923, 383.93437pt x 272.51813pt>
 File: Imagenes/Esquemas/componentes_basicos_agente.png Graphic file (type png)
 <use Imagenes/Esquemas/componentes_basicos_agente.png>
 Package pdftex.def Info: Imagenes/Esquemas/componentes_basicos_agente.png  used on input line 159.
 (pdftex.def)             Requested size: 256.07741pt x 181.77533pt.
-<Imagenes/Esquemas/componentes_lucia_agente.png, id=387, 383.93437pt x 272.51813pt>
+<Imagenes/Esquemas/componentes_lucia_agente.png, id=924, 383.93437pt x 272.51813pt>
 File: Imagenes/Esquemas/componentes_lucia_agente.png Graphic file (type png)
 <use Imagenes/Esquemas/componentes_lucia_agente.png>
 Package pdftex.def Info: Imagenes/Esquemas/componentes_lucia_agente.png  used on input line 167.
@@ -2043,26 +1971,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 175--176
 
  []
 
-<Imagenes/Esquemas/ej_mulptiples_agentesID.png, id=397, 632.3625pt x 367.3725pt>
+<Imagenes/Esquemas/ej_mulptiples_agentesID.png, id=934, 632.3625pt x 367.3725pt>
 File: Imagenes/Esquemas/ej_mulptiples_agentesID.png Graphic file (type png)
 <use Imagenes/Esquemas/ej_mulptiples_agentesID.png>
 Package pdftex.def Info: Imagenes/Esquemas/ej_mulptiples_agentesID.png  used on input line 179.
 (pdftex.def)             Requested size: 341.43437pt x 198.36136pt.
 
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
 Underfull \hbox (badness 10000) in paragraph at lines 183--184
 
  []
 
-LaTeX Info: Redefining \. on input line 184.
-LaTeX Info: Redefining \% on input line 184.
 
-Package fancyhdr Warning: \headheight is too small (14.0pt): 
-(fancyhdr)                Make it at least 14.49998pt, for example:
-(fancyhdr)                \setlength{\headheight}{14.49998pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
-
-[33 <./Imagenes/Esquemas/componentes_lucia_agente.png (PNG copy)> <./Imagenes/Esquemas/ej_mulptiples_agentesID.png (PNG copy)>]
 Underfull \hbox (badness 10000) in paragraph at lines 185--186
 
  []
@@ -2072,7 +1994,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 192--193
 
  []
 
-<Imagenes/Esquemas/comunicacion_agente_gestor.png, id=404, 609.02531pt x 255.20343pt>
+LaTeX Info: Redefining \. on input line 193.
+LaTeX Info: Redefining \% on input line 193.
+
+Package fancyhdr Warning: \headheight is too small (14.0pt): 
+(fancyhdr)                Make it at least 14.49998pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.49998pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
+
+[33 <./Imagenes/Esquemas/componentes_lucia_agente.png (PNG copy)>]
+<Imagenes/Esquemas/comunicacion_agente_gestor.png, id=941, 609.02531pt x 255.20343pt>
 File: Imagenes/Esquemas/comunicacion_agente_gestor.png Graphic file (type png)
 <use Imagenes/Esquemas/comunicacion_agente_gestor.png>
 Package pdftex.def Info: Imagenes/Esquemas/comunicacion_agente_gestor.png  used on input line 196.
@@ -2091,7 +2023,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[34 <./Imagenes/Esquemas/comunicacion_agente_gestor.png (PNG copy)>]
+[34 <./Imagenes/Esquemas/ej_mulptiples_agentesID.png (PNG copy)> <./Imagenes/Esquemas/comunicacion_agente_gestor.png (PNG copy)>]
 Underfull \hbox (badness 10000) in paragraph at lines 204--205
 
  []
@@ -2140,7 +2072,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 220--221
 
  []
 
-<Imagenes/Esquemas/flujo_agente_loop.png, id=418, 721.19438pt x 330.48468pt>
+<Imagenes/Esquemas/flujo_agente_loop.png, id=951, 721.19438pt x 330.48468pt>
 File: Imagenes/Esquemas/flujo_agente_loop.png Graphic file (type png)
 <use Imagenes/Esquemas/flujo_agente_loop.png>
 Package pdftex.def Info: Imagenes/Esquemas/flujo_agente_loop.png  used on input line 225.
@@ -2189,7 +2121,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 243--244
 
  []
 
-<Imagenes/Esquemas/flujo_tareas.png, id=425, 633.86812pt x 362.10281pt>
+<Imagenes/Esquemas/flujo_tareas.png, id=956, 633.86812pt x 362.10281pt>
 File: Imagenes/Esquemas/flujo_tareas.png Graphic file (type png)
 <use Imagenes/Esquemas/flujo_tareas.png>
 Package pdftex.def Info: Imagenes/Esquemas/flujo_tareas.png  used on input line 248.
@@ -2205,8 +2137,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 252--253
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 254.
-LaTeX Info: Redefining \% on input line 254.
+LaTeX Info: Redefining \. on input line 253.
+LaTeX Info: Redefining \% on input line 253.
 
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
@@ -2230,61 +2162,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 260--261
 
  []
 
-Capitulos/BDI.tex:262: Missing $ inserted.
-<inserted text> 
-                $
-l.262 ...a cola del tipo \textit{FBDI_UpdateEvent}
-                                                   para almacenar los evento...
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-Capitulos/BDI.tex:262: Extra }, or forgotten $.
-<recently read> \egroup 
-                        
-l.262 ...a cola del tipo \textit{FBDI_UpdateEvent}
-                                                   para almacenar los evento...
-I've deleted a group-closing symbol because it seems to be
-spurious, as in `$x}$'. But perhaps the } is legitimate and
-you forgot something else, as in `\hbox{$x}'. In such cases
-the way to recover is to insert both the forgotten and the
-deleted material, e.g., by typing `I$}'.
-
-
-LaTeX Warning: Command \' invalid in math mode on input line 262.
-
-
-LaTeX Warning: Command \' invalid in math mode on input line 262.
-
-
-LaTeX Warning: Command \' invalid in math mode on input line 262.
-
-
-LaTeX Warning: Command \' invalid in math mode on input line 262.
-
-Capitulos/BDI.tex:263: Missing $ inserted.
-<inserted text> 
-                $
-l.263 
-      
-I've inserted a begin-math/end-math symbol since I think
-you left one out. Proceed, with fingers crossed.
-
-Missing character: There is no á in font cmr12!
-Missing character: There is no ó in font cmr12!
-Missing character: There is no é in font cmr12!
-Missing character: There is no ó in font cmr12!
-
-Overfull \hbox (970.36064pt too wide) in paragraph at lines 262--263
-[]\T1/cmr/m/n/12 Asimismo, el ges-tor de agen-tes con-tie-ne una co-la del ti-po \T1/cmr/m/it/12 FBDI$[]\OML/cmm/m/it/12 pdateEventparaalmacenarloseventosquelosagenteshayanlanzadoensusrespectivastareas:Estoseventossernluegolosquerecojanlosagentesparaprocesarymodificarsuvisindelarealidad\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 vaselaseccin\OT1/cmr/m/n/12 3[]2[]4[]1)\OML/cmm/m/it/12 :[] 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 262--263
-
- []
-
-LaTeX Info: Redefining \. on input line 268.
-LaTeX Info: Redefining \% on input line 268.
+LaTeX Info: Redefining \. on input line 262.
+LaTeX Info: Redefining \% on input line 262.
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.49998pt, for example:
@@ -2292,7 +2171,12 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
-[38 <./Imagenes/Esquemas/flujo_tareas.png (PNG copy)>])
+[38 <./Imagenes/Esquemas/flujo_tareas.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 262--263
+
+ []
+
+)
 LaTeX Info: Redefining \. on input line 99.
 LaTeX Info: Redefining \% on input line 99.
 
@@ -2344,7 +2228,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [42]
-<Imagenes/Screenshot_1.png, id=474, 262.73157pt x 171.64125pt>
+<Imagenes/Screenshot_1.png, id=991, 262.73157pt x 171.64125pt>
 File: Imagenes/Screenshot_1.png Graphic file (type png)
 <use Imagenes/Screenshot_1.png>
 Package pdftex.def Info: Imagenes/Screenshot_1.png  used on input line 82.
@@ -2461,8 +2345,8 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [48]
-Overfull \hbox (6.42906pt too wide) in paragraph at lines 142--143
-[]\T1/cmr/bx/it/12 SpecialAttack\T1/cmr/m/it/12 : La in-ten-ción Spe-cia-lAt-tack con-tie-ne el plan Spe-cia-lAt-tack_Plan
+Overfull \hbox (12.3734pt too wide) in paragraph at lines 142--143
+[]\T1/cmr/bx/n/12 SpecialAttack\T1/cmr/m/n/12 : La in-ten-ción Spe-cia-lAt-tack con-tie-ne el plan Spe-cia-lAt-tack_Plan
  []
 
 LaTeX Info: Redefining \. on input line 173.
@@ -2514,11 +2398,7 @@ Cap\'itulo 6.
 
 
 
-]
-
-LaTeX Warning: Reference `cap:introduccion' on page 55 undefined on input line 5.
-
-) [55]
+]) [55]
 \openout2 = `Capitulos/ConclusionsFutureWork.aux'.
 
  (Capitulos/ConclusionsFutureWork.tex [56
@@ -2526,11 +2406,7 @@ LaTeX Warning: Reference `cap:introduccion' on page 55 undefined on input line 5
 
 
 
-]
-
-LaTeX Warning: Reference `cap:conclusiones' on page 57 undefined on input line 5.
-
-) [57]
+]) [57]
 LaTeX Info: Redefining \. on input line 112.
 LaTeX Info: Redefining \% on input line 112.
 \openout2 = `Capitulos/ContribucionesPersonales.aux'.
@@ -2548,18 +2424,10 @@ LaTeX Info: Redefining \% on input line 112.
 
 
 
-]
-Underfull \hbox (badness 10000) in paragraph at lines 22--28
-\T1/cmtt/m/it/12 defiia / up5 / pdf / Bratman-[]PlansPracticalResoning . pdf$[] \T1/cmr/m/it/12 (úl-ti-mo ac-ce-so,
- []
-
-[61]
-Underfull \hbox (badness 7081) in paragraph at lines 174--181
-\T1/cmtt/m/it/12 psychology / articles / 10 . 3389 / fpsyg . 2017 . 01962 / full$[] \T1/cmr/m/it/12 (úl-ti-mo ac-ce-so,
- []
-
+] [61]
 LaTeX Info: Redefining \. on input line 181.
 LaTeX Info: Redefining \% on input line 181.
+
 
 Package fancyhdr Warning: \headheight is too small (14.0pt): 
 (fancyhdr)                Make it at least 14.61858pt, for example:
@@ -2607,11 +2475,7 @@ Ap\'{e}ndice B.
 
  (Cascaras/fin.tex [69
 
-] [70])
-
-Package natbib Warning: There were undefined citations.
-
-(main.aux (Cascaras/cover.aux)
+] [70]) (main.aux (Cascaras/cover.aux)
 LaTeX Info: Redefining \. on input line 13.
 LaTeX Info: Redefining \% on input line 13.
  (Cascaras/cleon.aux) (Cascaras/dedicatoria.aux) (Cascaras/agradecimientos.aux) (Cascaras/resumen.aux) (Cascaras/abstract.aux) (TeXiS/TeXiS_toc.aux)
@@ -2620,48 +2484,30 @@ LaTeX Info: Redefining \% on input line 21.
  (Capitulos/Introduccion.aux) (Capitulos/EstadoDeLaCuestion.aux) (Capitulos/BDI.aux) (Capitulos/LLMs.aux) (Capitulos/Pruebas.aux) (Capitulos/ConclusionesTrabajoFuturo.aux) (Capitulos/Introduction.aux) (Capitulos/ConclusionsFutureWork.aux) (Capitulos/ContribucionesPersonales.aux)
 LaTeX Info: Redefining \. on input line 32.
 LaTeX Info: Redefining \% on input line 32.
- (Cascaras/bibliografia.aux
-
-Package natbib Warning: Citation(s) may have changed.
-(natbib)                Rerun to get citations correct.
-
-) (Apendices/appendixA.aux) (Apendices/appendixB.aux) (Cascaras/fin.aux))
+ (Cascaras/bibliografia.aux) (Apendices/appendixA.aux) (Apendices/appendixB.aux) (Cascaras/fin.aux))
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-06-18>
  ***********
 
 
-LaTeX Warning: There were undefined references.
+LaTeX Warning: There were multiply-defined labels.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  F03B3B0B3A7BAE0C967AAC5577DFBE37;13369.
- )
-(\end occurred inside a group at level 1)
-
-### simple group (level 1) entered at line 262 ({)
-### bottom level 
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: ACE5E14519929661A6589C9490063428;13363.
+ ) 
 Here is how much of TeX's memory you used:
- 39960 strings out of 467510
- 904779 string characters out of 5409280
- 1635292 words of memory out of 5000000
- 67909 multiletter control sequences out of 15000+600000
- 645565 words of font info for 71 fonts, out of 8000000 for 9000
+ 40108 strings out of 467510
+ 908495 string characters out of 5409280
+ 1653612 words of memory out of 5000000
+ 68006 multiletter control sequences out of 15000+600000
+ 645170 words of font info for 70 fonts, out of 8000000 for 9000
  1379 hyphenation exceptions out of 8191
  99i,12n,109p,1118b,1951s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecit1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcti1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcti1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2488.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-Output written on main.pdf (90 pages, 3966038 bytes).
+ <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2488.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
+Output written on main.pdf (92 pages, 3987580 bytes).
 PDF statistics:
- 1517 PDF objects out of 1728 (max. 8388607)
+ 1916 PDF objects out of 2073 (max. 8388607)
  323 named destinations out of 1000 (max. 500000)
- 143 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 778 words of extra memory for PDF output out of 10000 (max. 10000000)
 
