@@ -2,13 +2,29 @@
 \label{cap:contribucionesPersonales}
 \addcontentsline{toc}{chapter}{Contribuciones Personales}
 
-En caso de trabajos no unipersonales, cada participante indicará en la memoria su contribución al proyecto con una extensión de al menos dos páginas por cada uno de los participantes.
+\section*{Inés Primo López}
 
-En caso de trabajo unipersonal, elimina esta página en el fichero \texttt{TFGTeXiS.tex} (comenta o borra la línea \verb|\include{Capitulos/ContribucionesPersonales}|).
+\begin{itemize}
+    \item Investigación sobre el sistema BDI para entender la psicologia y lógica que lo compone, junto con la redacción de toda la explicación de su historia y funcionamiento en la memoria.
+    \item Creación de los esquemas explicativos y mapas mentales de toda la memoria.
+    \item Definitions
+    \item Base de datos
+    \item Desarrollo el componente UBDI\_Agent, componente que define a los agentes capaces de utilizar el sistema BDI desarrollado. Esta Implementación incluye tanto la ejecución del bucle principal del agente que gestiona el bucle del sistema BDI, asi como la gestion de las distintas creencias, deseos e intenciones que se le van añadiendo y eliminando al agente.
+    \item Desarrollo de las intenciones como actores de la escena mediante la clase ABDI\_Intention, con la capacidad de identificarse, almacenar planes, saber quiénes son los agentes que están implicados en la acción asi como los métodos relevantes para su uso como, por ejemplo, la ejecución de los planes asi como la instanciación de estos en escena.
+    \item Desarrollo de los planes como actores en la escena mediante la clase ABDI\_Plan, el cual incluye el almacenamiento de la colección de tareas que componen al plan junto con las variables necesarias para gesionarlos. Asimismo, también se incluye la implementación de los distintos métodos que permiten utilizar los planes, tanto ejecutarlo como instanciarlo y reiniciarlo.
+    \item Desarrollo de las tareas como actores en la escena mediante la clase ABDI\_Task el cual incluye principalmente las referencias a los agentes relevantes (tanto el que ejecuta la acción como el que la recibe) y el metodo que ejecutará la acción relevante a la tarea, implementada mediante los blueprints de Unreal.
+    \item Desarrollo de los eventos que dan generan las distintas tareas mediante la clase FBDI\_UpdateEvent en la cual se almacenan los identificadores de los agentes implicados, junto con la collección de creencias y deseos a actualizar en el agente sujeto.
+    \item Implementación de las distintas acciones que componen la simulación creada:
+    \begin{itemize}
+        \item La mayoria de tareas se resumen en la ejecución de una animación concreta, para esto se ha desarrollado una función auxiliar para girar el modelo del agente que ejecuta la acción al del agente que recibe la acción; tras esto se ejecuta la animación correspondiente a la tarea.
+        \item Para las tareas en las que el agente ha de moverse, se hace uso mediante blueprints de las funciones que ofrece Unreal Engine como \textit{AI Move To} para mover a los agentes mediante el \textit{navMesh}.
+    \end{itemize}
+    \item Creación de la simulación de prueba, lo que incluye tanto la creación de los disintos agentes que lo componen como la adición de los assets de animación, la creación de los montajes para Unreal y la construcción de todas las tareas. Asimismo, se incluye la composición de los planes con las tareas previamente mencionadas asi como la composición de las intenciones mediante los planes.
+    \item Desarrollo del componente para el gestor de agentes mediante la clase \textit{UActor\_Manager} para la gestión de todos los agentes dentro del sistema BDI. Este componente guarda la colección de los agentes de la simulación en el orden en el que se definen en el archivo de definiciones, guarda la referencia al archivo de la base de datos original, almacena una referencia a cada una de las posibles intenciones que puede tener un agente para poder instanciar y dársela al agente cuando las necesite, guarda los eventos para actualizar mediante una colección de \textit{FBDI\_UpdateEvent}.
+    \item Pruebas
+\end{itemize}
 
-\section*{Estudiante 1}
-Al menos dos páginas con las contribuciones del estudiante 1.
+\section*{Jaime Vicente Arroyo}
+Jimbo desgraciado trabaja
 
-\section*{Estudiante 2}
-Al menos dos páginas con las contribuciones del estudiante 2. En caso de que haya más estudiantes, copia y pega una de estas secciones.
 
