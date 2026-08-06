@@ -174,34 +174,61 @@ Finalmente, el ciclo principal de un agente con el modelo BDI se veria como en l
 
 Asi como el Utility AI o el GOAP, el modelo BDI no tiene una implementación directa en el motor de Unreal Engine y depende de que los desarrolladores interesados hagan su propia implementación de este para poder ser usado en este contexto.
 
-\section{Modelos extensos de lenguaje (LLMs) \textcolor{red}{Jimbo trbaja!}}
-Con modelos extensos de lenguaje nos referimos a modelos de lenguaje de aprendizaje profundo que tienen una red neuronal de miles de millones de parametros y que son entrenados con grandes cantidades de texto mediante aprendizaje autosupervisado o semisupervisado. Este entrenamiento se realiza mediante preentrenamiento generativo, dado un texto el modelo predice los siguientes tokens (\cite{inproceedings}). \\
+\section{Modelos extensos de lenguaje (LLMs)}
+Con "modelos extensos de lenguaje" (LLM por sus siglas en inglés, Large Language Model) nos referimos a un tipo de inteligencia artificial, concretamente generativa, basada en aprendizaje profundo y que constan de una red neuronal. El adjetivo "extensos" viene dado por la gran escala de esta red neuronal, siendo de miles de millones (o incluso billones) de parámetros (\cite{inproceedings}). \\
 
-En última instancia lo que hace un modelo de lenguaje es predecir cuál es la siguiente palabra más probable. Esto se realiza por medio de información estadística asociada con un vocabulario específico, que tiene el objetivo de predecir las palabras con más probabilidades de ser utilizadas de entre su vocabulario. El LLM genera un vector $v$ de $X$ entradas donde $X$ es el vocabulario. Este vector se pasa por una función exponencial normalizada que genera otro vector cuyas entradas suman 1, por lo que podemos interpretarlo como una distribución de probabilidad sobre su vocabulario.
+Estos modelos se desarrollan mediante técnicas de aprendizaje supervisado o autosupervisado, procesando cantidades de datos increíblemente grandes. Este proceso se basa en el preentrenamiento generativo: con una secuendia de entrada lo que hace el modelo es predecir las siguientes palabras (o elementos). \\
+
+En última instancia lo que hace un modelo de lenguaje es predecir cuál es la siguiente palabra más probable. Esto se realiza por medio de información estadística asociada con un vocabulario específico, que tiene el objetivo de predecir las palabras con más probabilidades de ser utilizadas de entre su vocabulario. El LLM genera un vector $v$ de $X$ entradas donde $X$ es el vocabulario. Este vector se pasa por una función exponencial normalizada que genera otro vector cuyas entradas suman 1. \\
+
+De este modo, la salida del modelo se puede interpretar matemáticamente como una distribución de probabilidad sobre todo su vocabulario. Por ejemplo, si la entrada es la frase "El cielo es de color", la distribución de probabilidad resultante asignará un valor muy cercano a 1 al token "azul".
+
+\begin{figure}[h]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \includegraphics[width=0.5\linewidth]{Imagenes/diagrama-llm.png}
+    }
+    \caption{Ciclo básico de generación de un LLM. Tras pasar por cada parte del proceso lo repite con el nuevo contexto, realizando el mismo proceso en bucle multitud de veces.}
+\end{figure}
 
 \subsection{Tokens}
-La entrada y salida de un LLM son números por lo que todas las palabras deben convertirse en números. Para eso se utiliza un tokenizador, una función que conecta textos con números y además comprime el texto. Esto signfica que palabras o frases comunes se codifican como un único token, ahorrando computo y dejando más tokens para texto menos común y por lo tanto menos predecible.
+Como las redes neuronales funcionan mediante operaciones matemáticas, el texto de entrada debe vectorizarse. Este proceso lo realiza el tokenizador, una función encargada de asignar fragmentos de texto a números. La tokenización moderna no divide estrictamente por palabras, sino que utiliza sistemas de compresión. Esto significa que expresiones más comunes se representan con un único token, así se puede optimizar la carga computacional y por lo tanto se reserva una mayor capacidad del modelo para procesar secuencias menos comunes, es decir, menos predecibles.
 
 \subsection{Entrenamiento}
-Los LLMs se entrenan usando \textbf{corpus lingüisticos} del orden de \textbf{miles de millones de palabras}. \\
+Para que estas estructuras puedan ser lo mas precisas posibles es correcto pensar que requieren de grandes cantidades de texto de entrenamiento, por eso los LLMs se entrenan usando \textbf{corpus lingüisticos} del orden de \textbf{miles de millones de palabras}. \\
 
-GPT-1 fue el primer modelo de la serie de modelos transformadores preentrenados generativos (GPT en inglés) de OpenAI y se entrenó en BookCorpus, que consta de 985 millones de palabras (\cite{7410368}). Por otro lado y al mismo tiempo BERT de Google se entrenó con una combinación del propio BookCorpus junto a Wikipedia, sumando un total de 3300 millones de palabras. Desde estos primeros modelos hasta ahora estos corpus lingüisticos han aumentado masivamente en magnitud, superando los billones de tokens (\cite{jm3}). \\
+Para entender el contexto históricamente tenemos GPT-1, que fue el primer modelo de la serie de modelos transformadores preentrenados generativos (GPT en inglés) de OpenAI y se entrenó con BookCorpus, que consta de aproximadamente 985 millones de palabras (\cite{7410368}). Por otro lado y algo más moderno tenemos BERT (Google), que se entrenó con una combinación del propio BookCorpus junto a Wikipedia, sumando un total de 3300 millones de palabras. Desde estos primeros modelos hasta ahora los corpus lingüisticos han aumentado masivamente en magnitud, superando con facilidad    los billones de tokens (\cite{jm3}). \\
 
-Entrenar un LLM es costoso, tanto económicamente como ambientalmente pudiendo superar por bastante los millones de dólares, en los último años se alcanzaron cifras del orden de las décenas de millones de dólares. En el tema ambiental por ejemplo los costes de entrenamiento de Grok 4 superaron las 72.000 toneladas de CO2 equivalentes. Por otro lado los centros de datos de IA casi alcanzaron los 30 GW de capacidad, comparable al estado de Nueva York en su mas alta demanda y el uso de agua de GPT-4o por si solo podría exceder las necesidades de hidratación de unas 1.2 millones de personas (\cite{ai}). \\
+Entrenar este tipo de modelos conlleva un coste enorme, tanto de forma económica como ambientalmente, pudiendo superar tranquilamente los millones de dólares. En los último años se alcanzaron cifras del orden de las décenas de millones de dólares. A nivel más ecológico los costes de entrenamiento modelos punteros como Grok 4 superaron las 72.000 toneladas de CO2 equivalentes. Por otro lado los centros de datos de IA, debido a la compleja y demandante infraestructura que necesitan, casi alcanzaron los 30 GW de capacidad, comparable al estado de Nueva York en su mas alta demanda y el uso de agua de GPT-4o por si solo podría exceder las necesidades de hidratación de unas 1.2 millones de personas (\cite{ai}). \\
 
-Por esto reinan los modelos grandes de carácter más genérico y de compañías ``big tech`` como Google, OpenAI o anthropic (a.k.a. se lo pueden permitir (o no, glitch de dinero infinito)) y por este motivo es difícil pensar que compañías de videojuegos (incluso las grandes) quieran o puedan entrenar modelos grandes específicamente para un videojuego. Aún así hay una alternativa menos costosa de entrenar y más fácil de mantener y distribuir y que es el tipo de modelo usado en este proyecto. \\
+Debido a esta altísima barrera de entrada reinan los modelos de carácter más genérico y de compañías ``big tech`` como Google, OpenAI o anthropic, ya que pueden permitirse estas inversiones millonarias (o no, glitch de dinero infinito). Por este motivo resulta difícil pensar que compañías de videojuegos (incluso los estudios más grandes) quieran o puedan entrenar modelos de estos tamaños específicamente para un videojuego. Sin embargo, existe una alternativa menos costosa de entrenar y más fácil de mantener y distribuir que además está ganando popularidad los últimos años: los modelos abiertos y de ejecución local. \\
 
-Los modelos locales han tenido un auge de popularidad en los últimos años (\cite{ai}). Y no es de extrañar, este tipo de modelos permiten a usuarios normales correr llms poco pesados en sus propios ordenadores, gracias a herramientas como Ollama y webs como Hugging Face. Además son modelos muchísimo más baratos de entrenar. \\\\
+Los modelos locales han experimentado un importante auge de popularidad en los últimos años (\cite{ai}). Esto no es de extrañar, este tipo de modelos permiten a usuarios comunes ejecutar LLMs optimizados (menos pesados) en hardware convencional, gracias a herramientas como Ollama y webs comunitarias dedicadas a ello como Hugging Face. Además son modelos increíblemente más baratos de entrenar y distribuir. \\
 
-Por último llegado 2026 se sabe y está prácticamente confirmado (\cite{ai}) que los modelos extensos de lenguaje se han quedado sin datos limpios y abiertos que poder usar. Por esto ya no les queda más remedio que pagar (aunque quizás ya los usaran sin hacerlo guiño guiño codo codo) por datos privados o, en el peor de los casos, entrenar los modelos con los propios datos generados por otros modelos.
+Finalmente a estas alturas (2026) existe una importante preocupación ampliamente aceptada (\cite{ai}) sobre el fin de datos limpios y abiertos disponible mundialmente. Esta nueva escasez de datos fuerza a las compañías a depender de acuerdos comerciales para obtener nuevas bases de datos privadas o, en el peor de los casos, entrenar los nuevos modelos con los propios datos generados por modelos más antiguos.
 
 
 \subsection{Alucinación}
 
-Desde la popularización de los modelos generativos se ha observado que estos mismos realizan con confianza afirmaciones que no están justificadas por ninguno de los datos de entrenamiento, un fenómeno que se ha denominado de forma general como ``alucinación`` (\cite{10.1145/3571730}).
+Uno de los más importantes problemas observados desde la popularización de los modelos generativos es la alta tendencia que tienen a realizar con confianza afirmaciones que no están justificadas por ninguno de los datos de entrenamiento, un fenómeno que se ha denominado de forma general como ``alucinación`` (\cite{10.1145/3571730}). Esto ocurre porque el modelo no tiene ninguna base de conocimiento lógico, ya que como se ha visto lo que hace es aproximar estadísticamente la secuencia de palabras más probable. Dando como resultado textos correctos (en el sentido sintáctico) pero que no cuentan con una base real probada.
 
 \subsection{Prompting}
-[...]
+
+La ingeniería de prompts (en inglés Prompt Engineering) es una parte importante dentro del Procesamiento del Lenguaje Natural (PLN). Consiste en el diseño y estructuración de la entrada de texto proporcionada a un LLM con el objetivo de guiar su comportamiento y obtener salidas específicas lo mas precisas posibles. El modelo utiliza la información, ejemplos y restricciones guardadas en la propia ventana de contexto para adaptar sus respuestas a tareas específicas de forma inmediata. \\
+
+En el desarrollo de agentes autónomos en videojuegos, la ingeniería de prompts funciona como interfaz entre la lógica del motor y el juego y la red neuronal (el modelo), traduciendo estados específicos sin significado aparente (como estructuras de datos C++) en descripciones semánticas en texto comñun que la IA pueda interpretar.
+
+\subsection{Disección de un prompt}
+
+Para garantizar consistencia y reducir las "alucinaciones" lo máximo posible, un prompt funcional no debería redactarse como texto libre, sino siguiendo una arquitectura delimitada. Los componentes principales de esta estructura son:
+
+\begin{enumerate}
+    \item \textbf{Rol (\textit{System Prompt}):} Establece el marco conceptual, el perfil del agente y las reglas globales de comportamiento. Define los límites de actuación (por ejemplo, como actua un personaje dentro del mundo del juego).
+    \item \textbf{Instrucciones (\textit{Task}):} Describir con precisión la tarea concreta que debe realizar el modelo en esa interacción específica.
+    \item \textbf{Contexto (\textit{Context}):} Información relevante del entorno en este momento y para este caso. En un sistema BDI (\textit{Beliefs, Desires, Intentions}), este bloque coge las creencias, deseos e intenciones actuales del agente.
+    \item \textbf{Entrada del usuario o evento (\textit{Input}):} El estímulo externo que desencadena la respuesta (como un mensaje del jugador o una percepción del entorno).
+    \item \textbf{Restricciones y formato de salida (\textit{Constraints/Output Schema}):} Especifica la sintaxis que debe cumplir la respuesta, pudiendo requerir texto plano conversacional o un formato estructurado como JSON.
+\end{enumerate}
 
 \section{Otros sistemas de control de agentes}
 
