@@ -62,45 +62,45 @@ Warning--empty journal in alien
 Warning--empty journal in tiilikainen2025GOAP
 Warning--empty booktitle in inproceedings
 Warning--empty journal in ogren2012BT
-You've used 33 entries,
+You've used 34 entries,
             2962 wiz_defined-function locations,
-            1270 strings with 18260 characters,
-and the built_in function-call counts, 20590 in all, are:
-= -- 1519
-> -- 858
-< -- 47
-+ -- 350
-- -- 297
-* -- 1496
-:= -- 3028
-add.period$ -- 107
-call.type$ -- 33
-change.case$ -- 270
-chr.to.int$ -- 31
-cite$ -- 46
-duplicate$ -- 1676
-empty$ -- 1561
-format.name$ -- 372
-if$ -- 4090
+            1280 strings with 18494 characters,
+and the built_in function-call counts, 21351 in all, are:
+= -- 1584
+> -- 874
+< -- 49
++ -- 356
+- -- 302
+* -- 1543
+:= -- 3130
+add.period$ -- 112
+call.type$ -- 34
+change.case$ -- 278
+chr.to.int$ -- 32
+cite$ -- 47
+duplicate$ -- 1742
+empty$ -- 1628
+format.name$ -- 379
+if$ -- 4254
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 340
-newline$ -- 170
-num.names$ -- 132
-pop$ -- 801
+missing$ -- 353
+newline$ -- 176
+num.names$ -- 137
+pop$ -- 826
 preamble$ -- 1
-purify$ -- 230
+purify$ -- 235
 quote$ -- 0
-skip$ -- 651
+skip$ -- 677
 stack$ -- 0
-substring$ -- 704
-swap$ -- 875
-text.length$ -- 23
+substring$ -- 747
+swap$ -- 916
+text.length$ -- 24
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 321
+type$ -- 331
 warning$ -- 13
-while$ -- 133
+while$ -- 140
 width$ -- 0
-write$ -- 411
+write$ -- 427
 (There were 15 warnings)

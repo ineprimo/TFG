@@ -10,7 +10,7 @@
 \contentsline {subsection}{\numberline {1.4.2}Plan de trabajo ¿?}{3}{subsection*.35}%
 \contentsline {subsection}{\numberline {1.4.3}Estructura del resto del documento}{4}{subsection*.45}%
 \contentsline {chapter}{\numberline {2}Estado de la Cuestión}{5}{chapter*.54}%
-\contentsline {section}{\numberline {2.1}IA en videojuegos \textcolor {red}{SINTETIZAR!}}{5}{section*.55}%
+\contentsline {section}{\numberline {2.1}IA en videojuegos}{5}{section*.55}%
 \contentsline {subsection}{\numberline {2.1.1}Máquinas de Estado Finitas y Monte Carlo}{5}{subsection*.56}%
 \contentsline {subsection}{\numberline {2.1.2}Caminos}{6}{subsection*.58}%
 \contentsline {subsection}{\numberline {2.1.3}Avances actuales}{7}{subsection*.61}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.26)  6 AUG 2026 19:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.26)  7 AUG 2026 01:23
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -944,7 +944,22 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 
 
 
-]) [11]
+]
+Underfull \hbox (badness 10000) in paragraph at lines 5--6
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 7--9
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 10--11
+
+ []
+
+) [11]
 \openout2 = `Cascaras/abstract.aux'.
 
  (Cascaras/abstract.tex [12
@@ -1273,7 +1288,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 106--107
 
  []
 
-<Imagenes/Esquemas/estado_del_arte/ia_explicable.png, id=730, 1297.09593pt x 1214.28656pt>
+<Imagenes/Esquemas/estado_del_arte/ia_explicable.png, id=732, 1297.09593pt x 1214.28656pt>
 File: Imagenes/Esquemas/estado_del_arte/ia_explicable.png Graphic file (type png)
 <use Imagenes/Esquemas/estado_del_arte/ia_explicable.png>
 Package pdftex.def Info: Imagenes/Esquemas/estado_del_arte/ia_explicable.png  used on input line 110.
@@ -1303,7 +1318,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [11 <./Imagenes/Esquemas/estado_del_arte/ia_explicable.png (PNG copy)>]
-<Imagenes/Esquemas/estado_del_arte/psicologia_popular.png, id=745, 605.26125pt x 383.93437pt>
+<Imagenes/Esquemas/estado_del_arte/psicologia_popular.png, id=747, 605.26125pt x 383.93437pt>
 File: Imagenes/Esquemas/estado_del_arte/psicologia_popular.png Graphic file (type png)
 <use Imagenes/Esquemas/estado_del_arte/psicologia_popular.png>
 Package pdftex.def Info: Imagenes/Esquemas/estado_del_arte/psicologia_popular.png  used on input line 122.
@@ -1382,7 +1397,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 162--164
 
  []
 
-<Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png, id=771, 1333.98375pt x 433.62pt>
+<Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png, id=773, 1333.98375pt x 433.62pt>
 File: Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png Graphic file (type png)
 <use Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png>
 Package pdftex.def Info: Imagenes/Esquemas/estado_del_arte/ciclo_bdi.png  used on input line 169.
@@ -1416,7 +1431,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 182--183
 
  []
 
-<Imagenes/diagrama-llm.png, id=780, 962.59625pt x 378.41376pt>
+<Imagenes/diagrama-llm.png, id=782, 962.59625pt x 378.41376pt>
 File: Imagenes/diagrama-llm.png Graphic file (type png)
 <use Imagenes/diagrama-llm.png>
 Package pdftex.def Info: Imagenes/diagrama-llm.png  used on input line 190.
@@ -1579,7 +1594,7 @@ Underfull \vbox (badness 1655) has occurred while \output is active []
 
 
 ]
-<Imagenes/Esquemas/Agente.png, id=856, 905.63344pt x 444.15938pt>
+<Imagenes/Esquemas/Agente.png, id=858, 905.63344pt x 444.15938pt>
 File: Imagenes/Esquemas/Agente.png Graphic file (type png)
 <use Imagenes/Esquemas/Agente.png>
 Package pdftex.def Info: Imagenes/Esquemas/Agente.png  used on input line 22.
@@ -1627,7 +1642,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 42--43
 
  []
 
-<Imagenes/Esquemas/esquema_planes_intencion_ej.png, id=861, 701.62125pt x 261.97874pt>
+<Imagenes/Esquemas/esquema_planes_intencion_ej.png, id=863, 701.62125pt x 261.97874pt>
 File: Imagenes/Esquemas/esquema_planes_intencion_ej.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_planes_intencion_ej.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_planes_intencion_ej.png  used on input line 46.
@@ -1651,7 +1666,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 52--53
 
  []
 
-<Imagenes/Esquemas/esquema_plan_tareas.png, id=866, 704.6325pt x 330.48468pt>
+<Imagenes/Esquemas/esquema_plan_tareas.png, id=868, 704.6325pt x 330.48468pt>
 File: Imagenes/Esquemas/esquema_plan_tareas.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_plan_tareas.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_plan_tareas.png  used on input line 56.
@@ -1661,7 +1676,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 61--62
 
  []
 
-<Imagenes/Esquemas/esquema_tareas_eventos.png, id=867, 704.6325pt x 384.6872pt>
+<Imagenes/Esquemas/esquema_tareas_eventos.png, id=869, 704.6325pt x 384.6872pt>
 File: Imagenes/Esquemas/esquema_tareas_eventos.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_tareas_eventos.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_tareas_eventos.png  used on input line 65.
@@ -1679,7 +1694,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 71--72
 
  []
 
-<Imagenes/Esquemas/esquema_ej_evento.png, id=868, 578.91281pt x 426.84468pt>
+<Imagenes/Esquemas/esquema_ej_evento.png, id=870, 578.91281pt x 426.84468pt>
 File: Imagenes/Esquemas/esquema_ej_evento.png Graphic file (type png)
 <use Imagenes/Esquemas/esquema_ej_evento.png>
 Package pdftex.def Info: Imagenes/Esquemas/esquema_ej_evento.png  used on input line 75.
@@ -1828,7 +1843,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [28]
-<Imagenes/Esquemas/uml_tipos.png, id=893, 895.84688pt x 438.8897pt>
+<Imagenes/Esquemas/uml_tipos.png, id=895, 895.84688pt x 438.8897pt>
 File: Imagenes/Esquemas/uml_tipos.png Graphic file (type png)
 <use Imagenes/Esquemas/uml_tipos.png>
 Package pdftex.def Info: Imagenes/Esquemas/uml_tipos.png  used on input line 135.
@@ -1867,12 +1882,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 149--150
 
  []
 
-<Imagenes/Esquemas/componentes_basicos_agente.png, id=900, 383.93437pt x 272.51813pt>
+<Imagenes/Esquemas/componentes_basicos_agente.png, id=902, 383.93437pt x 272.51813pt>
 File: Imagenes/Esquemas/componentes_basicos_agente.png Graphic file (type png)
 <use Imagenes/Esquemas/componentes_basicos_agente.png>
 Package pdftex.def Info: Imagenes/Esquemas/componentes_basicos_agente.png  used on input line 159.
 (pdftex.def)             Requested size: 256.07741pt x 181.77533pt.
-<Imagenes/Esquemas/componentes_lucia_agente.png, id=901, 383.93437pt x 272.51813pt>
+<Imagenes/Esquemas/componentes_lucia_agente.png, id=903, 383.93437pt x 272.51813pt>
 File: Imagenes/Esquemas/componentes_lucia_agente.png Graphic file (type png)
 <use Imagenes/Esquemas/componentes_lucia_agente.png>
 Package pdftex.def Info: Imagenes/Esquemas/componentes_lucia_agente.png  used on input line 167.
@@ -1899,7 +1914,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 175--176
 
  []
 
-<Imagenes/Esquemas/ej_mulptiples_agentesID.png, id=911, 632.3625pt x 367.3725pt>
+<Imagenes/Esquemas/ej_mulptiples_agentesID.png, id=913, 632.3625pt x 367.3725pt>
 File: Imagenes/Esquemas/ej_mulptiples_agentesID.png Graphic file (type png)
 <use Imagenes/Esquemas/ej_mulptiples_agentesID.png>
 Package pdftex.def Info: Imagenes/Esquemas/ej_mulptiples_agentesID.png  used on input line 179.
@@ -1932,7 +1947,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [31 <./Imagenes/Esquemas/componentes_lucia_agente.png (PNG copy)>]
-<Imagenes/Esquemas/comunicacion_agente_gestor.png, id=917, 609.02531pt x 255.20343pt>
+<Imagenes/Esquemas/comunicacion_agente_gestor.png, id=919, 609.02531pt x 255.20343pt>
 File: Imagenes/Esquemas/comunicacion_agente_gestor.png Graphic file (type png)
 <use Imagenes/Esquemas/comunicacion_agente_gestor.png>
 Package pdftex.def Info: Imagenes/Esquemas/comunicacion_agente_gestor.png  used on input line 196.
@@ -2000,7 +2015,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 220--221
 
  []
 
-<Imagenes/Esquemas/flujo_agente_loop.png, id=928, 721.19438pt x 330.48468pt>
+<Imagenes/Esquemas/flujo_agente_loop.png, id=930, 721.19438pt x 330.48468pt>
 File: Imagenes/Esquemas/flujo_agente_loop.png Graphic file (type png)
 <use Imagenes/Esquemas/flujo_agente_loop.png>
 Package pdftex.def Info: Imagenes/Esquemas/flujo_agente_loop.png  used on input line 225.
@@ -2049,7 +2064,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 243--244
 
  []
 
-<Imagenes/Esquemas/flujo_tareas.png, id=933, 633.86812pt x 362.10281pt>
+<Imagenes/Esquemas/flujo_tareas.png, id=935, 633.86812pt x 362.10281pt>
 File: Imagenes/Esquemas/flujo_tareas.png Graphic file (type png)
 <use Imagenes/Esquemas/flujo_tareas.png>
 Package pdftex.def Info: Imagenes/Esquemas/flujo_tareas.png  used on input line 248.
@@ -2156,7 +2171,7 @@ Package fancyhdr Warning: \headheight is too small (14.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.49998pt}.
 
 [40]
-<Imagenes/Screenshot_1.png, id=963, 262.73157pt x 171.64125pt>
+<Imagenes/Screenshot_1.png, id=965, 262.73157pt x 171.64125pt>
 File: Imagenes/Screenshot_1.png Graphic file (type png)
 <use Imagenes/Screenshot_1.png>
 Package pdftex.def Info: Imagenes/Screenshot_1.png  used on input line 82.
@@ -2429,20 +2444,20 @@ LaTeX2e <2026-06-01>
 L3 programming layer <2026-06-18>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: C63F0EE50035E522660B85BB828A7F58;13413.
+(rerunfilecheck)             Checksum: BA5B3F549569C390ECBCC3CEA97E2F71;13350.
  ) 
 Here is how much of TeX's memory you used:
- 39599 strings out of 467510
- 893750 string characters out of 5409280
- 1648039 words of memory out of 5000000
- 67504 multiletter control sequences out of 15000+600000
+ 39603 strings out of 467510
+ 893887 string characters out of 5409280
+ 1648064 words of memory out of 5000000
+ 67507 multiletter control sequences out of 15000+600000
  646700 words of font info for 72 fonts, out of 8000000 for 9000
  1379 hyphenation exceptions out of 8191
  99i,12n,109p,1118b,1306s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbi1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0600.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm0800.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\eccc1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm2488.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecti1200.pk> <C:\Users\Ines\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1200.pk><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/Ines/AppData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb>
-Output written on main.pdf (90 pages, 1938612 bytes).
+Output written on main.pdf (90 pages, 1938926 bytes).
 PDF statistics:
- 1891 PDF objects out of 2073 (max. 8388607)
- 314 named destinations out of 1000 (max. 500000)
+ 1890 PDF objects out of 2073 (max. 8388607)
+ 315 named destinations out of 1000 (max. 500000)
  758 words of extra memory for PDF output out of 10000 (max. 10000000)
 
