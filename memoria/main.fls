@@ -501,7 +501,6 @@ INPUT C:\Users\Ines\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm1440
 INPUT C:\Users\Ines\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecbx1440.tfm
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT C:\Users\Ines\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecrm2488.tfm
-INPUT C:\Users\Ines\AppData\Local\Programs\MiKTeX\fonts\tfm\jknappen\ec\ecti1440.tfm
 INPUT .\Cascaras\cleon.tex
 INPUT .\Cascaras\cleon.tex
 OUTPUT Cascaras\cleon.aux
@@ -888,8 +887,6 @@ INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\eccc1200.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1200.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm1200.pk
-INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecti1440.pk
-INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecti1440.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm2488.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecrm2488.pk
 INPUT C:\Users\Ines\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbx1440.pk
