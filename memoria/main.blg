@@ -46,9 +46,9 @@ Reallocating 'name_of_file' (item size: 1) to 17 items.
 A level-1 auxiliary file: Cascaras/fin.aux
 Database file #1: biblio.bib
 Warning--entry type for "mcCollum2023utilityAI" isn't style-file defined
---line 178 of file biblio.bib
+--line 355 of file biblio.bib
 Warning--entry type for "vesnatoolkit2023" isn't style-file defined
---line 229 of file biblio.bib
+--line 457 of file biblio.bib
 Warning--empty year in navmesh; set to ????
 Warning--empty year in unrealNav; set to ????
 Warning--empty booktitle in Isla2005Halo2
