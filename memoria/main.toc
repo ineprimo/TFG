@@ -41,7 +41,7 @@
 \contentsline {subsubsection}{\numberline {3.2.3.2}Comunicación con el gestor de agentes}{33}{subsubsection*.124}%
 \contentsline {subsection}{\numberline {3.2.4}Modelo BDI interno del agente}{34}{subsection*.126}%
 \contentsline {subsubsection}{\numberline {3.2.4.1}Bucle principal de un agente \textcolor {red}{WIP}}{34}{subsubsection*.127}%
-\contentsline {subsection}{\numberline {3.2.5}Flujo y modelo de las intenciones}{35}{subsection*.129}%
+\contentsline {subsection}{\numberline {3.2.5}Flujo y modelo de las intenciones}{36}{subsection*.129}%
 \contentsline {subsection}{\numberline {3.2.6}Implementación del gestor de agentes}{37}{subsection*.131}%
 \contentsline {chapter}{\numberline {4}LLMs}{39}{chapter*.132}%
 \contentsline {section}{\numberline {4.1}Modelo local}{39}{section*.133}%
