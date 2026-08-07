@@ -136,7 +136,25 @@ Las intenciones también cuentan con una representación dentro de Unreal Engine
     \caption{Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}
 \end{figure}
 
-[\textcolor{red}{Hablar del ticket (jimbo es tu momento)}]\\
+Finalmente, para gestionar el flujo de comunicación y la transmisión de peticiones entre el motor de juego y el servidor externo encargado de la generación de información, se ha diseñado un sistema de envío y priorización de solicitudes basado en tickets. \\
+
+Para clasificar la naturaleza de cada petición, se ha definido el enumerado \textit{enum class} \texttt{RequestType} de tipo \textit{uint8}, expuesto al sistema de reflexión del motor mediante la macro \texttt{UENUM(BlueprintType)}. Este enumerado tiene en cuenta tanto el estado nulo (\textit{None}) como los distintos tipos de solicitudes de comportamiento que un agente puede necesitar: solicitar deseos segun las creencias (\texttt{Desire}), solicitar intenciones según los deseos (\texttt{Intention}) y generación de diálogo (\texttt{Dialogue}). \\
+
+La encapsulación de la información de cada solicitud se realiza a través del \textit{struct} \texttt{FTicket}, declarado como un \texttt{USTRUCT()} propio de Unreal Engine 5 para facilitar su gestión dentro de la arquitectura del proyecto. Esta estructura actúa como un contenedor de datos que agrupa tres elementos fundamentales:
+
+\begin{enumerate}
+    \item \textbf{Referencia al agente solicitante (\texttt{agent}):} Un puntero al componente \texttt{UBDI\_Agent} que envía la solicitud. Esta propiedad está marcada explícitamente con la macro \texttt{UPROPERTY()}, algo que resulta importante para que el recolector de basura (\textit{Garbage Collector}) de Unreal Engine mantenga la referencia válida en memoria mientras el ticket permanezca encolado mientras no se procese.
+    \item \textbf{Tipo de petición (\texttt{type}):} Valor de \texttt{RequestType} que especifíca el tipo de consulta que el agente le está pidiendo al servidor. Esta propiedad del \textit{struct} es de suma importancia ya que específica la prioridad de la petición una vez encolada.
+    \item \textbf{Carga útil (\texttt{payloadText}):} Un campo de texto de tipo \texttt{FString} que transporta texto adicional. Se usa para el caso de peticiones de diálogo, este campo almacena la entrada de texto realizada por el usuario.
+\end{enumerate}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/peticion.png}
+    \caption{Estructura de una petición al servidor. Contiene los campos referentes al agente que la emite, el tipo de petición y el texto adicional para los diálogos.}
+\end{figure}
+
+Un detalle clave a tener en cuenta en todo el diseño de \texttt{FTicket} (y la comunicación con el servidor) es la sobrecarga del operador de comparación ''menor que'' (\texttt{operator<}). Al implementar este operador comparando internamente el valor numérico del tipo de petición (\texttt{this->type < Other.type}), se le da al tipo \texttt{FTicket} la capacidad intrínseca de autocompararse. Esto permite integrar los tickets directamente en estructuras de datos avanzadas como colas de prioridad o montículos en C++ y Unreal Engine 5. Esto garantiza que aquellas peticiones de mayor prioridad (por ejemplo, dar respuesta a un diálogo en tiempo real) se procesen de forma preferente frente a actualizaciones del estado del agente.
 
 \subsection{Implementación del comportamiento de los agentes en el motor de videojuegos}
 

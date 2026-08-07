@@ -17,14 +17,15 @@
 \contentsline {figure}{\numberline {3.4}{\ignorespaces Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}}{25}{figure.caption.103}%
 \contentsline {figure}{\numberline {3.5}{\ignorespaces Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}}{25}{figure.caption.104}%
 \contentsline {figure}{\numberline {3.6}{\ignorespaces Esquema de la definición de los tipos creencia, deseo e intención con sus respectivos tipos de datos.}}{29}{figure.caption.111}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Esquema de los componentes que definen a un objeto agente genérico.}}{30}{figure.caption.116}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema de los componentes que definen a un objeto agente Lucía.}}{31}{figure.caption.117}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{32}{figure.caption.119}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{32}{figure.caption.121}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{34}{figure.caption.124}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{36}{figure.caption.126}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Estructura de una petición al servidor. Contiene los campos referentes al agente que la emite, el tipo de petición y el texto adicional para los diálogos.}}{30}{figure.caption.115}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Esquema de los componentes que definen a un objeto agente genérico.}}{32}{figure.caption.120}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Esquema de los componentes que definen a un objeto agente Lucía.}}{32}{figure.caption.121}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Ejemplo de indentificación donde se encuentran el agente Lucía, el agente María y el agente María 2. Este último agente no es válido ya que es una copia del agente María.}}{33}{figure.caption.123}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Esquema del flujo de la comunicación entre el agente y el gestor de agentes}}{34}{figure.caption.125}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{36}{figure.caption.128}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{37}{figure.caption.130}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{42}{figure.caption.151}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{42}{figure.caption.155}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 

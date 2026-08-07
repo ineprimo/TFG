@@ -36,48 +36,48 @@
 \contentsline {section}{\numberline {3.2}Implementación del sistema BDI}{26}{section*.105}%
 \contentsline {subsection}{\numberline {3.2.1}Compatibilidad con C++ y los Blueprints de Unreal}{26}{subsection*.106}%
 \contentsline {subsection}{\numberline {3.2.2}Definición del modelo de datos}{27}{subsection*.107}%
-\contentsline {subsection}{\numberline {3.2.3}Implementación del comportamiento de los agentes en el motor de videojuegos}{29}{subsection*.112}%
-\contentsline {subsubsection}{\numberline {3.2.3.1}Identificación del agente}{31}{subsubsection*.118}%
-\contentsline {subsubsection}{\numberline {3.2.3.2}Comunicación con el gestor de agentes}{32}{subsubsection*.120}%
-\contentsline {subsection}{\numberline {3.2.4}Modelo BDI interno del agente}{33}{subsection*.122}%
-\contentsline {subsubsection}{\numberline {3.2.4.1}Bucle principal de un agente \textcolor {red}{WIP}}{33}{subsubsection*.123}%
-\contentsline {subsection}{\numberline {3.2.5}Flujo y modelo de las intenciones}{34}{subsection*.125}%
-\contentsline {subsection}{\numberline {3.2.6}Implementación del gestor de agentes}{36}{subsection*.127}%
-\contentsline {chapter}{\numberline {4}LLMs}{39}{chapter*.128}%
-\contentsline {section}{\numberline {4.1}Modelo local}{39}{section*.129}%
-\contentsline {section}{\numberline {4.2}Servidor en python}{39}{section*.130}%
-\contentsline {section}{\numberline {4.3}Cliente en Unreal Engine}{40}{section*.131}%
-\contentsline {subsection}{\numberline {4.3.1}BDI\_Agent}{40}{subsection*.132}%
-\contentsline {subsection}{\numberline {4.3.2}Agent\_Manager}{40}{subsection*.133}%
-\contentsline {subsection}{\numberline {4.3.3}Pelea con los blueprints}{40}{subsection*.134}%
-\contentsline {section}{\numberline {4.4}Modelos}{40}{section*.135}%
-\contentsline {subsection}{\numberline {4.4.1}Uso}{40}{subsection*.140}%
-\contentsline {section}{\numberline {4.5}Lobotomizacion}{40}{section*.141}%
-\contentsline {subsection}{\numberline {4.5.1}Guidance}{40}{subsection*.142}%
-\contentsline {subsection}{\numberline {4.5.2}Prompt engineering}{41}{subsection*.149}%
-\contentsline {subsection}{\numberline {4.5.3}Jaja llevabamos todo el cuatri sin correrlo en gpu lmao}{41}{subsection*.150}%
-\contentsline {chapter}{\numberline {5}Evaluación y pruebas}{43}{chapter*.152}%
-\contentsline {section}{\numberline {5.1}Hipótesis}{43}{section*.153}%
-\contentsline {section}{\numberline {5.2}Objetivos}{44}{section*.154}%
-\contentsline {section}{\numberline {5.3}Requisitos previos}{44}{section*.160}%
-\contentsline {section}{\numberline {5.4}Metodologia de evaluación}{44}{section*.166}%
-\contentsline {section}{\numberline {5.5}Entorno virtual definido}{45}{section*.167}%
-\contentsline {subsection}{\numberline {5.5.1}Agentes}{45}{subsection*.168}%
-\contentsline {subsection}{\numberline {5.5.2}Posibles Intentions}{45}{subsection*.169}%
-\contentsline {subsubsection}{\numberline {5.5.2.1}Posibles Acciones}{47}{subsubsection*.170}%
-\contentsline {subsection}{\numberline {5.5.3}Posibles Desires}{48}{subsection*.171}%
-\contentsline {subsection}{\numberline {5.5.4}Posibles Beliefs}{48}{subsection*.172}%
-\contentsline {section}{\numberline {5.6}Resultados}{48}{section*.173}%
-\contentsline {subsection}{\numberline {5.6.1}Cuestionario}{48}{subsection*.174}%
-\contentsline {subsection}{\numberline {5.6.2}Entrevista}{48}{subsection*.175}%
-\contentsline {subsection}{\numberline {5.6.3}Obsevaciones}{48}{subsection*.176}%
-\contentsline {section}{\numberline {5.7}Análisis}{49}{section*.177}%
-\contentsline {chapter}{\numberline {6}Conclusiones y Trabajo Futuro}{51}{chapter*.178}%
-\contentsline {chapter}{Introduction}{53}{chapter*.179}%
+\contentsline {subsection}{\numberline {3.2.3}Implementación del comportamiento de los agentes en el motor de videojuegos}{30}{subsection*.116}%
+\contentsline {subsubsection}{\numberline {3.2.3.1}Identificación del agente}{31}{subsubsection*.122}%
+\contentsline {subsubsection}{\numberline {3.2.3.2}Comunicación con el gestor de agentes}{33}{subsubsection*.124}%
+\contentsline {subsection}{\numberline {3.2.4}Modelo BDI interno del agente}{34}{subsection*.126}%
+\contentsline {subsubsection}{\numberline {3.2.4.1}Bucle principal de un agente \textcolor {red}{WIP}}{34}{subsubsection*.127}%
+\contentsline {subsection}{\numberline {3.2.5}Flujo y modelo de las intenciones}{35}{subsection*.129}%
+\contentsline {subsection}{\numberline {3.2.6}Implementación del gestor de agentes}{37}{subsection*.131}%
+\contentsline {chapter}{\numberline {4}LLMs}{39}{chapter*.132}%
+\contentsline {section}{\numberline {4.1}Modelo local}{39}{section*.133}%
+\contentsline {section}{\numberline {4.2}Servidor en python}{39}{section*.134}%
+\contentsline {section}{\numberline {4.3}Cliente en Unreal Engine}{40}{section*.135}%
+\contentsline {subsection}{\numberline {4.3.1}BDI\_Agent}{40}{subsection*.136}%
+\contentsline {subsection}{\numberline {4.3.2}Agent\_Manager}{40}{subsection*.137}%
+\contentsline {subsection}{\numberline {4.3.3}Pelea con los blueprints}{40}{subsection*.138}%
+\contentsline {section}{\numberline {4.4}Modelos}{40}{section*.139}%
+\contentsline {subsection}{\numberline {4.4.1}Uso}{40}{subsection*.144}%
+\contentsline {section}{\numberline {4.5}Lobotomizacion}{40}{section*.145}%
+\contentsline {subsection}{\numberline {4.5.1}Guidance}{40}{subsection*.146}%
+\contentsline {subsection}{\numberline {4.5.2}Prompt engineering}{41}{subsection*.153}%
+\contentsline {subsection}{\numberline {4.5.3}Jaja llevabamos todo el cuatri sin correrlo en gpu lmao}{41}{subsection*.154}%
+\contentsline {chapter}{\numberline {5}Evaluación y pruebas}{43}{chapter*.156}%
+\contentsline {section}{\numberline {5.1}Hipótesis}{43}{section*.157}%
+\contentsline {section}{\numberline {5.2}Objetivos}{44}{section*.158}%
+\contentsline {section}{\numberline {5.3}Requisitos previos}{44}{section*.164}%
+\contentsline {section}{\numberline {5.4}Metodologia de evaluación}{44}{section*.170}%
+\contentsline {section}{\numberline {5.5}Entorno virtual definido}{45}{section*.171}%
+\contentsline {subsection}{\numberline {5.5.1}Agentes}{45}{subsection*.172}%
+\contentsline {subsection}{\numberline {5.5.2}Posibles Intentions}{45}{subsection*.173}%
+\contentsline {subsubsection}{\numberline {5.5.2.1}Posibles Acciones}{47}{subsubsection*.174}%
+\contentsline {subsection}{\numberline {5.5.3}Posibles Desires}{48}{subsection*.175}%
+\contentsline {subsection}{\numberline {5.5.4}Posibles Beliefs}{48}{subsection*.176}%
+\contentsline {section}{\numberline {5.6}Resultados}{48}{section*.177}%
+\contentsline {subsection}{\numberline {5.6.1}Cuestionario}{48}{subsection*.178}%
+\contentsline {subsection}{\numberline {5.6.2}Entrevista}{48}{subsection*.179}%
+\contentsline {subsection}{\numberline {5.6.3}Obsevaciones}{48}{subsection*.180}%
+\contentsline {section}{\numberline {5.7}Análisis}{49}{section*.181}%
+\contentsline {chapter}{\numberline {6}Conclusiones y Trabajo Futuro}{51}{chapter*.182}%
+\contentsline {chapter}{Introduction}{53}{chapter*.183}%
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{Conclusions and Future Work}{55}{chapter*.180}%
-\contentsline {chapter}{Contribuciones Personales}{57}{chapter*.181}%
+\contentsline {chapter}{Conclusions and Future Work}{55}{chapter*.184}%
+\contentsline {chapter}{Contribuciones Personales}{57}{chapter*.185}%
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Bibliograf\'{\i }a}{59}{chapter*.182}%
-\contentsline {chapter}{\numberline {A}Título del Apéndice A}{63}{chapter*.183}%
-\contentsline {chapter}{\numberline {B}Título del Apéndice B}{65}{chapter*.184}%
+\contentsline {chapter}{Bibliograf\'{\i }a}{59}{chapter*.186}%
+\contentsline {chapter}{\numberline {A}Título del Apéndice A}{63}{chapter*.187}%
+\contentsline {chapter}{\numberline {B}Título del Apéndice B}{65}{chapter*.188}%
