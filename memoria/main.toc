@@ -57,27 +57,21 @@
 \contentsline {subsection}{\numberline {4.5.2}Prompt engineering}{41}{subsection*.153}%
 \contentsline {subsection}{\numberline {4.5.3}Jaja llevabamos todo el cuatri sin correrlo en gpu lmao}{41}{subsection*.154}%
 \contentsline {chapter}{\numberline {5}Evaluación y pruebas}{43}{chapter*.156}%
-\contentsline {section}{\numberline {5.1}Hipótesis}{43}{section*.157}%
-\contentsline {section}{\numberline {5.2}Objetivos}{44}{section*.158}%
-\contentsline {section}{\numberline {5.3}Requisitos previos}{44}{section*.164}%
-\contentsline {section}{\numberline {5.4}Metodologia de evaluación}{44}{section*.170}%
-\contentsline {section}{\numberline {5.5}Entorno virtual definido}{45}{section*.171}%
-\contentsline {subsection}{\numberline {5.5.1}Agentes}{45}{subsection*.172}%
-\contentsline {subsection}{\numberline {5.5.2}Posibles Intentions}{45}{subsection*.173}%
-\contentsline {subsubsection}{\numberline {5.5.2.1}Posibles Acciones}{47}{subsubsection*.174}%
-\contentsline {subsection}{\numberline {5.5.3}Posibles Desires}{48}{subsection*.175}%
-\contentsline {subsection}{\numberline {5.5.4}Posibles Beliefs}{48}{subsection*.176}%
-\contentsline {section}{\numberline {5.6}Resultados}{48}{section*.177}%
-\contentsline {subsection}{\numberline {5.6.1}Cuestionario}{48}{subsection*.178}%
-\contentsline {subsection}{\numberline {5.6.2}Entrevista}{48}{subsection*.179}%
-\contentsline {subsection}{\numberline {5.6.3}Obsevaciones}{48}{subsection*.180}%
-\contentsline {section}{\numberline {5.7}Análisis}{49}{section*.181}%
-\contentsline {chapter}{\numberline {6}Conclusiones y Trabajo Futuro}{51}{chapter*.182}%
-\contentsline {chapter}{Introduction}{53}{chapter*.183}%
+\contentsline {section}{\numberline {5.1}Hipótesis/Objetivos}{43}{section*.157}%
+\contentsline {section}{\numberline {5.2}Requisitos}{43}{section*.158}%
+\contentsline {section}{\numberline {5.3}Metodologia de evaluación}{44}{section*.163}%
+\contentsline {section}{\numberline {5.4}Entorno virtual definido}{44}{section*.164}%
+\contentsline {section}{\numberline {5.5}Resultados}{44}{section*.165}%
+\contentsline {subsection}{\numberline {5.5.1}Cuestionario}{44}{subsection*.166}%
+\contentsline {subsection}{\numberline {5.5.2}Entrevista}{44}{subsection*.167}%
+\contentsline {subsection}{\numberline {5.5.3}Obsevaciones}{44}{subsection*.168}%
+\contentsline {section}{\numberline {5.6}Análisis}{45}{section*.169}%
+\contentsline {chapter}{\numberline {6}Conclusiones y Trabajo Futuro}{47}{chapter*.170}%
+\contentsline {chapter}{Introduction}{49}{chapter*.171}%
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{Conclusions and Future Work}{55}{chapter*.184}%
-\contentsline {chapter}{Contribuciones Personales}{57}{chapter*.185}%
+\contentsline {chapter}{Conclusions and Future Work}{51}{chapter*.172}%
+\contentsline {chapter}{Contribuciones Personales}{53}{chapter*.173}%
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Bibliograf\'{\i }a}{59}{chapter*.186}%
-\contentsline {chapter}{\numberline {A}Título del Apéndice A}{63}{chapter*.187}%
-\contentsline {chapter}{\numberline {B}Título del Apéndice B}{65}{chapter*.188}%
+\contentsline {chapter}{Bibliograf\'{\i }a}{55}{chapter*.174}%
+\contentsline {chapter}{\numberline {A}Título del Apéndice A}{59}{chapter*.175}%
+\contentsline {chapter}{\numberline {B}Título del Apéndice B}{61}{chapter*.176}%
