@@ -25,7 +25,7 @@
 \contentsline {figure}{\numberline {3.12}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{35}{figure.caption.128}%
 \contentsline {figure}{\numberline {3.13}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{37}{figure.caption.130}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{42}{figure.caption.155}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Definitivamente se esta usando la gpu}}{44}{figure.caption.166}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
