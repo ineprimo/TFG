@@ -1,5 +1,8 @@
 import os
 import guidance
+import json
+import logging
+from datetime import datetime
 from llama_cpp import Llama
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
@@ -30,6 +33,7 @@ database = {
 print(f"{INFO}[STATUS] Iniciando servidor y cargando el modelo en memoria...")
 
 BASE_DIR = Path(__file__).resolve().parent
+
 # Mistral RP es un modelo entrenado para ser mas creativo, bueno para rpgs guiño guiño, puede ser interesante compararlo con el normal tmb
 MISTRAL_ROLEPLAY_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-12B-ArliAI-RPMax-v1.2-Q6_K.gguf")
 MISTRAL_PATH = os.path.join(BASE_DIR, "Modelos", "Mistral-Nemo-Instruct-2407-Q6_K.gguf")
@@ -38,8 +42,38 @@ LLAMA_PATH = os.path.join(BASE_DIR, "Modelos", "Meta-Llama-3.1-8B-Instruct-Q6_K.
 # Modelo grande de gemma por si queremos usarlo (aunque tarda mucho)
 GEMMA_PATH = os.path.join(BASE_DIR, "Modelos", "google_gemma-4-31B-it-Q5_K_S.gguf")
 
+MODELO_ACTIVO = LLAMA_PATH
+
+# Cosas de la telemtria
+# Se genera el nombre del archivo con la fecha y el nombre del modelo
+nombre_modelo = os.path.splitext(os.path.basename(MODELO_ACTIVO))[0]
+timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+nombre_archivo = f"{nombre_modelo}_{timestamp}.jsonl"
+LOG_FILE = os.path.join(BASE_DIR, nombre_archivo)
+
+# Creamos un logger específico para no interferir con los logs internos de Flask
+jsonl_logger = logging.getLogger("JSONL_LOGGER")
+jsonl_logger.setLevel(logging.INFO)
+
+# FileHandler asegura que el archivo se abre en modo 'append' de forma segura
+file_handler = logging.FileHandler(LOG_FILE, encoding='utf-8')
+file_handler.setFormatter(logging.Formatter('%(message)s'))
+jsonl_logger.addHandler(file_handler)
+
+# Funcion para registrar cada peticion en el archivo
+def registrar_interaccion(endpoint, agente, contexto, resultado):
+    registro = {
+        "timestamp": datetime.now().isoformat(),
+        "endpoint": endpoint,
+        "agente": agente,
+        "contexto": contexto,
+        "resultado": resultado
+    }
+    
+    jsonl_logger.info(json.dumps(registro, ensure_ascii=False))
+
 cpp_model = Llama(
-    model_path=LLAMA_PATH,
+    model_path=MODELO_ACTIVO,
     n_gpu_layers=20,
     n_ctx=2048,
     use_mmap=False,
@@ -119,6 +153,18 @@ Based on your BDI state, generate a short and immersive response to the player."
 
         print(f"{EXITO}[LLM] --- Respuesta generada ---\n{lm}\n[LLM] --- Fin de la respuesta ---")
 
+        registrar_interaccion(
+            endpoint="/generar_respuesta",
+            agente=agent,
+            contexto={
+                "user_prompt": user_prompt,
+                "beliefs": beliefs_texto,
+                "desires": desires_texto,
+                "intentions": intentions_texto
+            },
+            resultado=datos_limpios
+        )
+
         # Devolver la respuesta a quien hizo la llamada rest
         return jsonify({
             "response": datos_limpios
@@ -168,11 +214,20 @@ Based on these beliefs, calculate your most logical desire and target."""
 
         print(f"{EXITO}[LLM] --- Evaluación del deseo generada ---\n{lm}\n[LLM] --- Fin de la evaluación ---")
 
-        return jsonify({
+        resultado_json = {
             "desire-type": lm["desire-type"],
             "who": lm["who"],
             "target": lm["target"]
-        }), 200
+        }
+
+        registrar_interaccion(
+            endpoint="/evaluar_beliefs",
+            agente=agent,
+            contexto=beliefs_texto,
+            resultado=resultado_json
+        )
+
+        return jsonify(resultado_json), 200
         
     except Exception as e:
         print(f"\n{ERROR}[LLM] Error generando el deseo")
@@ -217,11 +272,20 @@ Based on these desires, calculate your most logical intention and target."""
 
         print(f"{EXITO}[LLM] --- Evaluación de la intencion generada ---\n{lm}\n[LLM] --- Fin de la evaluación ---")
 
-        return jsonify({
+        resultado_json = {
             "intention-type": lm["intention-type"],
             "who": lm["who"],
             "target": lm["target"]
-        }), 200
+        }
+
+        registrar_interaccion(
+            endpoint="/evaluar_desires",
+            agente=agent,
+            contexto=desires_texto,
+            resultado=resultado_json
+        )
+
+        return jsonify(resultado_json), 200
         
     except Exception as e:
         print(f"\n{ERROR}[LLM] Error generando la intencion")
