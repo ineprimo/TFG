@@ -44,34 +44,29 @@
 \contentsline {subsection}{\numberline {3.2.5}Flujo y modelo de las intenciones}{36}{subsection*.129}%
 \contentsline {subsection}{\numberline {3.2.6}Implementación del gestor de agentes}{37}{subsection*.131}%
 \contentsline {subsubsection}{\numberline {3.2.6.1}Gestión de peticiones y comunicación HTTP con el modelo}{38}{subsubsection*.132}%
-\contentsline {chapter}{\numberline {4}LLMs}{41}{chapter*.143}%
+\contentsline {chapter}{\numberline {4}LLMs y servidor python}{41}{chapter*.143}%
 \contentsline {section}{\numberline {4.1}Modelo local}{41}{section*.144}%
-\contentsline {section}{\numberline {4.2}Servidor en python}{41}{section*.145}%
-\contentsline {section}{\numberline {4.3}Cliente en Unreal Engine}{42}{section*.146}%
-\contentsline {subsection}{\numberline {4.3.1}BDI\_Agent}{42}{subsection*.147}%
-\contentsline {subsection}{\numberline {4.3.2}Agent\_Manager}{42}{subsection*.148}%
-\contentsline {subsection}{\numberline {4.3.3}Pelea con los blueprints}{42}{subsection*.149}%
-\contentsline {section}{\numberline {4.4}Modelos}{42}{section*.150}%
-\contentsline {subsection}{\numberline {4.4.1}Uso}{42}{subsection*.155}%
-\contentsline {section}{\numberline {4.5}Lobotomizacion}{42}{section*.156}%
-\contentsline {subsection}{\numberline {4.5.1}Guidance}{42}{subsection*.157}%
-\contentsline {subsection}{\numberline {4.5.2}Prompt engineering}{43}{subsection*.164}%
-\contentsline {subsection}{\numberline {4.5.3}Jaja llevabamos todo el cuatri sin correrlo en gpu lmao}{43}{subsection*.165}%
-\contentsline {chapter}{\numberline {5}Evaluación y pruebas}{45}{chapter*.167}%
-\contentsline {section}{\numberline {5.1}Hipótesis/Objetivos}{45}{section*.168}%
-\contentsline {section}{\numberline {5.2}Requisitos}{45}{section*.169}%
-\contentsline {section}{\numberline {5.3}Metodologia de evaluación}{46}{section*.174}%
-\contentsline {section}{\numberline {5.4}Entorno virtual definido}{46}{section*.175}%
-\contentsline {section}{\numberline {5.5}Resultados}{46}{section*.176}%
-\contentsline {subsection}{\numberline {5.5.1}Obsevaciones}{46}{subsection*.177}%
-\contentsline {subsection}{\numberline {5.5.2}Cuestionario}{46}{subsection*.178}%
-\contentsline {section}{\numberline {5.6}Análisis}{47}{section*.179}%
-\contentsline {chapter}{\numberline {6}Conclusiones y Trabajo Futuro}{49}{chapter*.180}%
-\contentsline {chapter}{Introduction}{51}{chapter*.181}%
+\contentsline {section}{\numberline {4.2}Servidor en python}{42}{section*.145}%
+\contentsline {section}{\numberline {4.3}Modelos}{44}{section*.147}%
+\contentsline {section}{\numberline {4.4}Lobotomización}{44}{section*.152}%
+\contentsline {subsection}{\numberline {4.4.1}Guidance}{44}{subsection*.153}%
+\contentsline {subsection}{\numberline {4.4.2}Prompt engineering}{45}{subsection*.173}%
+\contentsline {subsection}{\numberline {4.4.3}Jaja llevabamos todo el cuatri sin correrlo en gpu lmao}{46}{subsection*.187}%
+\contentsline {chapter}{\numberline {5}Evaluación y pruebas}{49}{chapter*.197}%
+\contentsline {section}{\numberline {5.1}Hipótesis/Objetivos}{49}{section*.198}%
+\contentsline {section}{\numberline {5.2}Requisitos}{49}{section*.199}%
+\contentsline {section}{\numberline {5.3}Metodologia de evaluación}{50}{section*.204}%
+\contentsline {section}{\numberline {5.4}Entorno virtual definido}{50}{section*.205}%
+\contentsline {section}{\numberline {5.5}Resultados}{50}{section*.206}%
+\contentsline {subsection}{\numberline {5.5.1}Obsevaciones}{50}{subsection*.207}%
+\contentsline {subsection}{\numberline {5.5.2}Cuestionario}{50}{subsection*.208}%
+\contentsline {section}{\numberline {5.6}Análisis}{51}{section*.209}%
+\contentsline {chapter}{\numberline {6}Conclusiones y Trabajo Futuro}{53}{chapter*.210}%
+\contentsline {chapter}{Introduction}{55}{chapter*.211}%
 \babel@toc {english}{}\relax 
-\contentsline {chapter}{Conclusions and Future Work}{53}{chapter*.182}%
-\contentsline {chapter}{Contribuciones Personales}{55}{chapter*.183}%
+\contentsline {chapter}{Conclusions and Future Work}{57}{chapter*.212}%
+\contentsline {chapter}{Contribuciones Personales}{59}{chapter*.213}%
 \babel@toc {spanish}{}\relax 
-\contentsline {chapter}{Bibliograf\'{\i }a}{57}{chapter*.184}%
-\contentsline {chapter}{\numberline {A}Título del Apéndice A}{61}{chapter*.185}%
-\contentsline {chapter}{\numberline {B}Título del Apéndice B}{63}{chapter*.186}%
+\contentsline {chapter}{Bibliograf\'{\i }a}{61}{chapter*.214}%
+\contentsline {chapter}{\numberline {A}Título del Apéndice A}{65}{chapter*.215}%
+\contentsline {chapter}{\numberline {B}Título del Apéndice B}{67}{chapter*.216}%
