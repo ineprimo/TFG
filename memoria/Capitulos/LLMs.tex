@@ -45,9 +45,9 @@ En el repositorio del proyecto hay configuradas rutas para cuatro modelos cuanti
     \item \textbf{Mistral Nemo (\textit{Colt Seavers} o \textit{Colt}):} La variante estándar del mismo modelo que Seb, que actúa como el ''doble de acción'' sin el detalle narrativo de Seb.
 \end{enumerate}
 
-\section{Lobotomización}
+\section{Generación estructurada y optimización}
 
-El término "lobotomización" se utiliza para describir al proceso de evitar que la generación del modelo se salga del espacio de respuestas esperado lo máximo posible así como de reducir el tiempo de generación de tokens. El objetivo es eliminar la improvisación de texto para que el motor reciba únicamente datos parseables (estructuras ya definidas). Para esto se ha utilizado principalmente la librería \textit{guidance} y unos prompts específicos para ayudar al modelo a tener más contexto.
+En esta sección se aborda el proceso de evitar que la generación del modelo se salga del espacio de respuestas esperado lo máximo posible así como de reducir el tiempo de generación de tokens. El objetivo es eliminar la improvisación de texto para que el motor reciba únicamente datos parseables (estructuras ya definidas). Para esto se ha utilizado principalmente la librería \textit{guidance} y unos prompts específicos para ayudar al modelo a tener más contexto.
 
 \subsection{Guidance}
 
@@ -85,7 +85,7 @@ Al utilizar \texttt{select()}, la librería obliga al modelo a generar un token 
 
 Para las respuestas de texto libre en \texttt{/generar\_respuesta}, se acota la longitud máxima mediante los parámetros \texttt{gen(name="texto", max\_tokens=20, stop=".")}, obligando al modelo a responder con una única frase directa en lugar de ponerse a redactar párrafos extensos que puedan aumentar demasiado el tiempo de generación de tokens sin control. Estos parámetros se pueden modificar según la necesidad.
 
-\subsection{Prompt engineering}
+\subsection{Desarrollo de las instrucciones para el modelo}
 
 El diseño de las instrucciones para los modelos se centró en darle a estos un contexto lo más preciso posible dentro del mundo de un videojuego. Esto era importante para evitar que los propios filtros del modelo de lenguaje bloqueasen la selección de acciones hostiles o violentas cuando las creencias del agente así lo exigían (cosa bastante común en videojuegos). \\
 
