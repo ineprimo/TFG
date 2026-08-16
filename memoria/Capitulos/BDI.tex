@@ -1,9 +1,7 @@
 \chapter{Diseño de un sistema BDI en un motor de videojuegos}
 \label{cap:BDI}
-\chapterquote{contador de 'me cago en Unreal': 21}{Inés Olimpia Primo López}
 
-
-Se quería desarrollar un sistema de comportamiento para agentes basado en el sistema BDI ya que se considera que el concepto de priorizar tanto las creencias como deseos e intenciones de un individuo puede llegar a dar resultados más creibles a la hora de simular cualquier situación. \\
+Se plantea desarrollar un sistema de comportamiento para agentes basado en el sistema BDI ya que se considera que el concepto de priorizar tanto las creencias como deseos e intenciones de un individuo puede llegar a dar resultados más creibles a la hora de simular cualquier situación. \\
 
 En este capítulo se desarrolla y explica la parte de la implementación del sistema BDI en el motor de videojuegos Unreal Engine, se describe el funcionamiento principal de la parte interactuable con el usuario del sistema de simulación junto con el proceso de ampliación para desarrolladores que usen el sistema. \\
 
@@ -27,14 +25,14 @@ Los agentes se ejecutan individualmente, si estos tienen intenciones que hacer e
 
 Por otro lado, los agentes han de saber qué intenciones tienen segun sus creencias y sus deseos. En otras interpretaciones del sistema BDI se hace uso de un sistema de reglas para definir el funcionamiento objetivo del mundo con las cuales se define, mediante un conjunto de creencias y de deseos, la intención resultante. \\
 
-En la versión propuesta en este trabajo se plantea el uso de un modelo de lenguaje como el creador de las reglas del mundo (véase el capítulo 4), es por esta razón que se presenta también el uso de un gestor de agentes que conecte los agentes con el modelo de lenguaje para que este pueda informarle al agente cuál es la intención que más cuadra con su conjunto de creencias y deseos. 
+En la versión propuesta en este trabajo se plantea el uso de un modelo de lenguaje como el creador de las reglas del mundo (capítulo 4), es por esta razón que se presenta también el uso de un gestor de agentes que conecte los agentes con el modelo de lenguaje para que este pueda informarle al agente cuál es la intención que más cuadra con su conjunto de creencias y deseos. 
 
 \subsection{Descripción de las partes del flujo}
 
 En este punto se profundizará en la teoría de cada una de las partes del flujo del sistema BDI explicado anteriormente. \\
 
 % gestor de agentes
-En primer lugar, el gestor de agentes será una estructura de datos que deberá guardar cada uno de los agentes presentes en la escena asi como la conexión con el lenguaje de modelo anteriormente mencionado (véase el capítulo 4). Esta parte del sistema tiene como función principal coger la información de los agentes, la cual incluye tanto el conjunto de creencias como el conjunto de deseos, y preguntarle al modelo de lenguaje qué intenciones deberia tener el agente segun su visión del mundo. De esta manera, el gestor de agentes también es responsable de actualizar las intenciones de cada uno de los agentes de la escena; sin la aportación del gestor, los agentes no podrian actuar ante sus deseos ya que nunca llegarían a tener intenciones que ejecutar. \\
+En primer lugar, el gestor de agentes será una estructura de datos que deberá guardar cada uno de los agentes presentes en la escena asi como la conexión con el lenguaje de modelo anteriormente mencionado (capítulo 4). Esta parte del sistema tiene como función principal coger la información de los agentes, la cual incluye tanto el conjunto de creencias como el conjunto de deseos, y preguntarle al modelo de lenguaje qué intenciones deberia tener el agente segun su visión del mundo. De esta manera, el gestor de agentes también es responsable de actualizar las intenciones de cada uno de los agentes de la escena; sin la aportación del gestor, los agentes no podrian actuar ante sus deseos ya que nunca llegarían a tener intenciones que ejecutar. \\
 
 % intenciones
 En segundo lugar, como se ha mencionado en el punto anterior, las intenciones, al poder completarse de distintas maneras, están formadas por distintas capas: \\
@@ -47,7 +45,7 @@ Inicialmente, toda intención puede estar definida por varios planes; esto impli
     \caption{Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes.}
 \end{figure} 
 
-Si, por ejemplo un agente, llámese María, pretende matar a otro agente, llámese Lucía, María podria tomar distintas rutas para llegar a su objetivo: podria coger un cuchillo y apuñalarla; podría coger un arma y disparar; podría pagar a un tercer agente para que la matara; podría atropellarla (véase la figura 3.2). Todas estas formas de completar el objetivo se consideran planes, dependiendo del agente que este ejecutando esa intención deberá elegir uno u otro. \\
+Si, por ejemplo un agente, llámese María, pretende matar a otro agente, llámese Lucía, María podria tomar distintas rutas para llegar a su objetivo: podria coger un cuchillo y apuñalarla; podría coger un arma y disparar; podría pagar a un tercer agente para que la matara; podría atropellarla (figura 3.2). Todas estas formas de completar el objetivo se consideran planes, dependiendo del agente que este ejecutando esa intención deberá elegir uno u otro. \\
 
 A continuación, todo plan ha de estar compuesto por distintas tareas ya que podrian existir distintas acciones que se repitan no solo en el el mismo plan si no en planes distintos. Para hacer una construcción más escalable y cómoda de los planes, se ha tomado la decisión represetar los planes como una sucesión lineal de acciones llamadas tareas. \\
 
@@ -86,7 +84,7 @@ Principalmente, los agentes serán capaces de moverse por la escena y ejecutar l
 % definiciones, base de datos
 Finalmente, se propone una parte adicional conectada al gestor de agentes que guarde las definiciones y la descripción de los tipos de datos que se vayan a usar asi como una base de datos para guardar los posibles datos con los que se trabajará en la escena. \\
 
-Mientras que la parte de definiciones es una parte meramente auxiliar para los desarrolladores, la parte de la base de datos define el límite de las acciones y posibilidades viables en la escena puesto que, aun estando presidido por un modelo de lenguaje (véase el capítulo 4), la escena ha de contenerse en unos parámetros para que sea simulable. Las posibles creencias, deseos e intenciones han de ser previamente definidas por el desarrollador, en especial las intenciones, ya que estas han de ser implementadas en el motor de simulación elejido. \\
+Mientras que la parte de definiciones es una parte meramente auxiliar para los desarrolladores, la parte de la base de datos define el límite de las acciones y posibilidades viables en la escena puesto que, aun estando presidido por un modelo de lenguaje (capítulo 4), la escena ha de contenerse en unos parámetros para que sea simulable. Las posibles creencias, deseos e intenciones han de ser previamente definidas por el desarrollador, en especial las intenciones, ya que estas han de ser implementadas en el motor de simulación elejido. \\
 
 
 \section{Implementación del sistema BDI}
@@ -97,11 +95,11 @@ En los siguientes puntos se explicarán las distintas partes desarrolladas, just
 
 \subsection{Compatibilidad con C++ y los Blueprints de Unreal}
 
-En el motor se encuentra implementada la parte de las intenciones así como la gestión de agentes e interacciones del jugador o usuario con el sistema. Para conectarlo con el resto del sistema BDI se ha hecho uso de un módulo de C++ conectado después con el sistema en el motor. La parte desarrollada en C++ se encarga de la comunicación con el modelo de lenguaje o LLM (véase el capítulo 4) así como las definiciones de los tipos básicos del modelo. De esta manera, la estructura del sistema BDI implementado en Unreal se ve de la siguiente manera: \\
+En el motor se encuentra implementada la parte de las intenciones así como la gestión de agentes e interacciones del jugador o usuario con el sistema. Para conectarlo con el resto del sistema BDI se ha hecho uso de un módulo de C++ conectado después con el sistema en el motor. La parte desarrollada en C++ se encarga de la comunicación con el modelo de lenguaje o LLM (capítulo 4) así como las definiciones de los tipos básicos del modelo. De esta manera, la estructura del sistema BDI implementado en Unreal se ve de la siguiente manera: \\
 
 Para el desarrollo de este sistema es necesaria una interfaz visual e interactuable con el fin de poner a prueba el nivel de coherencia e inmersion de la simulación. Unreal Engine 5 es uno de los motores principales en la industria del videojuego, el cual cuenta con varios sistemas y herramientas ya implementadas para un proceso de trabajo más ágil. En este proyeco, Unreal Engine sirve como la plataforma para la simulación física y visual en este proyecto.\\
 
-Unreal Engine esta programado en el lenguaje de progaramación C++; está orientado principalmente a su uso mediante el \textit{visual scripting} o más conocido como \textit{blueprints}. El desarrollo con esta herramienta es una manera sencilla y visual de crear sistemas con ayuda de las funciones ya hechas por la plataforma, aún asi, existe la opción de usar C++ para crear sistemas propios y conectarlos con el motor puesto que este funciona con C++ por debajo. \\ 
+Unreal Engine esta programado en el lenguaje de progaramación C++; está orientado principalmente a su uso mediante el \textit{visual scripting} o más conocido como \textit{blueprints}. El desarrollo con esta herramienta es una manera sencilla y visual de crear sistemas con ayuda de las funciones ya hechas por la plataforma, aún asi, siempre se puede volver y usar C++ para crear sistemas propios y conectarlos con el motor puesto que este funciona con C++ por debajo. \\ 
 
 Su compatibilidad con C++ asi como su capacidad de aligerar implementaciones internas con los \textit{blueprints} son parte de las razones por las cuales se ha elegido este motor como la plataforma principal para la simulación del sistema multiagente. Asimismo, se ha querido aprovechar este proyecto para expandir el conocimiento en el motor y entender parte de su funcionamiento.\\
 
@@ -116,7 +114,7 @@ Para la definición del modelo de datos del sistema BDI dentro de un motor como 
 
 Al estar creando un entorno interactivo es necesario tener en cuenta que las posibles interacciones y componentes de este mundo están limitadas tanto por el motor como por el desarrollador. Este, por lo tanto, ha de ser consciente de qué incluir en su simulación y encontrar una manera de representarlo internamente.\\
 
-El proyecto por lo tanto cuenta con diversos tipos de identificaciones para las representaciones de la habilidad cognitiva posible de los agente unificados en un solo archivo. Para su correcta representación se ha considerado definir estas interacciones o posibilidades mediante el tipo de dato \textit{enum class uint8} de Unreal Engine 5. Esta identificación incluye tanto los nombres de los posibles agentes, como los títulos de las posibles creencias, deseos e intenciones que un agent puede llegar a tener en cierto momento. Se ha decidio usar directamente un tipo de Unreal Engine 5 ya que se necesita que este tipo de dato este disponible en el motor para su creación (\textcolor{red}{véase sección 3.5}), es por esto que también se ha incluido la cabecera de Unreal Engine 5 correspondiente para que este campo se pueda visualizar en los \textit{Blueprints} de Unreal Engine 5.\\
+El proyecto por lo tanto cuenta con diversos tipos de identificaciones para las representaciones de la habilidad cognitiva posible de los agente unificados en un solo archivo. Para su correcta representación se ha considerado definir estas interacciones o posibilidades mediante el tipo de dato \textit{enum class uint8} de Unreal Engine 5. Esta identificación incluye tanto los nombres de los posibles agentes, como los títulos de las posibles creencias, deseos e intenciones que un agent puede llegar a tener en cierto momento. Se ha decidio usar directamente un tipo de Unreal Engine 5 ya que se necesita que este tipo de dato este disponible en el motor para su creación (\textcolor{red}{sección 3.5}), es por esto que también se ha incluido la cabecera de Unreal Engine 5 correspondiente para que este campo se pueda visualizar en los \textit{Blueprints} de Unreal Engine 5.\\
 
 Todos los tipos de datos de tipo \textit{enum class} cuentan con un primer valor para los casos en los que el valor deba ser nulo: tanto en las creencias como deseos e intenciones se cuenta con un valor \textit{None}; en el caso del identificador del agente no solo se cuenta con el valor para los datos no identificádos (\textit{No\_one}), también se incluyen las identificaciones para referirse a uno mismo (\textit{Me}) y a un agente desconocido pero no nulo (\textit{Unknown}).\\
 
@@ -127,7 +125,7 @@ Asimismo, también se han de definir las propias estructuras de datos de los con
     \item \textbf{Deseo}: Asi como en el punto anterior, el \textit{struct} Desires se asemeja considerablemente al de Beliefs puesto que este cuenta con: (1) el tipo de deseo con el \textit{enum} correspondiente, (2) el nombre del deseo, (3) el agente sujeto del deseo, y (4) el agente en el que recae la acción del deseo. También cuenta con un metódo para facilitar la comparacion entre distintos deseos.
     \item \textbf{Intención}: Finalmente, las intenciones se definien mediante la misma estructura que los deseos: (1) el tipo de intención, (2) el \textit{string} con el nombre de la inteción, (3) el agente sujeto, (4) el agente en el que reace la acción, así como un metodo de comparación. \\
 
-Las intenciones también cuentan con una representación dentro de Unreal Engine 5 (\textcolor{red}{véase sección 3.3}), que es la que realmente se usa a la hora de ejecutar el sistema, pero por razones de coherencia, diversas pruebas posteriores y por no perder su capacidad de expansión, se ha mantenido tanto su representación en C++ como en Unreal Engine 5.\\
+Las intenciones también cuentan con una representación dentro de Unreal Engine 5 (\textcolor{red}{sección 3.3}), que es la que realmente se usa a la hora de ejecutar el sistema, pero por razones de coherencia, diversas pruebas posteriores y por no perder su capacidad de expansión, se ha mantenido tanto su representación en C++ como en Unreal Engine 5.\\
 \end{enumerate}
 
 \begin{figure}[h!]
@@ -188,7 +186,7 @@ Para el desarrollo del agente en el sistema BDI se ha implementado el componente
 
 \subsubsection{Identificación del agente}
 
-Para indentificar al agente se cuenta tanto con una clave string asociada a su nombre asi como un identificador basado en el \textit{enum} AgentID definido en las definiciones (véase la sección \textcolor{red}{Definiciones 3.1.X}). Mediante al enum conseguimos identificar internamente al agente en el sistema BDI, es por esto que es crítico que el agente tenga un identificador único y no coincidente con ningún otro agente dentro de la escena. \\ 
+Para indentificar al agente se cuenta tanto con una clave string asociada a su nombre asi como un identificador basado en el \textit{enum} AgentID definido en las definiciones (sección \textcolor{red}{3.1.X}). Mediante al enum conseguimos identificar internamente al agente en el sistema BDI, es por esto que es crítico que el agente tenga un identificador único y no coincidente con ningún otro agente dentro de la escena. \\ 
 
 Esto se debe a que, como el gestor de agentes guarda una única referencia de cada uno de los agentes de la simulación para poder conectarles con el modelo de lenguaje que les proporciona las intenciones relevantes con su conjunto de creencias y deseos, todo agente que no este conectado con el gestor no será un agente participante en la simulación. El hecho de tener varios agentes con el mismo identificador no rompe la simulación, pero se considera inútil.\\
 
@@ -207,7 +205,7 @@ En el caso en el que existan varios agentes con el mismo identificador dentro de
 
 \subsubsection{Comunicación con el gestor de agentes}
 
-Los agentes estan planteados de manera que no son conocedores de las normas y reglas por las que se define el mundo, es por esto que no pueden tomar una decisión completa solamente con su entendimiento del mundo a su alrededor. Para poder tomar una decisión, el agente debe comunicarse con el gestor de agentes (véase sección 3.1.1). Para su implementación se incluye una referencia al tipo de dato \textit{UActor\_Manager} en la cual se guarda el \textit{blueprint} creado en el editor de Unreal Engine.\\
+Los agentes estan planteados de manera que no son conocedores de las normas y reglas por las que se define el mundo, es por esto que no pueden tomar una decisión completa solamente con su entendimiento del mundo a su alrededor. Para poder tomar una decisión, el agente debe comunicarse con el gestor de agentes (sección 3.1.1). Para su implementación se incluye una referencia al tipo de dato \textit{UActor\_Manager} en la cual se guarda el \textit{blueprint} creado en el editor de Unreal Engine.\\
 
 \begin{figure}[h!]
     \centering
@@ -219,17 +217,17 @@ En el la figura 3.10 podemos ver como la comunicación principal entre estas dos
 
 \subsection{Modelo BDI interno del agente}
 
-Para que un agente pueda tener una visión concreta del mundo, que no solo defina cómo se va a comportar si no cómo es este agente, se deben almacenar de alguna manera tanto sus creencias como sus deseos, siguiendo el modelo BDI. Para esto, se hace uso de dos vectores de C++ de los tipos \textit{belief} y \textit{Desire} respectivamente profunidzados más adelante (\textcolor{red}{véase sección 3.1}). Es mediante estos dos vectores que se definirá la visión y perspectiva del agente sobre su mundo y sobre las acciones que percibe de otros agentes. \\
+Para que un agente pueda tener una visión concreta del mundo, que no solo defina cómo se va a comportar si no cómo es este agente, se deben almacenar de alguna manera tanto sus creencias como sus deseos, siguiendo el modelo BDI. Para esto, se hace uso de dos vectores de C++ de los tipos \textit{belief} y \textit{Desire} respectivamente profunidzados más adelante (\textcolor{red}{sección 3.1}). Es mediante estos dos vectores que se definirá la visión y perspectiva del agente sobre su mundo y sobre las acciones que percibe de otros agentes. \\
 
-Asimismo, que un agente pueda tener intenciones y acciones que ejecutar, estas se guardan en un conjunto de tipo \textit{array} de Unreal, (\textit{TArray}), del tipo correspondiente al de las intenciones definido para Unreal (\textcolor{red}{véase sección 3.3}). \\
+Asimismo, que un agente pueda tener intenciones y acciones que ejecutar, estas se guardan en un conjunto de tipo \textit{array} de Unreal, (\textit{TArray}), del tipo correspondiente al de las intenciones definido para Unreal (\textcolor{red}{sección 3.3}). \\
 
 Durante el bucle principal, el agente se encarga de procesar los eventos que le corresponden según el gestor de agentes, asi como de la ejecución de las tareas que tenga que ejecutar. Este bucle será profundizado en los puntos siguientes. \\
 
-\subsubsection{Bucle principal de un agente \textcolor{red}{WIP}}
+\subsubsection{Bucle principal de un agente}
 
 Un agente ha de poder ejecutar ciertas acciones imprescindibles para esta propuesta de implementación de un sistema BDI de manera autonoma al gestor de agentes, entre estas acciones tenemos principalmente dos: ejecutar intenciones y procesar eventos; el resto de acciones o interacciones comunes en un agente o personaje de una simulación serán gestionadas por los respectivos componentes que posea. \\
 
-Para la ejecución de estas dos pares del sistema BDI, el agente tendrá un bucle principal aportado por el patrón EC previamente mencionado (véase la sección 3.2.3) en el cual cada componente puede ejecutar un método por cada fotograma del videojuego. En este método, el agente primero procesará los posibles eventos que el gestor de agentes le informe para despues seguir ejecutando la acción que tenga que hacer. \\
+Para la ejecución de estas dos pares del sistema BDI, el agente tendrá un bucle principal aportado por el patrón EC previamente mencionado (sección 3.2.3) en el cual cada componente puede ejecutar un método por cada fotograma del videojuego. En este método, el agente primero procesará los posibles eventos que el gestor de agentes le informe para despues seguir ejecutando la acción que tenga que hacer. \\
 
 Para el procesamiento de los eventos, el agente primero recogerá los eventos del gestor de agentes mediante una llamada a un método auxiliar, el cual devuelve un tipo de estructura especial \textit{FBDI\_UpdateEvent}. En esta estructura se definen los posibles eventos que hay que actualizar, guardando tanto el identificador agente sujeto o emisor de la acción o sentencia, así como el identificador del agente receptor de la sentencia, en el caso de que el receptor sea un objeto, se incluye una variable de tipo \textit{string} para guardar el nombre del objeto. Además, esta estructura de datos también almacena dos conjuntos  de tipo \textit{TArray} de Unreal para poder almacenar tanto los deseos como las creencias que haya que añadir. Para esto, cada uno de los conjuntos es de tipo  \textit{enum} del tipo de creencia o del \textit{enum} del tipo deseo, respectivamente. \\
 
@@ -248,7 +246,7 @@ Después, el agente seguirá ejecutando sus intenciones. Para esto, el agente pr
 
 Como se ha mencionado en la sección anterior, cuando un agente quiere completar una acción este ha de ejecutarla. En esta sección se profundizará sobre el funcionamiento y flujo de la ejecución de las intenciones.\\
 
-Para la ejecución de las intenciones se ha diseñado una estructura de datos \textit{ABDI\_Intention} con la cual pueden interactuar los agentes. Estas estructuras heredan de la clase \textit{AActor} de la que dispone Unreal Engine, esa clase hace que todoa entidad que herede de ella pueda ser tratado como un actor en escena, eso implica que estas entidades podrán ser instanciadas en escena en cualquier momento de la ejecución. De esta manera, podemos permitirle a los agentes tener disintas instancias de una misma intención para que estas, aun siguiendo la misma secuencia de órdenes, se ejecuten como procesos independientes y separados. \\
+Para la ejecución de las intenciones de los agentes se ha diseñado una estructura de datos \textit{ABDI\_Intention} con la cual pueden interactuar los agentes. Estas estructuras heredan de la clase \textit{AActor} de la que dispone Unreal Engine, esa clase hace que todoa entidad que herede de ella pueda ser tratado como un actor en escena, eso implica que estas entidades podrán ser instanciadas en escena en cualquier momento de la ejecución. De esta manera, podemos permitirle a los agentes tener disintas instancias de una misma intención para que estas, aun siguiendo la misma secuencia de órdenes, se ejecuten como procesos independientes y separados. \\
 
 Por otro lado, esta estructura que define las intenciones también cuenta con una referencia al plan que incluye la intención, asi como los identificadores del tipo enumerado \textit{AgentID} del agente que hace la acción y el agente que recibe la accióny el identificador de tipo enumerado \textit{IntentionType} del tipo de intención. Para el uso de las intenciones se han desarrollado ciertas funciones auxiliares que permiten añadir planes según un plan que se le pase a la función, eliminar un plan y ejecutar la propia intención. \\
 
@@ -273,11 +271,11 @@ Como se ha mencionado antes, la clase de las intenciones hereda de la clase que 
 
 El  gestor de agentes es una pieza fundamental del sistema planteado para la comunicación de los agentes con el modelo de lenguaje puesto que es el gestor el que hace los envios al modelo. \\
 
-Para esto, se ha definido el gestor de agentes como un componente que pueda poseer una entidad, heredando de la clase que ofrece Unreal \textit{UActorComponent}. El gestor también cuenta con un cojunto de agentes donde se guardará la referencia de los agentes de la escena en el orden declarado en las definiciones de los identificadores de los agentes (véase el punto 3.2.3.1). \\
+Para esto, se ha definido el gestor de agentes como un componente que pueda poseer una entidad, heredando de la clase que ofrece Unreal \textit{UActorComponent}. El gestor también cuenta con un cojunto de agentes donde se guardará la referencia de los agentes de la escena en el orden declarado en las definiciones de los identificadores de los agentes (sección 3.2.3.1). \\
 
 Por otro lado, el gestor de agentes también tiene referencia en orden a las entidades de las intenciones: como estas son entidades instanciables en escena, se deben guardar en algún lado para que se puedan crear sus instancias cuando toque, es por esto que, para unificar su almacenamiento, se ha decidido guardarlas en el gestor y pasárselas a los agentes una vez instanciadas. También se tiene una referencia a la base de datos desarrollada directamente por código para poder inicializar el estado de los agentes, es decir, sus creencias y deseos iniciales, asi como sus intenciones. \\
 
-Asimismo, el gestor de agentes contiene una cola del tipo \textit{FBDI\_UpdateEvent} para almacenar los eventos que los agentes hayan lanzado en sus respectivas tareas. Estos eventos serán luego los que recojan los agentes para procesar y modificar su visión de la realidad (véase la sección 3.2.4.1). \\
+Asimismo, el gestor de agentes contiene una cola del tipo \textit{FBDI\_UpdateEvent} para almacenar los eventos que los agentes hayan lanzado en sus respectivas tareas. Estos eventos serán luego los que recojan los agentes para procesar y modificar su visión de la realidad (sección 3.2.4.1). \\
 
 
 \textcolor{red}{Esquema guapisimo}
@@ -286,9 +284,9 @@ Asimismo, el gestor de agentes contiene una cola del tipo \textit{FBDI\_UpdateEv
 
 Para gestionar la comunicación entre el motor Unreal Engine 5 y el servidor externo de generación de datos sin bloquear el hilo principal de ejecución del videojuego, el \textit{UActor\_Manager} implementa una arquitectura encargada tanto de encolar como de priorizar y despachar peticiones al servidor. \\
 
-La unidad principal de comunicación es la estructura \texttt{FTicket} (véase la sección 3.2.2). Cada ticket empaqueta la referencia al agente emisor (\texttt{UBDI\_Agent*}), el tipo de solicitud (\texttt{RequestType}) y una carga opcional de texto para las peticiones de diálogo (\texttt{FString payloadText}). \\ 
+La unidad principal de comunicación es la estructura \texttt{FTicket} (sección 3.2.2). Cada ticket empaqueta la referencia al agente emisor (\texttt{UBDI\_Agent*}), el tipo de solicitud (\texttt{RequestType}) y una carga opcional de texto para las peticiones de diálogo (\texttt{FString payloadText}). \\ 
 
-El almacenamiento y procesado de las peticiones pendientes dentro del gestor se realiza mediante un \textit{array} dinámico de la propia API de Unreal Engine (\texttt{TArray<FTicket> pendingTickets}) gestionado específicamente como una cola de prioridad o montículo (\textit{Heap}) gracias a que el propio motor permite usarlo de esta manera con diversos métodos. Mediante las funciones \texttt{HeapPush} y \texttt{HeapPop}, la cola se reordena automáticamente utilizando la sobrecarga del operador de comparación (\texttt{operator<}) definido en \texttt{FTicket} (véase la sección 3.2.2). Esto asegura que las solicitudes con mayor valor númerico en el enumerado \texttt{RequestType} (por ejemplo, interacciones de diálogo) se coloquen en la cima del montículo para ser procesadas con mayor prioridad frente a las evaluaciones de creencias o deseos. \\
+El almacenamiento y procesado de las peticiones pendientes dentro del gestor se realiza mediante un \textit{array} dinámico de la propia API de Unreal Engine (\texttt{TArray<FTicket> pendingTickets}) gestionado específicamente como una cola de prioridad o montículo (\textit{Heap}) gracias a que el propio motor permite usarlo de esta manera con diversos métodos. Mediante las funciones \texttt{HeapPush} y \texttt{HeapPop}, la cola se reordena automáticamente utilizando la sobrecarga del operador de comparación (\texttt{operator<}) definido en \texttt{FTicket} (sección 3.2.2). Esto asegura que las solicitudes con mayor valor númerico en el enumerado \texttt{RequestType} (por ejemplo, interacciones de diálogo) se coloquen en la cima del montículo para ser procesadas con mayor prioridad frente a las evaluaciones de creencias o deseos. \\
 
 Para evitar la saturación de la API REST y prevenir que un único agente monopolice la cola de prioridad (y en consecuencia el servidor), el gestor aplica un protocolo de filtrado junto con el componente \textit{UBDI\_Agent}. A continuación se detallan las diferentes fases del proceso encargado de enviar una petición al servidor con el modelo: \\
 
