@@ -3,6 +3,7 @@ import guidance
 import json
 import logging
 from datetime import datetime
+import time
 from llama_cpp import Llama
 from guidance import models, gen, select
 from flask import Flask, request, jsonify
@@ -63,7 +64,7 @@ jsonl_logger.addHandler(file_handler)
 # Funcion para registrar cada peticion en el archivo
 def registrar_interaccion(endpoint, agente, contexto, resultado):
     registro = {
-        "timestamp": datetime.now().isoformat(),
+        "timestamp": time.time() * 1000,
         "endpoint": endpoint,
         "agente": agente,
         "contexto": contexto,
