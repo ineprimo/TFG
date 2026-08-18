@@ -20,43 +20,60 @@ Ambas hipótesis juzgan de manera general al sistema pero, sobretodo, juzgan la 
 
 Para la evaluación del entorno virutual simulado se ha diseñado un proceso de pruebas basado en la observación de los testers mientras interactúan con la simulación asi como una encuesta para el final de las pruebas. \\
 
-[\textcolor{red}{hablar mas de las pruebas y del cuestionario}]
+Para recoger información relevante sobre el rendimiento de las solicitudes del modelo de lenguaje en las pruebas se ha diseñado un sistema de telemetría. De los datos recogidos con la telemetría se analizán ciertos parámetros relevantes vistos más adelante (sección 5.4.1). \\
+
+Por otro lado, se incluye un cuestionario que rellenan los usuarios tras probar el sistema en el cual valoramos la sensación del usuario respecto del sistema. Con este cuestionario se consigue ver la opinión de las personas que han probado el sistema (sección 5.4.2).
 
 \section{Entorno virtual definido}
 
-Para el entorno virtual se ha definido una escena genérica para poner a prueba el sistema. En esta escena se han creado 4 agentes distintos asi como una serie de intenciones que podrán ejecutar. Asimismo, se han definido un conjunto de deseos y creencias que podrian portar los agentes. \\
-
-
-[\textcolor{red}{parafrasear esta parte}]
-Los agentes implementados para la sesión de pruebas son los siguientes:
+Para el entorno virtual se ha definido una escena genérica para poner a prueba el sistema. En esta escena se han creado 4 agentes distintos asi como una serie de intenciones que podrán ejecutar. Asimismo, se han definido un conjunto de deseos y creencias que podrian portar los agentes. A estos agentes se les ha dado un estado inicial de creencias y deseos: \\
 
 \begin{itemize}
-    \item \textbf{JYP}: JYP es el antiguo CEO de JYP Entertaiment, actualmente es un solista y productor bajo esa misma empresa. Es reconocido por su presencia innegable en la industria, sus incontables momentos graciosos y su capacidad para hacer espectáculos innolvidables.
-    \item \textbf{RuPaul}: RuPaul no es solo una Drag Queen, es la Reina del Drag, un icono en el mundo del Drag.
-    \item \textbf{Jiafei}
-    \item \textbf{Belen Esteban}
-\end{itemize}
+    \item \textbf{JYP}: \\
+    Las creencias de JYP son las siguientes: ama a RuPaul. \\ 
+    Los deseos de JYP son los siguientes: quiere besar a RuPaul.
+    \item \textbf{RuPaul}: \\
+    Las creencias de RuPaul son las siguientes: odia a JYP. \\
+    Los deseos de RuPaul son los siguientes: quiere matar a JYP. 
+    \item \textbf{Jiafei}: \\ 
+    Las creencias de Jiafei son las siguientes: Jiafei tiene una pistola. \\
+    Jiafei comienza sin deseos.
+    \item \textbf{Belén Esteban}: \\     
+    Las creencias de Belén Esteban son las siguientes: Jiafei tiene una pistola. \\
+    Belén Esteban comienza sin deseos.
+\end{itemize} 
 
 \section{Resultados}
 
-[\textcolor{red}{hablar de los resultados}]
+Se ha dividio el análisis de las pruebas en dos secciones: análisis de rendimiento y análisis del cuestionario. Para el primer análisis se ha hecho uso de métodos de telemetría para ver el rendimiento de las solicitudes del modelo mientras que para el segundo análisis se han utilizado las respuestas del cuestionario habilitado a los usuarios tras su prueba con el sistema.
 
 \subsection{Análisis del rendimiento}
-[\textcolor{red}{TELEMETRIA}]
-
 Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado un sistema de telemetría que permite recoger datos pertinentes de la simulación mientras se ejecutan las pruebas. Para eso, se ha decidio recoger los siguientes parámetros:
 
+\begin{enumerate}
+    \item Marca de tiempo en formato UNIX.
+    \item Tipo de solicitud, la cual puede ser o evaluación de creencias, evalucación de deseos o generación de respuestas.
+    \item El nombre del agente desde el que se ejecuta la solicitud.
+    \item Contexto del agente, en el cual se incluyen la colección de creencias si se están evaluando las creencias o la colección de deseos si se están evaluando los deseos. Si se trata de una solicitud para la generación de respuestas el contexto incluye tanto las creencias como los deseos e intenciones junto con el mensaje.
+    \item Resultado de la solicitud en el cual se incluye los agentes implicados junto con el deseo o intención que se haya generado dependiendo del tipo de solicitud. En caso de ser una solicitud de generación de respuesta se devuelve el mensaje generado.
+\end{enumerate} 
+
+Mediante estos parámetros se ha conseguido recoger tres datos a analizar: para valorar la velocidad de raección entre solicitudes se ha calculado el tiempo de espera entre llamadas de generación de solicitudes; para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes tipos de solicitudes; para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una media por tipo de solicitud del tiempo de espera, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. \\
 
 
-introudccion de como se ha montado la telemetria y sus parametros etc \\
-
-analisis del delay general de todos los casos \\
+Para estas pruebas se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/pruebas/telemetria/delay.png}
-    \caption{DELAY.}
+    \caption{Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }
 \end{figure} 
+
+Al analizar el gráfico del tiempo de espera entre solicitudes se puede ver como los primeros casos, en los cuales se usa el modelos Llama 3.1, se mantienen de manera constante en al rededor de 4 segundos de espera hasta que se acercan a las 20 solicitudes, punto en el cual vemos que varían más acercándose a los 5 segundos. Por otro lado, podemos ver como el caso 6 presenta una variación más alta respecto de los 5 casos anteriores aun que use el mismo modelo, esto probablemente se deba a la diferencia de dispositivos en los que se han ejecutado las pruebas. \\
+
+Asimismo, a partir del caso 7, se puede apreciar como en las primeras 5 solicitudes se mantiene en 7 segundos de espera de media para luego pasar a una variación de casi 2 segundos entre solicitudes, llegando a un máximo de 9 segundos de espera aproximadamente. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistal RP. \\
+
+
 
 
 analisis del los tipos de llamadas \\

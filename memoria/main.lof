@@ -28,9 +28,9 @@
 \contentsline {figure}{\numberline {4.1}{\ignorespaces Ejemplo de un pequeño bucle de ejecución del servidor que recibe una petición de cada tipo. Muestra lo que utiliza cada petición y qué devuelve.}}{45}{figure.caption.135}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Definitivamente se esta usando la gpu}}{49}{figure.caption.185}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces DELAY.}}{53}{figure.caption.192}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces DELAY.}}{54}{figure.caption.193}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces DELAY.}}{55}{figure.caption.194}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }}{54}{figure.caption.197}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces DELAY.}}{55}{figure.caption.198}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces DELAY.}}{56}{figure.caption.199}%
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
