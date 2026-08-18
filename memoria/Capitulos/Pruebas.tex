@@ -45,7 +45,7 @@ Para el entorno virtual se ha definido una escena genérica para poner a prueba 
 
 \section{Resultados}
 
-Se ha dividio el análisis de las pruebas en dos secciones: análisis de rendimiento y análisis del cuestionario. Para el primer análisis se ha hecho uso de métodos de telemetría para ver el rendimiento de las solicitudes del modelo mientras que para el segundo análisis se han utilizado las respuestas del cuestionario habilitado a los usuarios tras su prueba con el sistema.
+Se ha dividio el análisis de las pruebas en dos secciones: análisis de rendimiento y análisis del cuestionario. Para el primer análisis se ha hecho uso de métodos de telemetría para ver el tiempo de espera de las solicitudes del modelo mientras que para el segundo análisis se han utilizado las respuestas del cuestionario habilitado a los usuarios tras su prueba con el sistema.
 
 \subsection{Análisis del rendimiento}
 Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado un sistema de telemetría que permite recoger datos pertinentes de la simulación mientras se ejecutan las pruebas. Para eso, se ha decidio recoger los siguientes parámetros:
@@ -58,10 +58,7 @@ Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado
     \item Resultado de la solicitud en el cual se incluye los agentes implicados junto con el deseo o intención que se haya generado dependiendo del tipo de solicitud. En caso de ser una solicitud de generación de respuesta se devuelve el mensaje generado.
 \end{enumerate} 
 
-Mediante estos parámetros se ha conseguido recoger tres datos a analizar: para valorar la velocidad de raección entre solicitudes se ha calculado el tiempo de espera entre llamadas de generación de solicitudes; para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes tipos de solicitudes; para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una media por tipo de solicitud del tiempo de espera, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. \\
-
-
-Para estas pruebas se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
+Mediante estos parámetros se ha conseguido recoger tres datos a analizar: para valorar la velocidad de raección entre solicitudes se ha calculado el tiempo de espera entre llamadas de generación de solicitudes; para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes tipos de solicitudes; para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una media por tipo de solicitud del tiempo de espera, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. Para estas pruebas se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
 
 \begin{figure}[h!]
     \centering
@@ -73,11 +70,9 @@ Al analizar el gráfico del tiempo de espera entre solicitudes se puede ver como
 
 Asimismo, a partir del caso 7, se puede apreciar como en las primeras 5 solicitudes se mantiene en 7 segundos de espera de media para luego pasar a una variación de casi 2 segundos entre solicitudes, llegando a un máximo de 9 segundos de espera aproximadamente. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistal RP. \\
 
-
-
+Se puede apreciar como ambos modelos de Mistral tardan más en generar respuestas de media, llegando a una variación mucho más amplia que el modelo de Llama 3.1. \textcolor{red}{hablar de mistral vs mistral rp}
 
 analisis del los tipos de llamadas \\
-
 \begin{figure}[h!]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/pruebas/telemetria/type1.png}
