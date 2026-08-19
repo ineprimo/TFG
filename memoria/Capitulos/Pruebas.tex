@@ -99,25 +99,42 @@ Por otro lado, se considera el último tipo de solicitud el cual se mantiene sie
     \subfloat[\centering Caso 9 (Mistral RP).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type9.png} }}%
     \qquad
     \subfloat[\centering Caso 10 (Mistral RP).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type10.png} }}%
-    \caption{Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 últimos casos de entre los cuales los casos 7 y 8 hacen uso de Mistral y los casos 9 y 10 hacen uso de Mistral RP}%
+    \caption{Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 últimos casos de entre los cuales los casos 7 y 8 hacen uso de Mistral y los casos 9 y 10 hacen uso de Mistral RP.}%
 \end{figure}
 
 En la figura 5.3 se pueden apreciar los mísmos gráficos que en la figura 5.2 pero con los casos 7, 8, 9 y 10, para los cuales se han usado los modelos de Mistral y Mistral RP respectivamente. En estos casos se ve como generalmente también siguen el patrón indicado por los casos anteriores, la evaluación de creencias es la que más solicitudes tiene en todos los casos, aun que en algunos de ellos la distancia disminuye considerablemente, como en los casos 8 (figura 5.3.b) y 10 (figura 5.3.d). Se entiende que esto se debe a las diferencias entre respuestas entre casos y no a una diferencia sistémica de los modelos. \\
 
 A su vez, los gráficos indican que los dos modelos de Mistral tienen un balance más alto en cuento a tipos de solicitudes que el modelo Llama 3.1 ya que estos modelos reciben más llamadas para generar respuestas de los que recibe el anteriormente visto y no contiene una diferencia tan notable entre evaluaciones de creencias y deseos. Aún asi, la diferencia entre estas dos últimas evaluaciones sigue siendo relevante y razonable. \\ 
 
-
-
-
-analisis de los delays segun los tipos \\
-
-
-\begin{figure}[h!]
+Para el último análisis, se considera un parámetro que valora la media de tiempo de espera entre solicitudes según el tipo de solicitud, con el objetivo de comparar la tardanza en distintos modelos y con distintas solicitudes. Para esto, se calcula el tiempo medio en milisegundos de cada una de las solicitudes en cada uno de los casos, dando lugar a las gráficas de las siguientes figuras 5.4 y 5.5. \\
+ 
+\begin{figure} [!h]%
     \centering
-    \includegraphics[width=1\linewidth]{Imagenes/pruebas/telemetria/typeDelay1.png}
-    \caption{DELAY.}
-\end{figure} 
+    \subfloat[\centering Caso 1 (Llama 3.1).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay1.png} }}%
+    \qquad
+    \subfloat[\centering Caso 2 (Llama 3.1).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type2.png} }}%
+    \qquad
+    \subfloat[\centering Caso 3 (Llama 3.1).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay3.png} }}%
+    \qquad
+    \subfloat[\centering Caso 4 (Llama 3.1).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type4.png}}}%
+    \caption{Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 4 casos representados usan el modelo Llama 3.1.}%
+\end{figure}
 
+En la figura 5.4 se puede apreciar blah blah blah \\
+
+\begin{figure} [!h]%
+    \centering
+    \subfloat[\centering Caso 7 (Mistal).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay7.png} }}%
+    \qquad
+    \subfloat[\centering Caso 8 (Mistral).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type8.png} }}%
+    \qquad
+    \subfloat[\centering Caso 9 (Mistral RP).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay9.png} }}%
+    \qquad
+    \subfloat[\centering Caso 10 (Mistral RP).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type10.png}}}%
+    \caption{Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 2 primeros casos usan el modelo Mistral mientras que los dos últimos usan el modelo Mistral RP.}%
+\end{figure}
+
+Por otro lado, en la figura 5.5 se muestra blah blah blah \\
 
 \subsection{Análisis del cuestionario}
 
