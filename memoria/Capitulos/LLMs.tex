@@ -1,21 +1,21 @@
-\chapter{LLMs y servidor python}
+\chapter{Modelo extenso de lenguaje}
 \label{cap:LLMs}
 
 \chapterquote{Le voy a preguntar a mi amiga}{Jaime Vicente Arroyo}
 
-En este capítulo se explica y detalla el diseño, arquitectura y optimización del servidor encargado de procesar cada petición recibida por los agentes en Unreal Engine 5. Durante las próximas secciones se explicará la forma elegida para conectar el servidor en python con el cliente en Unreal Engine 5, el control manual para que el modelo genere la información de la forma que nos interesa y los intentos de optimizar y pulir tanto los cuellos de botella como la generación general de datos.
+En este capítulo se explica y detalla el diseño, arquitectura y optimización del servidor encargado de gestionar el modelo extenso de lenguaje (LLM), el cual funciona como cerebro de razonamiento de los agentes en la simulación desarrollada en Unreal Engine 5 procesando cada petición recibida por los agentes. Durante las próximas secciones se explicará la forma elegida para conectar el servidor proxy desarrollado en python con el cliente en Unreal Engine 5, el control manual para que el modelo genere la información de la forma que nos interesa y los intentos de optimizar y pulir tanto los cuellos de botella como la generación general de datos.
 
 \section{Modelo local}
 
-Al comenzar el proyecto planteamos usar \textit{llamafile} junto a \textit{flask} como forma rápida para levantar un servidor local con el LLM. Esta herramienta (\textit{llamafile}) empaqueta el modelo en un ejecutable y expone una API compatible con OpenAI, lo que en un principio era la alternativa más rápida para empezar a hacer pruebas. Sin embargo, dada la naturaleza del proyecto se necesitaba restringir las respuestas del modelo para que siguieran una estructura lógica que pudiera leer fácilmente Unreal Engine 5 sin complicar la deseralización (evitar posibles alucinaciones y texto innecesario). \\
+El proyecto utiliza un modelo de lenguaje de carácter local, dada la naturaleza de este TFG es necesario restringir las respuestas del modelo para que siguieran una estructura lógica que pudiera leer fácilmente Unreal Engine 5 sin complicar la deseralización (evitar posibles alucinaciones y texto innecesario). \\
 
-Para forzar al modelo a seguir las estructuras de datos definidas en Unreal Engine 5 era necesario utilizar la herramienta \textbf{guidance}, una librería ideada para aplicar restricciones a la salida del LLM durante la generación. Esto originó el primer problema en la arquitectura inicialmente ideada: la API de OpenAI (y por tanto \textit{llamafile}) no permite manipular la generaciñon de tokens en tiempo real con guidance. \\
+Para forzar al modelo a seguir las estructuras de datos definidas en Unreal Engine 5 era necesario utilizar la herramienta \textbf{guidance}, una librería ideada para aplicar restricciones a la salida del LLM durante la generación. \\
 
-Por este motivo, se descartó \textit{llamafile} y tuvimos que bajar un nivel en la abstracción de software y usar directamente \textbf{llama.cpp}, utilizando sus enlaces nativos para python (\texttt{llama-cpp-python}). Gracias a esto pudimos cargar los modelos locales directamente en el servidor y otorgar a \textit{guidance} el control total en la generación de respuestas estructuradas para Unreal Engine 5.
+Por este motivo, en vez \textit{llamafile}, que es un ejecutable que permite correr modelos locales sin complicaciones y que contiene todos sus pesos y lo necesario para ejecutar el propio modelo, el proyecto utiliza un nivel menos en la abstracción de software haciendo uso directamente de \textbf{llama.cpp} (la base de \textit{llamafile}), utilizando sus enlaces nativos para python (\texttt{llama-cpp-python}) y teniendo los pesos de los modelos a parte. Esto se debe a que la API de OpenAI (y por tanto \textit{llamafile}) no permite manipular la generaciñon de tokens en tiempo real con guidance. Gracias a esto los modelos locales se cargan directamente en el servidor y \textit{guidance} puede tener el control total en la generación de respuestas estructuradas para Unreal Engine 5.
 
-\section{Servidor en python}
+\section{Servidor de comunicación proxy entre el LLM y el motor de videojuegos}
 
-Para comunicar el motor del juego con el modelo está montado un servidor HTTP ligero en python utilizando \textbf{flask}. El servidor se ejecuta escuchando en el puerto \texttt{5000} (\texttt{host='0.0.0.0'}) para permitir tanto la comunicación en la misma máquina como conexiones desde otros equipos de la red local. \\
+Para comunicar el motor del juego con el modelo está montado un servidor HTTP ligero en python utilizando \textbf{flask} (un framework ligero que permite crear facilmente servicios web API REST). El servidor se ejecuta escuchando en un puerto para permitir tanto la comunicación en la misma máquina como conexiones desde otros equipos de la red local. \\
 
 La API expone cuatro puntos de entrada (\textit{endpoints}) principales que responden al bucle principal de los agentes BDI:
 
@@ -36,13 +36,13 @@ Por último para ayudarnos en las pruebas con usuarios de una forma lo más obje
 
 \section{Modelos}
 
-En el repositorio del proyecto hay configuradas rutas para cuatro modelos cuantizados en formato GGUF. Debido a sus tamaños no están subidos pero hay instrucciones de qué modelos son y dónde descargarlos. En esta memoria nos referiremos (porque me parece muy gracioso) a cada modelo como un personaje del actor ''Ryan Gosling'' según sus características principales: \\
+En el repositorio del proyecto hay configuradas rutas para cuatro modelos cuantizados en formato GGUF. En el desarrollo de este proyecto se han utilizado cuatro modelos distintos que se detallana a continuación: \\
 
 \begin{enumerate}
-    \item \textbf{Gemma 4 31B (\textit{Ryland Grace}, \textit{Grace} o \textit{Dr. Grace}):} Es el modelo con mayor volumen de parámetros de la comparativa y por ende el más pesado. Lo elegimos para poner a prueba el sistema con un modelo que pudiera dar respuestas más afinadas, esto claro se traduce en un mayor tiempo de respuesta por parte del servidor.
-    \item \textbf{Meta-Llama-3.1-8B-Instruct (\textit{Holland March} o \textit{March}):} El modelo más pequeño, sirve principalmente como modelo de pruebas para ver que la arquitectura funciona. Destaca por ser estable y rápido, aunque sus respuestas tienden a ser menos preferidas.
-    \item \textbf{Mistral Nemo RP (\textit{Seb}):} Una versión de Mistral Nemo entrenada específicamente para \textit{roleplay}. 
-    \item \textbf{Mistral Nemo (\textit{Colt Seavers} o \textit{Colt}):} La variante estándar del mismo modelo que Seb, que actúa como el ''doble de acción'' sin el detalle narrativo de Seb.
+    \item \textbf{Gemma 4 31B:} Es el modelo con mayor volumen de parámetros de la comparativa y por ende el más pesado. Lo elegimos para poner a prueba el sistema con un modelo que pudiera dar respuestas más afinadas, esto claro se traduce en un mayor tiempo de respuesta por parte del servidor.
+    \item \textbf{Meta-Llama-3.1-8B-Instruct:} El modelo más pequeño, sirve principalmente como modelo de pruebas para ver que la arquitectura funciona. Destaca por ser estable y rápido, aunque sus respuestas tienden a ser menos preferidas.
+    \item \textbf{Mistral Nemo RP:} Una versión de Mistral Nemo entrenada específicamente para \textit{roleplay}. 
+    \item \textbf{Mistral Nemo:} La variante estándar del mismo modelo que Seb, que actúa como el ''doble de acción'' sin el detalle narrativo de Seb.
 \end{enumerate}
 
 \section{Generación estructurada y optimización}
@@ -61,25 +61,7 @@ Para conectar Unreal Engine 5 con el LLM era necesario que los endpoints de resp
 }
 \end{lstlisting}
 
-Para forzar este esquema sin dar lugar a errores, empleamos la función \texttt{select()} de \textit{guidance}. En lugar de pedirle al modelo que genere texto libre y luego intentar arreglarlo simplemente le obligamos a elegir de entre los distintos tipos de datos del mundo en las listas ya cargadas con esa información (véase 4.2.) y además se fuerza la estructura JSON en la propia respuesta.
-
-\begin{lstlisting}[
-    language=Python, 
-    caption=Uso de select() en el endpoint de evaluación de deseos\, se aprecia igual como se fuerza la estructura JSON en la salida
-]
-with guidance.assistant():
-    lm += "{\n"
-    lm += '  "desire-type": "' + select(
-        database['desire_types'], name="desire-type"
-    ) + '",\n'
-    lm += '  "who": "' + select(
-        database['agent_ids'], name="who"
-    ) + '",\n'
-    lm += '  "target": "' + select(
-        database['agent_ids'], name="target"
-    ) + '"\n'
-    lm += "}"
-\end{lstlisting}
+Para forzar este esquema sin dar lugar a errores, empleamos la función \texttt{select()} de \textit{guidance}. En lugar de pedirle al modelo que genere texto libre y luego intentar arreglarlo simplemente le obligamos a elegir de entre los distintos tipos de datos del mundo en las listas ya cargadas con esa información (véase 4.2.) y además se fuerza la estructura JSON en la propia respuesta. \\
 
 Al utilizar \texttt{select()}, la librería obliga al modelo a generar un token que debe coincidir con los elementos del enumerado (las distintas listas listas en python). De este modo garantizamos un 100\% de éxito en la deserialización de datos en C++. \\
 
@@ -89,59 +71,19 @@ Para las respuestas de texto libre en \texttt{/generar\_respuesta}, se acota la 
 
 El diseño de las instrucciones para los modelos se centró en darle a estos un contexto lo más preciso posible dentro del mundo de un videojuego. Esto era importante para evitar que los propios filtros del modelo de lenguaje bloqueasen la selección de acciones hostiles o violentas cuando las creencias del agente así lo exigían (cosa bastante común en videojuegos). \\
 
-Inyectamos el identificador del agente y la foto de su estado mental dentro de la plantilla del prompt así como una serie de instrucciones básicas:
+Inyectamos el identificador del agente y la foto de su estado mental dentro de la plantilla del prompt así como una serie de instrucciones básicas: \\
 
-\begin{lstlisting}[language=Python, caption=Estructura del prompt inyectado para la evaluación BDI\, se le da contexto fundamental\, el estado del agente y unas normas básicas para la generación correcta del JSON]
-prompt = f"""You are an NPC character in a fictional video game. 
-You must speak and act according to your character's traits and beliefs, 
-even if they are violent or aggressive.
-Your ID (name) is: {agent}. 
-Your current beliefs are: {beliefs_texto}. 
-CRITICAL JSON RULES:
-- "desire-type": The action to perform.
-- "who": The ID of the agent that EXECUTES the action. 
-  Since you are acting on your own beliefs, this MUST be your ID ({agent})
-  unless you want someone else to do it.
-- "target": The ID of the agent RECEIVING the action.
-Based on these beliefs, calculate your most logical desire and target."""
-\end{lstlisting}
+prompt = f"""You are an NPC character in a fictional video game. \\
+You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive. \\
+Your ID (name) is: {agent}. \\
+Your current beliefs are: \{beliefs\_texto\}. \\
+CRITICAL JSON RULES: \\
+- "desire-type": The action to perform. \\
+- "who": The ID of the agent that EXECUTES the action. \\
+  Since you are acting on your own beliefs, this MUST be your ID ({agent}) unless you want someone else to do it. \\
+- "target": The ID of the agent RECEIVING the action. \\
+Based on these beliefs, calculate your most logical desire and target.""" \\
+
+Esta es la estructura del prompt inyectado para la evaluación BDI, se le da contexto fundamental, el estado del agente y unas normas básicas para la generación correcta del JSON. \\\\\\
 
 Esta combinación de reglas claras y enumeradas y delimitación de rol hizo que los agentes tomaran decisiones antagónicas lógicas dentro del juego sin llegar a autocensurarse. En el caso de las respuestas de diálogo simplemente se añade el input del jugador (texto) y el resto del estado (desires e intentions).
-
-\subsection{Jaja llevabamos todo el cuatri sin correrlo en gpu lmao}
-
-\begin{flushright}
-\textit {He estado trasteando para intentar correr el modelo grande en el pc y el juego en el portatil \\
-La conexión inalámbrica al server de uno a otro va bien \\
-Pero he descubierto q el modelo no usa en ningun momento la grafica pq instalar llamacpp normal lo hace solo para usar la cpu \\
-Para usar la gpu hay q especificarselo en la instalación y ademas tener cuda instalado \\
-Asiq tendré q mirar eso} \\
-Jaime Vicente Arroyo, a 5 de fokin mayo, cuando le dio por mirar el uso de recursos en el administrador de tareas
-\end{flushright}
-
-Durante gran parte de la fase de desarrollo asumimos que el modelo se estaba ejecutando sobre la tarjeta gráfica, que es lo optimo para recibir respuestas más rápidas. Sin embargo, al revisar el Administrador de Tareas durante unas pruebas, descubrimos que la generación del modelo se realizaba de manera íntegra en la CPU provocando latencias muy superiores a las esperadas. \\
-
-Esto comportamiento inesperado e indeseado se debe al proceso de instalación por defecto del paquete de python de \texttt{llama.cpp}. Al ejecutar el comando \texttt{pip install llama-cpp-python} convencional el sistema descargó un binario precompilado genérico con instrucciones de CPU, ignorando la presencia del hardware dedicado que había en el equipo. Esto ocurre a no ser que se fuerce la compilación con flags específicas. \\
-
-Para solucionar este problema y trasladar el cómputo a la GPU, llevamos a cabo los siguientes pasos:
-
-\begin{enumerate}
-    \item Desinstalación completa de la versión previa mediante \texttt{pip uninstall llama-cpp-python}.
-    \item Instalación del kit de desarrollo de NVIDIA CUDA en el sistema operativo.
-    \item Configuración del entorno de compilación de C++ utilizando la consola de Visual Studio (\textit{x64 Native Tools Command Prompt for VS}).
-    \item Recompilación explícita del paquete forzando el uso del backend CUDA mediante variables de entorno:
-    \begin{lstlisting}[language=bash]
-set CMAKE_ARGS=-DGGML_CUDA=on
-pip install llama-cpp-python
-    \end{lstlisting}
-    \item Configuración del parámetro \texttt{n\_gpu\_layers=20} en el constructor del modelo dentro de \texttt{servidor.py} para delegar la carga de capas a la VRAM de la tarjeta gráfica. Este número es el que mejor nos ha funcioando pero según la cantidad de VRAM que tenga el equipo se pude aumentar o disminuir.
-\end{enumerate}
-
-Tras recompilar la librería con soporte nativo para CUDA, la tasa de generación de tokens por segundo aumentó hasta un nivel mucho más aceptable, reduciendo el tiempo de respuesta del servidor a valores mucho más funcionales dentro del bucle del juego.
-
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.6\linewidth]{Imagenes/Screenshot_1.png}
-    \caption{Definitivamente se esta usando la gpu}
-    \label{fig:gpu_usage}
-\end{figure}

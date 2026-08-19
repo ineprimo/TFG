@@ -43,7 +43,7 @@ En general estos avances han permitido pasar de enemigos concretos simples como 
 
 De forma mas social, dos grandes ejemplos de este caso pueden ser Spore o Red Dead Redemption 2, estos juegos intentan simular sociedades complejas a parte del jugador y no a pesar de este. En el caso del Red Dead Redemption 2 y la casi enfermiza obsesión de Rockstar por el realismo sus NPCs tienen rutinas diarias, relaciones entre ellos y recuerdan encuentros con el jugador.
 
-\section{La IA de comportamiento y motores de Videojuegos}
+\section{Sistemas de IA en motores de vieojuegos actuales}
 
 Unreal Engine es un motor de videojuegos que facilita a los desarrolladores distintos sistemas para la creación de sus proyectos. Entre ellos, facilita sistemas de comportamiento inteligente para el desarrollo de NPCs o agentes autónomos inteligentes. La principal opcion que proponen los motores de videojuegos para la implementación de agentes inteligentes son los árboles de comportamiento o Behaviour Trees (\cite{UE5BehavourTrees}). En el mundo de los videojuegos, el modelo de árboles de comportamiento ha generado cada vez más atención gracias a su lógica orientada a agentes. En la industria podemos ver ejemplos de esto con juegos como Spore (\cite{Hecker2007BTHaloStyle}), Halo 2 (\cite{Isla2005Halo2}) o Halo 3 (\cite{Isla2008Halo3}). \\
 
@@ -208,7 +208,7 @@ Finalmente a estas alturas (2026) existe una importante preocupación ampliament
 
 \subsection{Alucinación}
 
-Uno de los más importantes problemas observados desde la popularización de los modelos generativos es la alta tendencia que tienen a realizar con confianza afirmaciones que no están justificadas por ninguno de los datos de entrenamiento, un fenómeno que se ha denominado de forma general como ``alucinación`` (\cite{10.1145/3571730}). Esto ocurre porque el modelo no tiene ninguna base de conocimiento lógico, ya que como se ha visto lo que hace es aproximar estadísticamente la secuencia de palabras más probable. Dando como resultado textos correctos (en el sentido sintáctico) pero que no cuentan con una base real probada.
+Uno de los más importantes problemas observados desde la popularización de los modelos generativos es la alta tendencia que tienen a realizar con confianza afirmaciones que no están justificadas por ninguno de los datos de entrenamiento, un fenómeno que se ha denominado de forma general como ``alucinación`` (\cite{10.1145/3571730}). Esto ocurre porque el modelo no tiene ninguna base de conocimiento lógico, ya que como se ha visto lo que hace es aproximar estadísticamente la secuencia de palabras más probable. Dando como resultado textos correctos (en el sentido sintáctico) pero que no cuentan con una base real probada. Por ejemplo en el ámbito de la infórmatica no es extraño que un LLM pueda inventarse métodos de una API que realmente no existan simplemente porque por su nombre sea plausible que exista.
 
 \subsection{Prompting}
 
@@ -218,7 +218,7 @@ En el desarrollo de agentes autónomos en videojuegos, la ingeniería de prompts
 
 \subsection{Disección de un prompt}
 
-Para garantizar consistencia y reducir las "alucinaciones" lo máximo posible, un prompt funcional no debería redactarse como texto libre, sino siguiendo una arquitectura delimitada. Los componentes principales de esta estructura son:
+Para garantizar consistencia y reducir las ``alucinaciones'' lo máximo posible, un prompt funcional no debería redactarse como texto libre, sino siguiendo una arquitectura delimitada. Los componentes principales de esta estructura son:
 
 \begin{enumerate}
     \item \textbf{Rol (\textit{System Prompt}):} Establece el marco conceptual, el perfil del agente y las reglas globales de comportamiento. Define los límites de actuación (por ejemplo, como actua un personaje dentro del mundo del juego).
