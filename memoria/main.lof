@@ -29,8 +29,17 @@
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Definitivamente se esta usando la gpu}}{49}{figure.caption.185}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {5.1}{\ignorespaces Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }}{54}{figure.caption.197}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces DELAY.}}{55}{figure.caption.198}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces DELAY.}}{56}{figure.caption.199}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 primeros casos los cuales hacen uso de Llama 3.1.}}{55}{figure.caption.198}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 1 (Llama 3.1).}}}{55}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 2 (Llama 3.1).}}}{55}{subfigure.2.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 3 (Llama 3.1).}}}{55}{subfigure.2.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 4 (Llama 3.1).}}}{55}{subfigure.2.4}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 últimos casos de entre los cuales los casos 7 y 8 hacen uso de Mistral y los casos 9 y 10 hacen uso de Mistral RP}}{56}{figure.caption.203}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 7 (Mistal).}}}{56}{subfigure.3.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 8 (Mistral).}}}{56}{subfigure.3.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 9 (Mistral RP).}}}{56}{subfigure.3.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 10 (Mistral RP).}}}{56}{subfigure.3.4}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces DELAY.}}{57}{figure.caption.208}%
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
