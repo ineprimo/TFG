@@ -29,13 +29,20 @@ En la versión propuesta en este trabajo se plantea el uso de un modelo de lengu
 
 \subsection{Descripción de las partes del flujo}
 
-En este punto se profundizará en la teoría de cada una de las partes del flujo del sistema BDI explicado anteriormente. \\
+En este punto se profundizará en la teoría de cada una de las partes del flujo del sistema BDI explicado anteriormente. Para esto, se sigue un orden lógico en el que se explican inicialmente los conceptos más generales o que engloban más cosas para luego poder entrar en detalle. \\
 
 % gestor de agentes
 En primer lugar, el gestor de agentes será una estructura de datos que deberá guardar cada uno de los agentes presentes en la escena asi como la conexión con el lenguaje de modelo anteriormente mencionado (capítulo 4). Esta parte del sistema tiene como función principal coger la información de los agentes, la cual incluye tanto el conjunto de creencias como el conjunto de deseos, y preguntarle al modelo de lenguaje qué intenciones deberia tener el agente segun su visión del mundo. De esta manera, el gestor de agentes también es responsable de actualizar las intenciones de cada uno de los agentes de la escena; sin la aportación del gestor, los agentes no podrian actuar ante sus deseos ya que nunca llegarían a tener intenciones que ejecutar. \\
 
+% agente 
+En segundo lugar, los agentes serán las entidades responsables de ejecutar las distintas intenciones que se les son asignadas mediante el gestor de agentes. Estos agentes tendrán tambien la capacidad de percibir el estado del mundo mediante eventos que lancen otras tareas o la propia percepción del agente. La interacción entre agentes es la que mueve hacia delante la simulación, esto implica que los agentes han de presenciar actos de otros agentes o ser informados de ellos para poder reaccionar a esos hechos. \\
+
+Principalmente, los agentes serán capaces de moverse por la escena y ejecutar las intenciones que tienen almacenadas de manera autónoma. Al incluir estas intenciones tareas que pueden cambiar los hechos de la escena, los agentes también son capaces de interactuar con otros agentes para modificar su visión del mundo. No obstante, la toma real de decisiones sobre qué intenciones llevar a cabo es responsabilidad del gestor de agentes, como se mencionó anteriormente. \\
+
+\textcolor{red}{esquema guapo del gestor con los agentes osi}
+
 % intenciones
-En segundo lugar, como se ha mencionado en el punto anterior, las intenciones, al poder completarse de distintas maneras, están formadas por distintas capas: \\
+En tercer lugar, como se ha mencionado en el punto anterior, las intenciones, al poder completarse de distintas maneras, están formadas por distintas capas: \\
 
 Inicialmente, toda intención puede estar definida por varios planes; esto implica que una intención no esta definida por las acciones que la componen si no por el objetivo final al que pretende llegar. Siguiendo esta idea, el agente debería poder tomar distintos caminos para llegar a un mismo punto, estos caminos podrían, a su vez, dar lugar a distintos cambios en el esquema del mundo de ciertos agentes testigos de la acción. A estas posibles opciones se le llama planes, el agente podrá elegir qué plan elegir para llegar a cumplir su intención. \\
 
@@ -64,9 +71,7 @@ Finalmente, toda acción puede dar a un cambio en el esquema del mundo de cualqu
     \caption{Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}
 \end{figure}
 
-En la figura 3.4 se puede ver como cada una de las tareas que componen el plan de disparar dan lugar a un evento que puede dar información a otro agente: cuando María coja la pistola, los agentes que esten viéndola aprenderán que María posee una pistola si no lo sabían ya; cuando María dispare a Lucía, los agentes que lo hayan visto sabrán que Lucía está muerta; cuando un agente vea a María guardar la pistola, aprenderá que María tiene una pistola, si es que no lo sabía ya. \\
-
-De esta manera, toda acción puede suponer un cambio de información para los agentes testigos asi como una consecuencia a futuro para el agente que ejecute la tarea. \\
+En la figura 3.4 se puede ver como cada una de las tareas que componen el plan de disparar dan lugar a un evento que puede dar información a otro agente: cuando María coja la pistola, los agentes que esten viéndola aprenderán que María posee una pistola si no lo sabían ya; cuando María dispare a Lucía, los agentes que lo hayan visto sabrán que Lucía está muerta; cuando un agente vea a María guardar la pistola, aprenderá que María tiene una pistola, si es que no lo sabía ya. De esta manera, toda acción puede suponer un cambio de información para los agentes testigos asi como una consecuencia a futuro para el agente que ejecute la tarea. \\
 
 \begin{figure}[h!]
     \centering
@@ -76,10 +81,6 @@ De esta manera, toda acción puede suponer un cambio de información para los ag
 
 En la figura 3.5 se puede ver como María dispara a Lucía mientras que Lucas presencia la acción, por lo que Lucas aprende dos hechos nuevos los cuales interpreta como creencias: "Lucía está muerta" y "María tiene una pistola". \\
 
-% agente 
-Los agentes serán las entidades responsables de ejecutar las distintas intenciones que se les son asignadas mediante el gestor de agentes. Estos agentes tendrán tambien la capacidad de percibir el estado del mundo mediante eventos que lancen otras tareas o la propia percepción del agente. La interacción entre agentes es la que mueve hacia delante la simulación, esto implica que los agentes han de presenciar actos de otros agentes o ser informados de ellos para poder reaccionar a esos hechos. \\
-
-Principalmente, los agentes serán capaces de moverse por la escena y ejecutar las intenciones que tienen almacenadas de manera autónoma. Al incluir estas intenciones tareas que pueden cambiar los hechos de la escena, los agentes también son capaces de interactuar con otros agentes para modificar su visión del mundo. No obstante, la toma real de decisiones sobre qué intenciones llevar a cabo es responsabilidad del gestor de agentes, como se mencionó anteriormente. \\
 
 % definiciones, base de datos
 Finalmente, se propone una parte adicional conectada al gestor de agentes que guarde las definiciones y la descripción de los tipos de datos que se vayan a usar asi como una base de datos para guardar los posibles datos con los que se trabajará en la escena. \\
