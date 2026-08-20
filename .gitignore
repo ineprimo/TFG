@@ -1,5 +1,11 @@
 *.gguf
 *.aux
+*.bbl
+*.fls 
+*.ilg
+*.lof
+*.log
+
 
 # Visual Studio 2015 user specific files
 .vs/
