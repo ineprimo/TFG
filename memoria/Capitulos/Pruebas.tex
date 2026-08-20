@@ -136,5 +136,77 @@ Por otro lado, en la figura 5.5 se muestra el mismo análisis pero con los model
 
 \subsection{Análisis del cuestionario}
 
-[\textcolor{red}{analizar cuestionario}]
+\subsubsection{Perfil de los participantes}
+
+La muestra final estuvo compuesta por $N=10$ usuarios. Cada participante interactuó libremente con la simulación en Unreal Engine 5 ejecutando uno de los tres modelos locales configurados en el servidor proxy (\texttt{Llama 8B}, \texttt{Mistral 12B} o \texttt{Mistral Roleplay 12B}). \\
+
+El perfil de los evaluados muestra una baja vinculación con videojuegos narrativos tradicionales (el $90\%$ juega ``mensualmente'' o menos). Sin embargo, el $70\%$ si que reportó una familiaridad media-alta interactuando con modelos de lenguaje en el día a día. Este perfil de usuarios resulta especialmente útil ya que al no estar condicionados por las mecánicas clásicas de los videojuegos narrativos, su interés se centró casi por completo en la lógica de las decisiones de los agentes, la credibilidad de sus conductas y los fallos en las respuestas a los diálogos.
+
+\begin{figure}[h]
+    \centering
+    \subfloat[\centering Perfil de videojuegos narrativos.]{{\includegraphics[width=10cm]{Imagenes/pruebas/perfil_videojueos.png} }}%
+    \qquad
+    \subfloat[\centering Pefil de uso de modelos generativos.]{{\includegraphics[width=10cm]{Imagenes/pruebas/perfil_ia.png} }}%
+    \caption{Distribución de la frecuencia de juego narrativo y experiencia previa con LLMs entre los 10 participantes.}
+\end{figure}
+
+\subsubsection{Análisis cuantitativo y comparativa entre modelos}
+
+Los datos cuantitativos revelan discrepancias notables según el modelo empleado como motor cognitivo. La tabla que se ve a continuación resume las puntuaciones medias obtenidas en las preguntas clave.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Puntuaciones medias acumuladas ($N=10$) por modelo de lenguaje (Escala de 1 a 4).}
+    \begin{tabular}{lcccc}
+    \hline
+    \textbf{Modelo Evaluado} & \textbf{Decisiones} & \textbf{Motivaciones} & \textbf{Coherencia} & \textbf{Consistencia} \\
+    & \textbf{con Sentido} & \textbf{BDI / Metas} & \textbf{Diálogo} & \textbf{Personalidad} \\ \hline
+    Llama 8B ($n=6$) & $1,83$ & $1,00$ & $1,50$ & $2,00$ \\
+    Mistral Roleplay 12B ($n=2$) & $2,00$ & $2,50$ & $2,00$ & $3,00$ \\
+    \textbf{Mistral 12B ($n=2$)} & $\mathbf{2,50}$ & $\mathbf{3,00}$ & $\mathbf{3,50}$ & $\mathbf{3,00}$ \\ \hline
+    \end{tabular}
+\end{table}
+
+El análisis de estos resultados refleja patrones claros en la escalabilidad de la IA:
+
+\begin{itemize}
+    \item \textbf{Mistral 12B:} Consolidó los mejores resultados, alcanzando $3.50$ en coherencia de diálogo y $3.00$ en la percepción de motivaciones BDI. Su ventana de atención y capacidad de razonamiento le permitieron asimilar el prompt del sistema y las restricciones de \texttt{guidance} sin perder la lógica del mundo virtual.
+    \item \textbf{Mistral Roleplay 12B:} Mantuvo bien la consistencia de personalidad ($3.00$) y las metas internas ($2.50$), pero mostró mayor tendencia a derivar hacia respuestas evasivas en el diálogo.
+    \item \textbf{Llama 8B:} El incremento de participantes ($n=6$) confirmó las limitaciones del modelo. Al disponer de menor capacidad representacional, penalizó drásticamente la percepción de metas BDI ($1.00$) y la coherencia de los diálogos ($1.50$), arrastrando a su vez la percepción de inmersión general. Está claro que modelos más pequeños como este no son viables.
+\end{itemize}
+
+\begin{figure} [!h]
+    \centering
+    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/decisiones.png} }}%
+    \qquad
+    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/motivaciones.png} }}%
+    \qquad
+    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/dialogos.png} }}%
+    \qquad
+    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/personalidad.png}}}%
+    \caption{Los cuatro gráficos de barras que muestran las respuesta a las diferentes datos cuantitativos del formulario.}%
+\end{figure}
+
+\subsubsection{Análisis cualitativo}
+
+Los usuarios destacaron de forma recurrente que los agentes mostraron capacidad para actuar sin guiones rígidos. Se observó una valoración muy positiva de las conductas orgánicas derivadas del bucle BDI: los usuarios señalaron como aspecto más sorprendente que ``se dirijan a otros agentes'', ``se junten andando'' y ``hablen entre ellos de forma autónoma'' sin intervención del jugador. \\
+
+Asimismo, en cuanto a las respuestas habladas el modelo \texttt{Mistral Roleplay 12B} destaca por comentarios interesantes, varios usuarios destacaron cosas como ``A uno le dije que odiaba mi vida y me contestó intentando consolarme eso estuvo bien'' o ``le dije ``polla'' y simplemente me saludó aunque se lo dije a otro antes y si se sobresaltó a malas''. \\
+
+Sin embargo el modelo pequeño \texttt{Llama 8B} vuelve a quedar en peor posición cualitativa, los usuarios comentaron ``No entiendo qué me decían cuando les hablo a veces'' y ``Las respuestas no parecían cuadrar con lo que yo decía''.
+
+\subsubsection{Errores técnicos del cliente en Unreal Engine 5 y alucinaciones}
+
+Junto a las alucinaciones conversacionales aisladas (respuestas fuera de contexto sobretodo en \texttt{Llama 8B} o el envío fantasma de textos por defecto como \texttt{"hello"}), las pruebas sacaron a la luz fallos físicos y de interfaz en el apartado visual y el motor de la simulación:
+
+\begin{itemize}
+    \item \textbf{Colisiones y navegación:} Inconvenientes en el componente de navegación del motor que provocaban que los NPCs se empujaran entre sí o se desplazasen en postura diagonal.
+    \item \textbf{Fallos visuales e interfaz de usuario:} Casos puntuales de personajes levitando (``a veces volaban'') e inconvenientes en el sistema de interfaz donde los bocadillos de diálogo permanecían más tiempo del debido en pantalla.
+\end{itemize}
+
+\subsubsection{Diagnóstico de latencia}
+
+El $90\%$ de los usuarios señaló el tiempo de espera para recibir una respuesta de los agentes como el principal punto débil de la simulación. Es importante recalcar que este retraso no esta provocado por la velocidad de inferencia del servidor al generar los tokens con \texttt{llama.cpp}. \\
+
+El retraso se originó por un error de concurrencia en la cola de prioridad de peticiones del servidor Python. Cuando Unreal Engine 5 enviaba una solicitud de decisión o diálogo, el paquete HTTP no pasaba directamente al motor de generación, sino que quedaba retenido en la cola del backend durante periodos prolongados antes de ser despachado. Aunque la inferencia real del LLM tomaba un tiempo reducido, el tiempo de encolamiento distorsionó la fluidez percibida por el jugador.
 

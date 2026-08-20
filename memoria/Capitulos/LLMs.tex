@@ -5,9 +5,10 @@
 
 Este capítulo explica el diseño, arquitectura y optimización del servidor encargado de gestionar el modelo extenso de lenguaje (LLM), el cual actúa como la capa de razonamiento para los agentes virtuales dentro de la simulación. \\
 
-Mientras que Unreal Engine 5 se encarga de la gestión del entorno gráfico y la lógica detrás de la simulación BDI, el procesamiento de modelos generativos necesita un entorno capaz de aprovechar el ecosistema actual de IA. Por esta razón la arquitectura se dividió en dos grandes bloques conectados entre si: un cliente integrado en el motor gráfico (desarrollado en C++, véase 3.2.6.) y un servidor proxy externo (desarrollado en el lenguaje Python). Gracias a esta separación se pueden aprovechar librerías de inferencia especializadas en Python mientras se mantiene el rendimiento del videojuego sin bloquear el hilo principal de ejecución con el modelo. \\
+Mientras que Unreal Engine 5 se encarga de la gestión del entorno gráfico y la lógica detrás de la simulación BDI, el procesamiento de modelos generativos necesita un entorno capaz de aprovechar el ecosistema actual de IA. Por esta razón la arquitectura se dividió en dos grandes bloques conectados entre si: un cliente integrado en el motor gráfico (desarrollado en C++, sección 3.2.6.) y un servidor proxy externo (desarrollado en el lenguaje Python). Gracias a esta separación se pueden aprovechar librerías de inferencia especializadas en Python mientras se mantiene el rendimiento del videojuego sin bloquear el hilo principal de ejecución con el modelo. \\
 
 A lo largo de las siguientes secciones se detalla con precisión cada uno de los componentes de este sistema:
+
 \begin{itemize}
     \item \textbf{Sistema de comunicación:} La infraestructura de red establecida para conectar la simulación en Unreal Engine 5 con el servidor proxy en Python.
     \item \textbf{Estructuración del output (Ingeniería de prompts y conversión):} Las técnicas empleadas para restringir y forzar la generación del modelo estructurada en formatos legibles por Unreal Engine (como el formato JSON) y acordes a las definiciones de C++, evitando el texto libre descontrolado y garantizando la coherencia con el estado de ls simulación.
@@ -56,7 +57,7 @@ A diferencia de los formatos tradicionales de almacenamiento de IA (como los arc
 
 La necesidad de usar \texttt{guidance} condiciona directamente la elección del motor de inferencia local. \\
 
-\texttt{llamafile} es la forma más rápida de tener un modelo listo para usar localmente, empaqueta en un único ejecutable tanto el moto de ejecución como la información del modelo (.GGUF, véase 4.1.1.). Al mismo tiempo expone una API compatible con OpenAI para poder comunicarte con el modelo. \\
+\texttt{llamafile} es la forma más rápida de tener un modelo listo para usar localmente, empaqueta en un único ejecutable tanto el moto de ejecución como la información del modelo (.GGUF, sección 4.1.1.). Al mismo tiempo expone una API compatible con OpenAI para poder comunicarte con el modelo. \\
 
 Aunque \texttt{llamafile} simplifica el despliegue, opera como una ``caja negra'' a través de peticiones HTTP convencionales. Las API estándar que expone acepta un \textit{prompt} y devuelven el texto completo ya generado, lo que impide intervenir en el proceso token a token que es necesario para poder usar \texttt{guidance}. \\
 
@@ -138,7 +139,7 @@ Para conectar Unreal Engine 5 con el LLM era necesario que los endpoints de resp
 }
 \end{lstlisting}
 
-Para forzar este esquema sin dar lugar a errores, empleamos la función \texttt{select()} de \textit{guidance}. En lugar de pedirle al modelo que genere texto libre y luego intentar arreglarlo simplemente le obligamos a elegir de entre los distintos tipos de datos del mundo en las listas ya cargadas con esa información (véase 4.2.) y además se fuerza la estructura JSON en la propia respuesta. \\
+Para forzar este esquema sin dar lugar a errores, empleamos la función \texttt{select()} de \textit{guidance}. En lugar de pedirle al modelo que genere texto libre y luego intentar arreglarlo simplemente le obligamos a elegir de entre los distintos tipos de datos del mundo en las listas ya cargadas con esa información (sección 4.2.) y además se fuerza la estructura JSON en la propia respuesta. \\
 
 Al utilizar \texttt{select()}, la librería obliga al modelo a generar un token que debe coincidir con los elementos del enumerado (las distintas listas listas en python). De este modo garantizamos un 100\% de éxito en la deserialización de datos en C++. \\
 
