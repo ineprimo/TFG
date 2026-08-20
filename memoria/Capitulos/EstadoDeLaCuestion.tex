@@ -37,16 +37,6 @@ donde $g(n)$ representa el coste del camino hasta llegar al nodo actual $n$ y $h
 
 Así un NPC de un videojuego podría encontrar el camino hasta su destino de forma automática dividiendo el mundo en distintos nodos. Hoy en día la búsqueda de caminos es trivial y motores como Unity (\cite{navmesh}) y Unreal Engine (\cite{unrealNav}) ya vienen con componentes capaces de realizar estos cálculos. Pero se pueden usar como componentes para desarrollar sistema mas complejos de IA.
 
-\subsection{Avances actuales}
-
-En general estos avances han permitido pasar de enemigos concretos simples como el Goomba en Super Mario Bros hasta comportamientos mucho más avanzados, posiblemente uno de los ejemplos de comportamiento más sonado en los últimos años es el Xenomorfo de Alien: Isolation, que usa un sistema de doble cerebro: un ``director`` y un ``actor`` (\cite{alien}). \\
-
-De forma mas social, dos grandes ejemplos de este caso pueden ser Spore o Red Dead Redemption 2, estos juegos intentan simular sociedades complejas a parte del jugador y no a pesar de este. En el caso del Red Dead Redemption 2 y la casi enfermiza obsesión de Rockstar por el realismo sus NPCs tienen rutinas diarias, relaciones entre ellos y recuerdan encuentros con el jugador.
-
-\section{Sistemas de IA en motores de vieojuegos actuales}
-
-Unreal Engine es un motor de videojuegos que facilita a los desarrolladores distintos sistemas para la creación de sus proyectos. Entre ellos, facilita sistemas de comportamiento inteligente para el desarrollo de NPCs o agentes autónomos inteligentes. La principal opcion que proponen los motores de videojuegos para la implementación de agentes inteligentes son los árboles de comportamiento o Behaviour Trees (\cite{UE5BehavourTrees}). En el mundo de los videojuegos, el modelo de árboles de comportamiento ha generado cada vez más atención gracias a su lógica orientada a agentes. En la industria podemos ver ejemplos de esto con juegos como Spore (\cite{Hecker2007BTHaloStyle}), Halo 2 (\cite{Isla2005Halo2}) o Halo 3 (\cite{Isla2008Halo3}). \\
-
 \subsection{Árboles de comportamiento}
 
 Estos árboles se definen por ser árboles dirigidos mediante nodos y aristas, donde dos nodos se unen mediante una arista en una dirección concreta siendo el nodo del que parte la arista el nodo padre y el nodo que recibe la arista el nodo hijo. Cuando un nodo no tiene hijo se le denomina una hoja mientas que el nodo sin padre se le denomina raiz. \\
@@ -79,7 +69,7 @@ Cuando no se quiere discriminar tan estrictamente entre categorías pero aun asi
 
 La \textbf{aleatorización de decisiones} no implica que la toma de estas no sea razonada, significa que hay cierto nivel de incertidumbre en el proceso para aumentar el nivel de variedad en las decisiones tomadas. Este método requiere que se tome aleatoriamente una de las decisiones con mayor puntuación de utilidad para que así se mantenga en el buen camino pero sin repetir siempre las mismas acciones.\\
 
-\section{GOAP: Modelo orientado por objetivos}
+\subsection{GOAP: Modelo orientado por objetivos}
 
 GOAP o Goal-Oriented Action Planning es una estrategia de inteligencia artificial que se centra en tomar decisiones para llegar a un cierto objetivo en vez de reaccionar según el entorno. Un sistema basado en GOAP define tres pilares básicos:
 
@@ -92,6 +82,14 @@ GOAP o Goal-Oriented Action Planning es una estrategia de inteligencia artificia
 Una de las grandes ventajas de un modelo GOAP es la capacidad dinámica de toma de decisiones ya que, generando planes en el momento, el agente es capaz de tratar con situaciones complejas; también es capaz de copiar el proceso de toma de decisiones natural de un humano generando planes acción a acción.\\
 
 Aun que esto suponga un gran punto a favor, tener una gran cantidad de acciones posibles que analizar cada momento para la generación de planes es un problema computacional importante a tener en cuenta. La complejidad de este modelo para la mejor secuencia de acciones es de $O(nm)^k$, siendo k la profundidad máxima, n el numero de objetivos y m la media de acciones dispoibles (\cite{tiilikainen2025GOAP}). \\
+
+\subsection{Avances actuales}
+
+En general estos avances han permitido pasar de enemigos concretos simples como el Goomba en Super Mario Bros hasta comportamientos mucho más avanzados, posiblemente uno de los ejemplos de comportamiento más sonado en los últimos años es el Xenomorfo de Alien: Isolation, que usa un sistema de doble cerebro: un ``director`` y un ``actor`` (\cite{alien}). \\
+
+De forma mas social, dos grandes ejemplos de este caso pueden ser Spore o Red Dead Redemption 2, estos juegos intentan simular sociedades complejas a parte del jugador y no a pesar de este. En el caso del Red Dead Redemption 2 y la casi enfermiza obsesión de Rockstar por el realismo sus NPCs tienen rutinas diarias, relaciones entre ellos y recuerdan encuentros con el jugador. \\
+
+En cuanto a la aportación de algunos motores de videojuegos, Unreal Engine facilita a los desarrolladores distintos sistemas para la creación de sus proyectos. Entre ellos, facilita sistemas de comportamiento inteligente para el desarrollo de NPCs o agentes autónomos inteligentes. La principal opcion que proponen los motores de videojuegos para la implementación de agentes inteligentes son los árboles de comportamiento o Behaviour Trees (\cite{UE5BehavourTrees}). En el mundo de los videojuegos, el modelo de árboles de comportamiento ha generado cada vez más atención gracias a su lógica orientada a agentes. En la industria podemos ver ejemplos de esto con juegos como Spore (\cite{Hecker2007BTHaloStyle}), Halo 2 (\cite{Isla2005Halo2}) o Halo 3 (\cite{Isla2008Halo3}). \\
 
 \section{El modelo del BDI: beliefs, desires e intentions}
 
@@ -118,7 +116,7 @@ Por otro lado, el concepto popular de intencionalidad se basa en las precondicio
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.5\linewidth]{Imagenes/Esquemas/estado_del_arte/psicologia_popular.png}
-    \caption{Los constituyentes de la psicología popular}
+    \caption{Esquema que representa los constituyentes de la psicología popular, donde se puede apreciar como la intencionalidad esta formada por la habilidad, la conciencia y la intención y la intención está formada por la creencia y el deseo.}
 \end{figure}
 
 De esta manera podemos, por lo tanto, definir los pilares básicos para el modelo de un agente inteligente basado en la filosofía popular del sentido común humano, el modelo BDI:
