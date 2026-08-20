@@ -5,6 +5,10 @@
 *.ilg
 *.lof
 *.log
+*.fdb_latexmk
+*.pdf
+*.synctex.gz
+*.toc
 
 
 # Visual Studio 2015 user specific files
