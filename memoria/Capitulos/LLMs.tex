@@ -5,13 +5,11 @@
 
 Este capítulo explica el diseño, arquitectura y optimización del servidor encargado de gestionar el modelo extenso de lenguaje (LLM), el cual actúa como la capa de razonamiento para los agentes virtuales dentro de la simulación. \\
 
-Mientras que Unreal Engine 5 se encarga de la gestión del entorno gráfico y la lógica detrás de la simulación BDI, el procesamiento de modelos generativos necesita un entorno capaz de aprovechar el ecosistema actual de IA. Por esta razón la arquitectura se dividió en dos grandes bloques conectados entre si: un cliente integrado en el motor gráfico (desarrollado en C++, sección 3.2.6.) y un servidor proxy externo (desarrollado en el lenguaje Python). Gracias a esta separación se pueden aprovechar librerías de inferencia especializadas en Python mientras se mantiene el rendimiento del videojuego sin bloquear el hilo principal de ejecución con el modelo. \\
-
-A lo largo de las siguientes secciones se detalla con precisión cada uno de los componentes de este sistema:
+Mientras que Unreal Engine 5 se encarga de la gestión del entorno gráfico y la lógica detrás de la simulación BDI, el procesamiento de modelos generativos necesita un entorno capaz de aprovechar el ecosistema actual de IA. Por esta razón la arquitectura se dividió en dos grandes bloques conectados entre si: un cliente integrado en el motor gráfico (desarrollado en C++, sección 3.2.6.) y un servidor proxy externo (desarrollado en el lenguaje Python). Gracias a esta separación se pueden aprovechar librerías de inferencia especializadas en Python mientras se mantiene el rendimiento del videojuego sin bloquear el hilo principal de ejecución con el modelo. A lo largo de las siguientes secciones se detalla con precisión cada uno de los componentes de este sistema:
 
 \begin{itemize}
     \item \textbf{Sistema de comunicación:} La infraestructura de red establecida para conectar la simulación en Unreal Engine 5 con el servidor proxy en Python.
-    \item \textbf{Estructuración del output (Ingeniería de prompts y conversión):} Las técnicas empleadas para restringir y forzar la generación del modelo estructurada en formatos legibles por Unreal Engine (como el formato JSON) y acordes a las definiciones de C++, evitando el texto libre descontrolado y garantizando la coherencia con el estado de ls simulación.
+    \item \textbf{Estructuración de la salida (Ingeniería de prompts y conversión):} Las técnicas empleadas para restringir y forzar la generación del modelo estructurada en formatos legibles por Unreal Engine (como el formato JSON) y acordes a las definiciones de C++, evitando el texto libre descontrolado y garantizando la coherencia con el estado de ls simulación.
     \item \textbf{Optimización y rendimiento:} La identificación y resolución de cuellos de botella para reducir la latencia de respuesta, logrando un flujo de procesamiento adecuado para la interacción en tiempo real.
 \end{itemize}
 
@@ -30,7 +28,7 @@ Para poder resolver esto sin programarar en el cliente una lógica de limpiado d
 
 Más adelante se especifica el uso de \texttt{guidance} en la generación de información pero por ejemplo, si la plantilla exige la estructura \texttt{\{``accion'': ``[atacar,huir,hablar]''\}}, \texttt{guidance} no permite que el modelo genere los tokens correspondientes a \texttt{"bailar"} o algo más aleatorio como \texttt{"hola"}, forzándolo matemáticamente a elegir una de las tres opciones válidas antes de continuar.
 
-\subsection{Componentes para la inferencia local: motor y modelo (.GGUF)}
+\subsection{Componentes para la inferencia local: motor y modelo}
 
 Para ejecutar un modelo de lenguaje en entorno local sin depender de servicios en la nube, la arquitectura requiere dos elementos importantes:
 
@@ -43,7 +41,7 @@ A diferencia de los formatos tradicionales de almacenamiento de IA (como los arc
 
 \begin{itemize}
     \item \textbf{Número de tensores y su información:} Las matrices de pesos del modelo codificadas en la precision deseada, las cuales determinan el comportamiento y conocimiento de la red.
-    \item \textbf{Metadatos de la arquitectura:} La especificacion tecnica de la red neuronal (tipo de arquitectura como Llama o Mistral, el nombre del modelo, tamaño del contexo\dots). Esto permite que el motor de inferencia sepa como ensamblar el grafo automáticamente sin necesidad de archivos de configuracion externos.
+    \item \textbf{Metadatos de la arquitectura:} La especificacion tecnica de la red neuronal (tipo de arquitectura como por ejemplo Llama o Mistral, el nombre del modelo, tamaño del contexo\dots). Esto permite que el motor de inferencia sepa como ensamblar el grafo automáticamente sin necesidad de archivos de configuracion externos.
     \item \textbf{El vocabulario y tokenizador:} El diccionario completo de palabras y caracteres especiales (\textit{tokens}) necesarios para que el modelo pueda generar texto.
 \end{itemize}
 
