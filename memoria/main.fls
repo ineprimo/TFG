@@ -578,6 +578,13 @@ INPUT C:\Users\ineso\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\helvetic\phvr
 INPUT C:\Users\ineso\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\base\8r.enc
 INPUT C:\Users\ineso\AppData\Local\Programs\MiKTeX\fonts\vf\adobe\times\ptmr7t.vf
 INPUT C:\Users\ineso\AppData\Local\Programs\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT .\Imagenes\Esquemas\gantt.png
+INPUT .\Imagenes\Esquemas\gantt.png
+INPUT .\Imagenes\Esquemas\gantt.png
+INPUT .\Imagenes\Esquemas\gantt.png
+INPUT .\Imagenes\Esquemas\gantt.png
+INPUT .\Imagenes\Esquemas\gantt.png
+INPUT .\Imagenes\Esquemas\gantt.png
 INPUT .\Capitulos\EstadoDeLaCuestion.tex
 INPUT .\Capitulos\EstadoDeLaCuestion.tex
 OUTPUT Capitulos\EstadoDeLaCuestion.aux
