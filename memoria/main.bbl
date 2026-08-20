@@ -1,4 +1,4 @@
-\begin{thebibliography}{34}
+\begin{thebibliography}{35}
 \expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
 
 \bibitem[{API({\natexlab{a}})}]{navmesh}
@@ -38,6 +38,10 @@
 \bibitem[{developers(2025)}]{UE5BehavourTrees}
 {\sc developers, U. E.~.}
 \newblock {\em Behaviour Trees\/}, 2025.
+
+\bibitem[{Documentation()}]{gguf_hugging_face}
+{\sc Documentation, H.~F.}
+\newblock {\em GGUF\/}, ????
 
 \bibitem[{Gatti y Mascardi(2023{\natexlab{a}})}]{gatti2023vesna}
 {\sc Gatti, A.} y {\sc Mascardi, V.}

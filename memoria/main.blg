@@ -51,6 +51,7 @@ Warning--entry type for "vesnatoolkit2023" isn't style-file defined
 --line 457 of file biblio.bib
 Warning--empty year in navmesh; set to ????
 Warning--empty year in unrealNav; set to ????
+Warning--empty year in gguf_hugging_face; set to ????
 Warning--empty booktitle in Isla2005Halo2
 Warning--empty booktitle in Isla2008Halo3
 Warning--empty journal in 10.1145/3571730
@@ -62,45 +63,45 @@ Warning--empty journal in alien
 Warning--empty journal in tiilikainen2025GOAP
 Warning--empty booktitle in inproceedings
 Warning--empty journal in ogren2012BT
-You've used 34 entries,
+You've used 35 entries,
             2962 wiz_defined-function locations,
-            1280 strings with 18494 characters,
-and the built_in function-call counts, 21351 in all, are:
-= -- 1584
-> -- 874
-< -- 49
-+ -- 356
-- -- 302
-* -- 1543
-:= -- 3130
-add.period$ -- 112
-call.type$ -- 34
-change.case$ -- 278
-chr.to.int$ -- 32
-cite$ -- 47
-duplicate$ -- 1742
-empty$ -- 1628
-format.name$ -- 379
-if$ -- 4254
+            1283 strings with 18541 characters,
+and the built_in function-call counts, 21714 in all, are:
+= -- 1612
+> -- 884
+< -- 50
++ -- 360
+- -- 305
+* -- 1564
+:= -- 3192
+add.period$ -- 114
+call.type$ -- 35
+change.case$ -- 283
+chr.to.int$ -- 33
+cite$ -- 49
+duplicate$ -- 1771
+empty$ -- 1657
+format.name$ -- 383
+if$ -- 4322
 int.to.chr$ -- 3
 int.to.str$ -- 1
-missing$ -- 353
-newline$ -- 176
-num.names$ -- 137
-pop$ -- 826
+missing$ -- 358
+newline$ -- 180
+num.names$ -- 141
+pop$ -- 844
 preamble$ -- 1
-purify$ -- 235
+purify$ -- 240
 quote$ -- 0
-skip$ -- 677
+skip$ -- 689
 stack$ -- 0
-substring$ -- 747
-swap$ -- 916
+substring$ -- 758
+swap$ -- 926
 text.length$ -- 24
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 331
-warning$ -- 13
-while$ -- 140
+type$ -- 341
+warning$ -- 14
+while$ -- 143
 width$ -- 0
-write$ -- 427
-(There were 15 warnings)
+write$ -- 437
+(There were 16 warnings)

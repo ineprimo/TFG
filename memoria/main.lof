@@ -28,29 +28,30 @@
 \contentsline {figure}{\numberline {3.14}{\ignorespaces Esquema del flujo del bucle del agente, donde primero procesa los eventos recogiéndolos y creando los que sean válidos y luego ejecuta las intenciones, recogiendo la primera intención que tenga en su conjunto y ejecutándola.}}{39}{figure.caption.114}%
 \contentsline {figure}{\numberline {3.15}{\ignorespaces Esquema del funcionamiento del gestor de agentes para las intenciones y eventos mostrando un ejemplo en el que los agentes Lucas y Lucía reciben una actualización del mundo mediante el evento 1 a la vez que Lucía recibe la intención 1 instanciada en el mundo. El evento se sale del conjunto de eventos a acualizar mientras que la referencia de la intención se queda en el conjunto tras instanciar la intención 1 para el agente Lucía.}}{41}{figure.caption.116}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Ejemplo de un pequeño bucle de ejecución del servidor que recibe una petición de cada tipo. Muestra lo que utiliza cada petición y qué devuelve.}}{47}{figure.caption.131}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Esquema de la estructura de un archivo .gguf, el esquema está sacado de la documentación de la web HuggingFace (\cite {gguf_hugging_face}). Se puede ver la diferente información que contiene: tensores, metadatos, tokens\dots }}{47}{figure.caption.135}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Ejemplo de un pequeño bucle de ejecución del servidor que recibe una petición de cada tipo. Muestra lo que utiliza cada petición y qué devuelve.}}{51}{figure.caption.143}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }}{54}{figure.caption.157}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 primeros casos los cuales hacen uso de Llama 3.1.}}{55}{figure.caption.158}%
-\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 1 (Llama 3.1).}}}{55}{subfigure.2.1}%
-\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 2 (Llama 3.1).}}}{55}{subfigure.2.2}%
-\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 3 (Llama 3.1).}}}{55}{subfigure.2.3}%
-\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 4 (Llama 3.1).}}}{55}{subfigure.2.4}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 últimos casos de entre los cuales los casos 7 y 8 hacen uso de Mistral y los casos 9 y 10 hacen uso de Mistral RP.}}{56}{figure.caption.163}%
-\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 7 (Mistal).}}}{56}{subfigure.3.1}%
-\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 8 (Mistral).}}}{56}{subfigure.3.2}%
-\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 9 (Mistral RP).}}}{56}{subfigure.3.3}%
-\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 10 (Mistral RP).}}}{56}{subfigure.3.4}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 4 casos representados usan el modelo Llama 3.1.}}{57}{figure.caption.168}%
-\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 1 (Llama 3.1).}}}{57}{subfigure.4.1}%
-\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 2 (Llama 3.1).}}}{57}{subfigure.4.2}%
-\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 3 (Llama 3.1).}}}{57}{subfigure.4.3}%
-\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 4 (Llama 3.1).}}}{57}{subfigure.4.4}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 2 primeros casos usan el modelo Mistral mientras que los dos últimos usan el modelo Mistral RP.}}{58}{figure.caption.173}%
-\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 7 (Mistal).}}}{58}{subfigure.5.1}%
-\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 8 (Mistral).}}}{58}{subfigure.5.2}%
-\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 9 (Mistral RP).}}}{58}{subfigure.5.3}%
-\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 10 (Mistral RP).}}}{58}{subfigure.5.4}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }}{58}{figure.caption.169}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 primeros casos los cuales hacen uso de Llama 3.1.}}{59}{figure.caption.170}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 1 (Llama 3.1).}}}{59}{subfigure.2.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 2 (Llama 3.1).}}}{59}{subfigure.2.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 3 (Llama 3.1).}}}{59}{subfigure.2.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 4 (Llama 3.1).}}}{59}{subfigure.2.4}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 últimos casos de entre los cuales los casos 7 y 8 hacen uso de Mistral y los casos 9 y 10 hacen uso de Mistral RP.}}{60}{figure.caption.175}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 7 (Mistal).}}}{60}{subfigure.3.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 8 (Mistral).}}}{60}{subfigure.3.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 9 (Mistral RP).}}}{60}{subfigure.3.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 10 (Mistral RP).}}}{60}{subfigure.3.4}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 4 casos representados usan el modelo Llama 3.1.}}{61}{figure.caption.180}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 1 (Llama 3.1).}}}{61}{subfigure.4.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 2 (Llama 3.1).}}}{61}{subfigure.4.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 3 (Llama 3.1).}}}{61}{subfigure.4.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 4 (Llama 3.1).}}}{61}{subfigure.4.4}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 2 primeros casos usan el modelo Mistral mientras que los dos últimos usan el modelo Mistral RP.}}{62}{figure.caption.185}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {\centering Caso 7 (Mistal).}}}{62}{subfigure.5.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {\centering Caso 8 (Mistral).}}}{62}{subfigure.5.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {\centering Caso 9 (Mistral RP).}}}{62}{subfigure.5.3}%
+\contentsline {subfigure}{\numberline {(d)}{\ignorespaces {\centering Caso 10 (Mistral RP).}}}{62}{subfigure.5.4}%
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
