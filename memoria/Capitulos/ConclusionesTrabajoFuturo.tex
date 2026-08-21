@@ -30,11 +30,32 @@ Por lo que, para concluir, si bien los resultados de estas pruebas no han sido c
 
 \section{Trabajo futuro}
 
-Como bien se ha descrito antes, el sistema aun teniendo potencial, puede recibir ciertos cambios para mejorar su funcionamiento que se consideran para trabajo a futuro, entre ellas se encuentran las siguientes:
+Tal y como se ha descrito anteriormente, este sitema de inteligencia artificial aun teniendo potencial, puede recibir mejoras considerables que ayuden a desarrollar más esta tecnología posibilitando una implementación en un videojuego profesional. Estos cambios son considerados un interesante trabajo a futuro y se enumeran a continuación antes de describirlos en detalle: 
 
 \begin{enumerate}
-    \item llm en un servidor 
-    \item desarrollo del entorno más profundo
-    \item NO SE BRO ME HE QUEDADO EN BLANCO UGH
+    \item \textbf{Modelo de lenguaje en un servidor dedicado:} Pasar el procesamiento del LLM a un servidor cuyos recursos sean exclusivamente para este. Esto habilita poder usar modelos mas grandes que den mejores resultados.
+    \item \textbf{Desarrollo de la simulación más profundo y pulido:} Implementar una simulación visualmente más atractiva y con un mayor nivel de pulido.
 \end{enumerate}
+
+\subsection{Servidor dedicado e infraestructura de IA}
+
+Para el desarrollo de este proyecto de investigación el servidor de inferencia y la simulación en Unreal Engine 5 se ejecutaban en la misma máquina. Esta decisión consciente provocaba una competencia directa por el uso de VRAM y la GPU por parte tanto del mototo gráfico como del modelo de lenguaje. Por este motivo se contempla como un punto de mejor importante así como otras actualizaciones que se detallana a continuación:
+
+\begin{itemize}
+    \item \textbf{Desacoplamiento del hardware:} Mover el motor de inferencia a un servidor dedicado de cómputo independiente. Esto liberará la memoria de vídeo del cliente para el motor gráfico (lo que permitiría aprovechar tecnologías como Lumen o Nanite para mejorar la simulación en Unreal Engine 5) y por otro lado permitiría al modelo tener más parámetros y dar respuestas más rápidas.
+    \item \textbf{Escalado de modelos:} La mayor disponibilidad de memoria en un servidor dedicado permitirá sustituir los modelos de 8B y 12B parámetros que se han usado en el proyecto por modelos con bastante mayor tamaño (como arquitecturas de hasta 70B). El uso de estos modelos reduciría considerablemente las alucinaciones durante las conversaciones que se dan con los modelos actuales y dotará a los agentes de un razonamiento más detallado sobre el estado del juego para el sistema BDI.
+    \item \textbf{Evolución del protocolo de red:} Ahora mismo el servidor funciona sobre una sencilla arquitectura API REST, es posible reemplazar dicha arquitectura basada en solicitudes HTTP síncronas por protocolos de transporte bidireccional.
+\end{itemize}
+
+\subsection{Desarrollo de la simulación y pulido en Unreal Engine 5}
+
+Para que la integración con la IA proporcione una experiencia lúdica completa, es necesario dotar a la simulación en Unreal Engine 5 de un mayor nivel de acabado técnico y ampliar las capacidades operativas de los agentes:
+
+\begin{itemize}
+    \item \textbf{Automacización BDI:} Automatizar la actualización de la base de datos de Creencias (\textit{Beliefs}) mediante el sistema \texttt{AIPerception} de Unreal Engine 5. Gracias a esto el agente puede actualizar su estado mental de forma autónoma al detectar estímulos visuales, auditivos o cambios en el estado de los objetos del mapa.
+    \item \textbf{Síntesis de voz (TTS) y animaciones faciales:} Integrar motores de texto a voz (\textit{Text-to-speech}) locales y ligeros para dotar de audio a las respuestas del modelo en tiempo real. Asimismo, esta señal de audio se puede conectar con sistemas de sincronización labial (\textit{lip-sync}) dentro del motor para animar las gesticulaciones de la cara de los personajes automáticamente. Juegos narrativos grandes como los de \textbf{Bethesda} cuentan con estos detalles que puede sumar bastante a la simulación.
+    \item \textbf{Refactorización del control de movimiento y animaciones:} Corregir los desajustes físicos identicados en la navegación (como personajes flotando o colisionando) e integrar la toma de decisiones con los sistemas \textit{State Trees} y \textit{Motion Matching} de UE5, garantizando transiciones de animación fluidas cuando el agente decida andar, sentarse o interactuar con el entorno.
+    \item \textbf{Ampliación del repertorio de intenciones:} Ampliar las intenciones del agente más allá del diálogo y el desplazamiento básico, permitiéndo a los mismos ejecutar acciones complejas en la simulación como comerciar, manipular herramientas, cooperar o reaccionar ante posibles amenazas.
+    \item \textbf{Cola de prioridad:} Mejorar el sistema actual de la cola de prioridad para reducir al máximo la posible perdida de peticiones y evitar la demora en las respuestas de los agentes que mencionaron los usarios de pruebas.
+\end{itemize}
 
