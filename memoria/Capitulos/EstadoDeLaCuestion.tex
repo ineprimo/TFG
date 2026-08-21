@@ -171,13 +171,13 @@ Finalmente, el ciclo principal de un agente con el modelo BDI se veria como en l
 Asi como el Utility AI o el GOAP, el modelo BDI no tiene una implementación directa en el motor de Unreal Engine y depende de que los desarrolladores interesados hagan su propia implementación de este para poder ser usado en este contexto.
 
 \section{Modelos extensos de lenguaje (LLMs)}
-Con "modelos extensos de lenguaje" (LLM por sus siglas en inglés, Large Language Model) nos referimos a un tipo de inteligencia artificial, concretamente generativa, basada en aprendizaje profundo y que constan de una red neuronal. El adjetivo "extensos" viene dado por la gran escala de esta red neuronal, siendo de miles de millones (o incluso billones) de parámetros (\cite{inproceedings}). \\
+Con ``modelos extensos de lenguaje'' (LLM por sus siglas en inglés, Large Language Model) nos referimos a un tipo de inteligencia artificial, concretamente generativa, basada en aprendizaje profundo y que constan de una red neuronal. El adjetivo ``extensos'' viene dado por la gran escala de esta red neuronal, siendo de miles de millones (o incluso billones) de parámetros (\cite{inproceedings}). \\
 
 Estos modelos se desarrollan mediante técnicas de aprendizaje supervisado o autosupervisado, procesando cantidades de datos increíblemente grandes. Este proceso se basa en el preentrenamiento generativo: con una secuendia de entrada lo que hace el modelo es predecir las siguientes palabras (o elementos). \\
 
 En última instancia lo que hace un modelo de lenguaje es predecir cuál es la siguiente palabra más probable. Esto se realiza por medio de información estadística asociada con un vocabulario específico, que tiene el objetivo de predecir las palabras con más probabilidades de ser utilizadas de entre su vocabulario. El LLM genera un vector $v$ de $X$ entradas donde $X$ es el vocabulario. Este vector se pasa por una función exponencial normalizada que genera otro vector cuyas entradas suman 1. \\
 
-De este modo, la salida del modelo se puede interpretar matemáticamente como una distribución de probabilidad sobre todo su vocabulario. Por ejemplo, si la entrada es la frase "El cielo es de color", la distribución de probabilidad resultante asignará un valor muy cercano a 1 al token "azul".
+De este modo, la salida del modelo se puede interpretar matemáticamente como una distribución de probabilidad sobre todo su vocabulario. Por ejemplo, si la entrada es la frase ``El cielo es de color'', la distribución de probabilidad resultante asignará un valor muy cercano a 1 al token ``azul''.
 
 \begin{figure}[h]
     \centering
