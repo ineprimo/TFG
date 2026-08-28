@@ -21,16 +21,14 @@ Por último tenemos los modelos extensos de lenguaje (LLMs), arquitecturas de in
 
 
 \section{Objetivos}
-El objetivo principal de este proyecto es combinar el potencial de los modelos extensos de lenguaje sobre un sistema de BDI para la generación dinámica de reglas y respuestas evitando el coste de programar las reglas de antemano. Para lograr esto, se han definido los siguientes objetivos secundarios:
+El objetivo principal es implementar un sistema de comportamiento inteligente para agentes y evaluar el potencial del uso de un modelo de lenguaje como controlador del sistema para su aplicación en videojuegos. Para esto, se han definido los siguiente objetivos secundarios que ayudarían a completar el objetivo principal:
 
-% para que vaya linea a linea hay que separarlos asi :")
 \begin{enumerate}
-    \item Desarrollar un sistema de IA de comportamiento basado en BDI en Unreal Engine 5. Esto será la base de la simulación y del comportamiento de los agentes.
-    \item Separar el sistema del motor del llm para que se puedan ejecutar en equipos independientes y que no ahoge a la simulación base.
-    \item  Simular una situación que se sienta independiente del input del jugador. Así los agentes tendrán sus propios objetivos y motivaciones a parte de lo que el jugador decida hacer.
-    \item Automatizar ciertas tareas del BDI mediante LLMs como la generación de reglas segun los datos de la escena o la capacidad conversativa de los agentes.
+    \item Desarrollar un sistema de comportamiento inteligente para agentes basado en el sistema BDI dentro del motor de Unreal Engine. Con este objetivo secundario se consigue un sistema base de comportamiento de agentes que usar para la simulación.
+    \item Funcionamiento independiente del sistema de comportamiento de agentes BDI del modelo de lenguaje con el fin de separar los recursos que se le proporcionan a cada una de estas partes y minimizar las dependencias.
+    \item Diseñar e implementar una escena o situación donde los agentes interactúen entre ellos dentro de un rango de posibilidades definidas previamente con el fin de evaluar el sistema.
+    \item Conectar el sistema desarrollado en el motor con el modelo de lenguaje para para que este pueda dictar las reglas que definen cada simulación según las acciones y posibilidades que se le proporcionan.
 \end{enumerate}
-
 
 \section{Plan de trabajo}
 
@@ -39,16 +37,16 @@ Para el desarrollo del proyecto se ha diseñado un plan de trabajo dividido en 4
 \begin{figure}[h]
     \centering
     \resizebox{\textwidth}{!}{
-    \includegraphics[width=0.5\linewidth]{Imagenes/Esquemas/gantt.png}
+    \includegraphics[width=1.5\linewidth]{Imagenes/Esquemas/gantt.png}
     }
     \caption{Esquema de Gantt en el que se muestran los intervalos de tiempo a lo largo de los meses donde se planea cumplir cada parte del proyecto.}
 \end{figure}
 
 \begin{enumerate}
-    \item Primero, se hará una investigación tanto del sistema BDI como de los modelos de lenguaje. A la vez, se irá diseñando el sistema por partes.
-    \item Segundo, se implementará el sistema en el motor elegido junto con las respectivas partes de los LLMs.
+    \item Primero, se hará una investigación tanto del sistema BDI (Septiembre a Noviembre 2025) como de los modelos de lenguaje (Noviembre 2025 a Febrero 2026). A la vez, se irá diseñando el sistema por partes (Octubre 2025 a Febrero 2026).
+    \item Segundo, se implementará el sistema en el motor elegido (Noviembre 2025 a Julio 2026) junto con las respectivas partes de los LLMs (Diciembre 2025 a Julio 2026).
     \item Tercero, se diseñarán unas pruebas junto con un sistema de telemetría para recopilar datos de las simulaciones. También se harán las pruebas de usuario y los análisis de datos.
-    \item Finalmente, duranto la mayor parte del desarrollo, se irá documentando el proyecto.
+    \item Finalmente, duranto la mayor parte del desarrollo, se irá documentando el proyecto (Febrero a Septiembre 2026).
 \end{enumerate}
 
 % TECNOLOGIAS Y HERRAMIENTAS
