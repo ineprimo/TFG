@@ -146,14 +146,14 @@ Para clasificar la naturaleza de cada petición, se ha definido el enumerado \te
 La encapsulación de la información de cada solicitud se realiza a través del \textit{struct} \texttt{FTicket}, declarado como un \texttt{USTRUCT()} propio de Unreal Engine 5 para facilitar su gestión dentro de la arquitectura del proyecto. Esta estructura actúa como un contenedor de datos que agrupa tres elementos fundamentales:
 
 \begin{enumerate}
-    \item \textbf{Referencia al agente solicitante (\texttt{agent}):} Un puntero al componente \texttt{UBDI\_Agent} que envía la solicitud. Esta propiedad está marcada explícitamente con la macro \texttt{UPROPERTY()}, algo que resulta importante para que el recolector de basura (\textit{Garbage Collector}) de Unreal Engine mantenga la referencia válida en memoria mientras el ticket permanezca encolado mientras no se procese.
+    \item \textbf{Referencia al agente solicitante (\texttt{agent}):} Un puntero al componente \texttt{UBDI\_\allowbreak Agent} que envía la solicitud. Esta propiedad está marcada explícitamente con la macro \texttt{UPROPERTY()}, algo que resulta importante para que el recolector de basura (\textit{Garbage Collector}) de Unreal Engine mantenga la referencia válida en memoria mientras el ticket permanezca encolado mientras no se procese.
     \item \textbf{Tipo de petición (\texttt{type}):} Valor de \texttt{RequestType} que especifíca el tipo de consulta que el agente le está pidiendo al servidor. Esta propiedad del \textit{struct} es de suma importancia ya que específica la prioridad de la petición una vez encolada.
     \item \textbf{Carga útil (\texttt{payloadText}):} Un campo de texto de tipo \texttt{FString} que transporta texto adicional. Se usa para el caso de peticiones de diálogo, este campo almacena la entrada de texto realizada por el usuario.
 \end{enumerate}
 
 \begin{figure}[h]
     \centering
-    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/peticion.png}
+    \includegraphics[width=0.7\linewidth]{Imagenes/Esquemas/peticion.png}
     \caption{Estructura de una petición al servidor. Contiene los campos referentes al agente que la emite, el tipo de petición y el texto adicional para los diálogos.}
 \end{figure}
 
@@ -165,7 +165,7 @@ El objetivo principal del agente en este proyecto es simular el comportamiento d
 
 Estos agentes se basan en los \textit{blueprint} de Unreal \textit{character}, que facilitan el uso de personajes en la simulación. Como se mencionó previamente, los \textit{blueprints} son un sistema de programación visual que permite crear lógica para el juego mediante bloques llamados nodos. Estos bloques se van conectando para crear secuencias lógias sin necesidad de escribir código.\\ 
 
-Siguiendo el patrón entidad-relación (EC) en el cual se basa la arquitectura de multiples motores de videojuegos, toda entidad será definida por el conjunto de componentes que contiene. Estos componentes le proporcionarán funcionalidades diferentes a la entidad dependiendo de cuáles posea. Este patrón ayuda a hacer el proceso de desarrollo para videojuegos iterativo, permitiendo hacer pequeños ciclos de desarrollo donde añadir, modificar o elimiar mecánicas de juego, interacciones o funcionalidades según se va desarrollando y probando el juego (\cite{muratet2020accessibility}). \\
+Siguiendo el patrón entidad-componente (EC) en el cual se basa la arquitectura de multiples motores de videojuegos, toda entidad será definida por el conjunto de componentes que contiene. Estos componentes le proporcionarán funcionalidades diferentes a la entidad dependiendo de cuáles posea. Este patrón ayuda a hacer el proceso de desarrollo para videojuegos iterativo, permitiendo hacer pequeños ciclos de desarrollo donde añadir, modificar o elimiar mecánicas de juego, interacciones o funcionalidades según se va desarrollando y probando el juego (\cite{muratet2020accessibility}). \\
 
 Los agentes que se plantean poseerán los siguientes componentes disponibles en Unreal Engine: \\
 
@@ -230,7 +230,7 @@ Asimismo, que un agente pueda tener intenciones y acciones que ejecutar, estas s
 
 Un agente ha de poder ejecutar ciertas acciones imprescindibles para esta propuesta de implementación de un sistema BDI de manera autonoma al gestor de agentes, entre estas acciones tenemos principalmente dos: ejecutar intenciones y procesar eventos; el resto de acciones o interacciones comunes en un agente o personaje de una simulación serán gestionadas por los respectivos componentes que posea. \\
 
-Para la ejecución de estas dos pares del sistema BDI, el agente tendrá un bucle principal aportado por el patrón EC previamente mencionado (sección 3.2.3) en el cual cada componente puede ejecutar un método por cada fotograma del videojuego. En este método, el agente primero procesará los posibles eventos que el gestor de agentes le informe para despues seguir ejecutando la acción que tenga que hacer. \\
+Para la ejecución de estas dos pares del sistema BDI, el agente tendrá un bucle principal aportado por el patrón entidad-componente previamente mencionado (sección 3.2.3) en el cual cada componente puede ejecutar un método por cada fotograma del videojuego. En este método, el agente primero procesará los posibles eventos que el gestor de agentes le informe para despues seguir ejecutando la acción que tenga que hacer. \\
 
 Para el procesamiento de los eventos, el agente primero recogerá los eventos del gestor de agentes mediante una llamada a un método auxiliar, el cual devuelve un tipo de estructura especial \textit{FBDI\_UpdateEvent}. En esta estructura se definen los posibles eventos que hay que actualizar, guardando tanto el identificador agente sujeto o emisor de la acción o sentencia, así como el identificador del agente receptor de la sentencia, en el caso de que el receptor sea un objeto, se incluye una variable de tipo \textit{string} para guardar el nombre del objeto. Además, esta estructura de datos también almacena dos conjuntos  de tipo \textit{TArray} de Unreal para poder almacenar tanto los deseos como las creencias que haya que añadir. Para esto, cada uno de los conjuntos es de tipo  \textit{enum} del tipo de creencia o del \textit{enum} del tipo deseo, respectivamente. \\
 

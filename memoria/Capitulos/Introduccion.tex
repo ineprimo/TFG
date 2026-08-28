@@ -21,13 +21,13 @@ Por último tenemos los modelos extensos de lenguaje (LLMs), arquitecturas de in
 
 
 \section{Objetivos}
-El objetivo principal de este proyecto es investigar el potencial del modelo BDI en UE5 junto con el uso de LLMs para la generación dinámica de reglas y respuestas. Para lograr esto, se han definido los siguientes objetivos secundarios:
+El objetivo principal de este proyecto es combinar el potencial de los modelos extensos de lenguaje sobre un sistema de BDI para la generación dinámica de reglas y respuestas evitando el coste de programar las reglas de antemano. Para lograr esto, se han definido los siguientes objetivos secundarios:
 
 % para que vaya linea a linea hay que separarlos asi :")
 \begin{enumerate}
-    \item Desarrollar un sistema de IA de comportamiento basado en BDI en Unreal Engine 5.
+    \item Desarrollar un sistema de IA de comportamiento basado en BDI en Unreal Engine 5. Esto será la base de la simulación y del comportamiento de los agentes.
     \item Separar el sistema del motor del llm para que se puedan ejecutar en equipos independientes y que no ahoge a la simulación base.
-    \item  Simular una situación que se sienta independiente del input del jugador.
+    \item  Simular una situación que se sienta independiente del input del jugador. Así los agentes tendrán sus propios objetivos y motivaciones a parte de lo que el jugador decida hacer.
     \item Automatizar ciertas tareas del BDI mediante LLMs como la generación de reglas segun los datos de la escena o la capacidad conversativa de los agentes.
 \end{enumerate}
 
@@ -75,5 +75,5 @@ El resto del documento se estructura de la siguiente manera:
     \item \textbf{Capítulo 3, Diseño de un sistema BDI en un motor de videojuegos}: Este capítulo profundiza en el modelo del BDI, sus funcionamiento interno y usos comunes. Asimiso, se comenta la propia implementación tanto en C++ como en Unreal Engine junto con su flujo de uso.
     \item \textbf{Capítulo 4, Modelo extenso de lenguaje}: El tercer capítulo habla en profundidad de los LLMs usados, su implementación en el proyecto y el prompt engineering utilizado para conseguir el efecto deseado.
     \item \textbf{Capítulo 5, Evaluación y Pruebas}: El capítulo 5 define el plan de pruebas desarrollado, sus hipótesis a poner a prueba, las metodologías usadas para esto y el desarrollo de la escena o demo de pruebas. En este capítulo también se habla de los datos recogidos así como el análisis hecho a partir de estos datos.
-    \item \textbf{Capítulo 6, Conclusiones y trabajo a futuro}:En este último capítulo se comenta la conclusión del proyecto, sus limitaciones y potencial, asi como el posible trabajo a futuro en base a este.
+    \item \textbf{Capítulo 6, Conclusiones y trabajo futuro}:En este último capítulo se comenta la conclusión del proyecto, sus limitaciones y potencial, asi como el posible trabajo a futuro en base a este.
 \end{enumerate}

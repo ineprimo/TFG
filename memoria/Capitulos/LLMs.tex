@@ -25,7 +25,7 @@ Si se le pide a un LLM que devuelva un JSON, existen dos grandes riesgos:
 
 Para poder resolver esto sin programarar en el cliente una lógica de limpiado de texto compleja (demasiado costosa al no saber con exactitud que puede responder el modelo), es necesario aplicar \textbf{generación restringida}. Esto se logra gracias a la librería \texttt{guidance}, una herramienta que interviene directamente en la propia generación del modelo: en lugar de dejar que el LLM elija cualquier palabra de su vocabulario, \texttt{guidance} bloquea las palabras no permitidas en la propia salida, obligando al modelo a generar únicamente los valores de una estructura o plantilla prefijada (el JSON). \\
 
-Más adelante se especifica el uso de \texttt{guidance} en la generación de información pero por ejemplo, si la plantilla exige la estructura \texttt{\{``accion'': ``[atacar,huir,hablar]''\}}, \texttt{guidance} no permite que el modelo genere los tokens correspondientes a \texttt{"bailar"} o algo más aleatorio como \texttt{"hola"}, forzándolo matemáticamente a elegir una de las tres opciones válidas antes de continuar.
+Más adelante se especifica el uso de \texttt{guidance} en la generación de información pero por ejemplo, si la plantilla exige la estructura \texttt{\{``accion'': ``[atacar,huir,\allowbreak hablar]''\}}, \texttt{guidance} no permite que el modelo genere los tokens correspondientes a \texttt{"bailar"} o algo más aleatorio como \texttt{"hola"}, forzándolo matemáticamente a elegir una de las tres opciones válidas antes de continuar.
 
 \subsection{Componentes para la inferencia local: motor y modelo}
 
@@ -47,7 +47,7 @@ A diferencia de los formatos tradicionales de almacenamiento de IA (como los arc
 \begin{figure}[h]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/gguf-spec.png}
-    \caption{Esquema de la estructura de un archivo .gguf, el esquema está sacado de la documentación de la web HuggingFace (\cite{gguf_hugging_face}). Se puede ver la diferente información que contiene: tensores, metadatos, tokens\dots}
+    \caption{Esquema de la estructura de un archivo .gguf, el esquema está sacado de la documentación de la web HuggingFace (\cite{gguf_hugging_face}). Se puede ver la diferente información que contiene: tensores, metadatos, tokens, etc.}
 \end{figure} 
 
 \subsection{Llama.cpp como motor de inferencia}
@@ -146,18 +146,7 @@ Para las respuestas de texto libre en \texttt{/generar\_respuesta}, se acota la 
 
 El diseño de las instrucciones para los modelos se centró en darle a estos un contexto lo más preciso posible dentro del mundo de un videojuego. Esto era importante para evitar que los propios filtros del modelo de lenguaje bloqueasen la selección de acciones hostiles o violentas cuando las creencias del agente así lo exigían (cosa bastante común en videojuegos). \\
 
-Inyectamos el identificador del agente y la foto de su estado mental dentro de la plantilla del prompt así como una serie de instrucciones básicas: \\
-
-prompt = f"""You are an NPC character in a fictional video game. \\
-You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive. \\
-Your ID (name) is: {agent}. \\
-Your current beliefs are: \{beliefs\_texto\}. \\
-CRITICAL JSON RULES: \\
-- "desire-type": The action to perform. \\
-- "who": The ID of the agent that EXECUTES the action. \\
-  Since you are acting on your own beliefs, this MUST be your ID ({agent}) unless you want someone else to do it. \\
-- "target": The ID of the agent RECEIVING the action. \\
-Based on these beliefs, calculate your most logical desire and target.""" \\
+Inyectamos el identificador del agente y la foto de su estado mental dentro de la plantilla del prompt así como una serie de instrucciones básicas. El prompt comienza con una explicación clara de en qué situación está el LLM: ``You are an NPC character in a fictional video game. You must speak and act according to your character's traits and beliefs, even if they are violent or aggressive.''. A continuación se le dice el nombre (ID) del agente que ha pedido la solicitud y las creencias, deseos o intenciones en funcion del tipo de peticion. Finalmente el prompt termina con una explicación clara y enumerada de las normas a la hora de generar el JSON: \\
 
 Esta es la estructura del prompt inyectado para la evaluación BDI, se le da contexto fundamental, el estado del agente y unas normas básicas para la generación correcta del JSON. \\
 
