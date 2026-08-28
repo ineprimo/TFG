@@ -21,6 +21,8 @@ Reallocating 'name_of_file' (item size: 1) to 33 items.
 A level-1 auxiliary file: Capitulos/EstadoDeLaCuestion.aux
 Reallocating 'name_of_file' (item size: 1) to 18 items.
 A level-1 auxiliary file: Capitulos/BDI.aux
+Reallocating 'name_of_file' (item size: 1) to 32 items.
+A level-1 auxiliary file: Capitulos/BDIImplementacion.aux
 Reallocating 'name_of_file' (item size: 1) to 19 items.
 A level-1 auxiliary file: Capitulos/LLMs.aux
 Reallocating 'name_of_file' (item size: 1) to 22 items.
@@ -38,10 +40,6 @@ A level-1 auxiliary file: Cascaras/bibliografia.aux
 Reallocating 'name_of_file' (item size: 1) to 12 items.
 The style file: TeXiS/TeXiS.bst
 Reallocating 'name_of_file' (item size: 1) to 7 items.
-Reallocating 'name_of_file' (item size: 1) to 24 items.
-A level-1 auxiliary file: Apendices/appendixA.aux
-Reallocating 'name_of_file' (item size: 1) to 24 items.
-A level-1 auxiliary file: Apendices/appendixB.aux
 Reallocating 'name_of_file' (item size: 1) to 17 items.
 A level-1 auxiliary file: Cascaras/fin.aux
 Database file #1: biblio.bib
@@ -65,7 +63,7 @@ Warning--empty booktitle in inproceedings
 Warning--empty journal in ogren2012BT
 You've used 35 entries,
             2962 wiz_defined-function locations,
-            1283 strings with 18541 characters,
+            1282 strings with 18526 characters,
 and the built_in function-call counts, 21714 in all, are:
 = -- 1612
 > -- 884
