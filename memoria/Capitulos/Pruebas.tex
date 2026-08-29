@@ -26,7 +26,7 @@ Por otro lado, se incluye un cuestionario que rellenan los usuarios tras probar 
 
 \section{Entorno virtual definido}
 
-Para el entorno virtual se ha definido una escena genérica para poner a prueba el sistema. En esta escena se han creado 4 agentes distintos asi como una serie de intenciones que podrán ejecutar. Asimismo, se han definido un conjunto de deseos y creencias que podrian portar los agentes. A estos agentes se les ha dado un estado inicial de creencias y deseos: \\
+Para el entorno virtual se ha definido una escena genérica para poner a prueba el sistema. En esta escena se han creado 4 agentes distintos así como una serie de intenciones que podrán ejecutar. Asimismo, se han definido un conjunto de deseos y creencias que podrían portar los agentes. A estos agentes se les ha dado un estado inicial de creencias y deseos: \\
 
 \begin{itemize}
     \item \textbf{JYP}: \\
@@ -60,17 +60,85 @@ Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado
 
 Mediante estos parámetros se ha conseguido recoger tres datos a analizar: para valorar la velocidad de raección entre solicitudes se ha calculado el tiempo de espera entre llamadas de generación de solicitudes; para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes tipos de solicitudes; para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una media por tipo de solicitud del tiempo de espera, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. Para estas pruebas se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
 
-\begin{figure}[!h]
+\begin{figure}[h]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/pruebas/telemetria/delay.png}
     \caption{Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }
 \end{figure} 
+
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{ccccc} \hline
+    \\
+    \textbf{Caso} & \textbf{Tipo de} & \textbf{Desviación} & \textbf{Mínimo} & \textbf{Máximo} \\
+    & \textbf{LLM} & \textbf{estándar} & \textbf{} & \textbf{}\\ \hline
+    
+    1 & Llama 3.1 & 733 & 3699 & 4675 \\
+    2 & Llama 3.1 & 767 & 3519 & 4945 \\
+    3 & Llama 3.1 & 849 & 3696 & 4564 \\
+    4 & Llama 3.1 & 657 & 3271 & 4702 \\
+    5 & Llama 3.1 & 800 & 3758 & 4901 \\
+    6 & Llama 3.1 & 5680 & 4182 & 30373 \\\hline
+    7 & Mistral & 1434 & 5982 & 8255 \\
+    8 & Mistral & 1653 & 6342 & 8526 \\\hline
+    9 & Mistral RP & 1510 & 6015 & 8706 \\
+    10 & Mistral RP & 1482 & 6321 & 8242 \\
+    \hline
+    \end{tabular}
+    \caption{Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}
+\end{table}
+
 
 Al analizar el gráfico del tiempo de espera entre solicitudes se puede ver como los primeros casos, en los cuales se usa el modelos Llama 3.1, se mantienen de manera constante en al rededor de 4 segundos de espera hasta que se acercan a las 20 solicitudes, punto en el cual vemos que varían más acercándose a los 5 segundos. Por otro lado, podemos ver como el caso 6 presenta una variación más alta respecto de los 5 casos anteriores aun que use el mismo modelo, esto probablemente se deba a la diferencia de dispositivos en los que se han ejecutado las pruebas. \\
 
 Asimismo, a partir del caso 7, se puede apreciar como en las primeras 5 solicitudes se mantiene en 7 segundos de espera de media para luego pasar a una variación de casi 2 segundos entre solicitudes, llegando a un máximo de 9 segundos de espera aproximadamente. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistal RP. Se puede apreciar como ambos modelos de Mistral tardan más en generar respuestas de media, llegando a una variación mucho más amplia que el modelo de Llama 3.1. Esto se debe a que ambos modelos de Mistral son más grandes que el modelo de Llama, siendo el Mistral RP especializado en generación de diálogos de \textit{roleplay}. \\ 
 
 En las siguientes figuras (5.2 y 5.3) se muestran unos gráficos de barras que describen la cantidad de solicitudes distintas que se han hecho recogidas por su tipo; entre estos tipos se encuentran evaluar creencias, evaluar deseos y generar respuesta. A la hora de evaluar creencias, lo que está haciendo el modelo del lenguaje es recoger todas las creencias que tiene el agente y generar el deseo que corresponda con esas creencias. Asimismo, la solicitud que evalua deseos usa el mismo mecanismo para generar la intención que más cuadra con la colección de deseos del agente. Por otro lado, para generar una respuesta, el modelo tiene que componer una frase coherente tanto con el personaje como con la situación. \\
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{ccccc} \hline
+    \\
+    \textbf{Caso} & \textbf{Tipo de} & \textbf{Solicitudes} & \textbf{Solicitudes} & \textbf{Solicitudes} \\
+    & \textbf{LLM} & \textbf{evaluar creencias} & \textbf{evaluar deseos} & \textbf{generar respuesta}\\ \hline
+    
+    1 & Llama 3.1 & 17 & 11 & 2 \\
+    2 & Llama 3.1 & 15 & 13 & 2 \\
+    3 & Llama 3.1 & 13 & 8 & 1 \\
+    4 & Llama 3.1 & 22 & 17 & 3 \\
+    5 & Llama 3.1 & 15 & 11 & 2 \\
+    6 & Llama 3.1 & 12 & 8 & 5 \\\hline
+    7 & Mistral & 17 & 7 & 4 \\
+    8 & Mistral & 9 & 7 & 6 \\\hline
+    9 & Mistral RP & 14 & 7 & 6 \\
+    10 & Mistral RP & 11 & 8 & 8 \\
+    \hline
+    \end{tabular}
+    \caption{Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}
+\end{table}
+
+\begin{table}[!htbp]
+    \centering
+    \begin{tabular}{ccccc} \hline
+    \\
+    \textbf{Caso} & \textbf{Tipo de} & \textbf{Solicitudes} & \textbf{Solicitudes} & \textbf{Solicitudes} \\
+    & \textbf{LLM} & \textbf{evaluar creencias} & \textbf{evaluar deseos} & \textbf{generar respuesta}\\ \hline
+    
+    1 & Llama 3.1 & 17 & 11 & 2 \\
+    2 & Llama 3.1 & 15 & 13 & 2 \\
+    3 & Llama 3.1 & 13 & 8 & 1 \\
+    4 & Llama 3.1 & 22 & 17 & 3 \\
+    5 & Llama 3.1 & 15 & 11 & 2 \\
+    6 & Llama 3.1 & 12 & 8 & 5 \\\hline
+    7 & Mistral & 17 & 7 & 4 \\
+    8 & Mistral & 9 & 7 & 6 \\\hline
+    9 & Mistral RP & 14 & 7 & 6 \\
+    10 & Mistral RP & 11 & 8 & 8 \\
+    \hline
+    \end{tabular}
+    \caption{Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}
+\end{table}
 
 \begin{figure} [!h]%
     \centering
@@ -90,7 +158,7 @@ Por otro lado, se considera el último tipo de solicitud el cual se mantiene sie
 
 \begin{figure} [!h]%
     \centering
-    \subfloat[\centering Caso 7 (Mistal).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type7.png} }}%
+    \subfloat[\centering Caso 7 (Mistral).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type7.png} }}%
     \qquad
     \subfloat[\centering Caso 8 (Mistral).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type8.png} }}%
     \qquad
@@ -102,7 +170,7 @@ Por otro lado, se considera el último tipo de solicitud el cual se mantiene sie
 
 En la figura 5.3 se pueden apreciar los mísmos gráficos que en la figura 5.2 pero con los casos 7, 8, 9 y 10, para los cuales se han usado los modelos de Mistral y Mistral RP respectivamente. En estos casos se ve como generalmente también siguen el patrón indicado por los casos anteriores, la evaluación de creencias es la que más solicitudes tiene en todos los casos, aun que en algunos de ellos la distancia disminuye considerablemente, como en los casos 8 (figura 5.3.b) y 10 (figura 5.3.d). Se entiende que esto se debe a las diferencias entre respuestas entre casos y no a una diferencia sistémica de los modelos. \\
 
-A su vez, los gráficos indican que los dos modelos de Mistral tienen un balance más alto en cuento a tipos de solicitudes que el modelo Llama 3.1 ya que estos modelos reciben más llamadas para generar respuestas de los que recibe el anteriormente visto y no contiene una diferencia tan notable entre evaluaciones de creencias y deseos. Aún asi, la diferencia entre estas dos últimas evaluaciones sigue siendo relevante y razonable. \\ 
+A su vez, los gráficos indican que los dos modelos de Mistral tienen un balance más alto en cuanto a tipos de solicitudes que el modelo Llama 3.1 ya que estos modelos reciben más llamadas para generar respuestas de los que recibe el anteriormente visto y no contiene una diferencia tan notable entre evaluaciones de creencias y deseos. Aún así, la diferencia entre estas dos últimas evaluaciones sigue siendo relevante y razonable. \\ 
 
 Para el último análisis, se considera un parámetro que valora la media de tiempo de espera entre solicitudes según el tipo de solicitud, con el objetivo de comparar la tardanza en distintos modelos y con distintas solicitudes. Para esto, se calcula el tiempo medio en milisegundos de cada una de las solicitudes en cada uno de los casos, dando lugar a las gráficas de las siguientes figuras 5.4 y 5.5. \\
  
@@ -120,9 +188,33 @@ Para el último análisis, se considera un parámetro que valora la media de tie
 
 En la figura 5.4 se puede apreciar como en el caso de medir la media de tiempo de espera, las llamadas que generan respuestas son las que tardan más tiempo, estando todas las gráficas apuntando cerca de los 5 segundos, mientras que para los otros dos tipos de evaluaciones se mantiene más arrimaod a los 4 segundos. Si bien es una diferencia aproximada de 1 segundo, el tiempo es crucial en este tipo de simulaciones para mantener la inmersión por lo que, lo que comienza siendo un solo segundo de espera acaba convirtiéndose en una diferencia considerable. En adición, cabe recalcar también como, por lo general, la evaluación de las creencias requiere de unos milisegundos más que la evaluación de los deseos, aun siendo esto una diferencia menor. \\
 
+Por otro lado, en la figura 5.5 se muestra el mismo análisis pero con los modelos de Mistral los cuales, como bien se puede concluir de la figura 5.1, son los que más tiempo requieren para sus solicitudes. La media general de todas las peticiones ronda entre los 6 segundos y los 8 segundos, llegando incluso a superar los 8 segundos minimamente. Si bien se usaron dos modelos distintos, ambos tiempos de espera son extremadamente similares, esto se debe a que, aun siendo modelos disitntos, la diferencia princial que les separa es su especialización, siendo Mistal RP más orientado a \textit{roleplay} que su modelo hermano Mistral. \\
+
+\begin{table}[!htbp]
+    \centering
+    \begin{tabular}{ccccc} \hline
+    \\
+    \textbf{Caso} & \textbf{Tipo de} & \textbf{Tiempo de espera} & \textbf{Tiempo de espera} & \textbf{Tiempo de espera} \\
+    & \textbf{LLM} & \textbf{evaluar creencias} & \textbf{evaluar deseos} & \textbf{generar respuesta}\\ \hline
+    
+    1 & Llama 3.1 & 4014 & 3845 & 4565 \\
+    2 & Llama 3.1 & 4080 & 3894 & 4832 \\
+    3 & Llama 3.1 & 4012 & 3879 & 4564 \\
+    4 & Llama 3.1 & 4106 & 3861 & 4438 \\
+    5 & Llama 3.1 & 4087 & 3878 & 4881 \\
+    6 & Llama 3.1 & 5760 & 4446 & 11534 \\\hline
+    7 & Mistral & 6915 & 6336 & 7918 \\
+    8 & Mistral & 6855 & 6657 & 8281 \\\hline
+    9 & Mistral RP & 6977 & 6263 & 7923 \\
+    10 & Mistral RP & 6966 & 6445 & 7939 \\
+    \hline
+    \end{tabular}
+    \caption{Tabla donde se ve el tiempo de espera medio en milisegundos de cada tipo de solicitud (evaluar creencia, evaluar deseo, generar respuesta) según el caso y el tipo de modelo de lenguaje usado.}
+\end{table}
+
 \begin{figure} [!h]%
     \centering
-    \subfloat[\centering Caso 7 (Mistal).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay7.png} }}%
+    \subfloat[\centering Caso 7 (Mistral).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay7.png} }}%
     \qquad
     \subfloat[\centering Caso 8 (Mistral).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/typeDelay8.png} }}%
     \qquad
@@ -132,7 +224,10 @@ En la figura 5.4 se puede apreciar como en el caso de medir la media de tiempo d
     \caption{Figura con 4 gráficos de tablas en el que se muestra el tiempo de espera medido en milisegundos por cada tipo de solicitud. Los 2 primeros casos usan el modelo Mistral mientras que los dos últimos usan el modelo Mistral RP.}%
 \end{figure}
 
-Por otro lado, en la figura 5.5 se muestra el mismo análisis pero con los modelos de Mistral los cuales, como bien se puede concluir de la figura 5.1, son los que más tiempo requieren para sus solicitudes. La media general de todas las peticiones ronda entre los 6 segundos y los 8 segundos, llegando incluso a superar los 8 segundos minimamente. Si bien se usaron dos modelos distintos, ambos tiempos de espera son extremadamente similares, esto se debe a que, aun siendo modelos disitntos, la diferencia princial que les separa es su especialización, siendo Mistal RP más orientado a \textit{roleplay} que su modelo hermano Mistral. \\
+
+
+
+
 
 \subsection{Análisis del cuestionario}
 
