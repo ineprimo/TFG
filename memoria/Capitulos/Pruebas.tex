@@ -2,8 +2,7 @@
 \label{cap:evaluacionypruebas}
 
 
-Una vez desarrollado el sistema BDI junto con la conexión al modelo de lenguaje, se ha puesto a prueba una escena a simular para evaluar el funcionamiento del sistema así como responder a ciertas cuestiones que se quieren resolver con el proyecto. En este capítulo se detallará el entorno preparado así como las pruebas diseñadas para responder a las preguntas que interesan responder.
-
+Una vez desarrollado el sistema BDI junto con la conexión al modelo de lenguaje, se ha concretado una escena con sus correspondientes creencias, deseos e intenciones. Mediante esta escena se evalúa el funcionamiento del sistema; también se ha diseñado un cuestionario sobre la experiencia del usuario que han de responder. En este capítulo se detallará el entorno preparado así como las pruebas diseñadas para responder a las preguntas que interesan responder.
 
 \section{Hipótesis y Objetivos}
 
@@ -16,13 +15,13 @@ El objetivo principal de este proyecto es confirmar o validar el uso de modelos 
 
 Ambas hipótesis juzgan de manera general al sistema pero, sobretodo, juzgan la capacidad del LLM para generar reacciones de manera que el usuario no pierda la sensación de inmersión. \\
 
-\section{Metodologia de evaluación}
+\section{Metodología de evaluación}
 
-Para la evaluación del entorno virutual simulado se ha diseñado un proceso de pruebas basado en la observación de los testers mientras interactúan con la simulación asi como una encuesta para el final de las pruebas. \\
+Para la evaluación del entorno virutual simulado se ha diseñado un proceso de pruebas basado en la observación de los evaluadores mientras interactúan con la simulación asi como una encuesta para el final de las pruebas. \\
 
-Para recoger información relevante sobre el rendimiento de las solicitudes del modelo de lenguaje en las pruebas se ha diseñado un sistema de telemetría. De los datos recogidos con la telemetría se analizán ciertos parámetros relevantes vistos más adelante (sección 5.4.1). \\
+Para recoger información relevante sobre el rendimiento de las solicitudes del modelo de lenguaje en las pruebas se ha diseñado un sistema de telemetría. De los datos recogidos con la telemetría se analizán ciertos parámetros relevantes vistos más adelante (sección \ref{analisis del rendimiento}), entre estos parámetros se encuentran el tiempo de espera entre cada solicitud al modelo de lenguaje o la cantidad de solicitudes de cada tipo que se han hecho en un caso, ya sean evaluaciones de creencias, deseos o generación de respuestas. \\
 
-Por otro lado, se incluye un cuestionario que rellenan los usuarios tras probar el sistema en el cual valoramos la sensación del usuario respecto del sistema. Con este cuestionario se consigue ver la opinión de las personas que han probado el sistema (sección 5.4.2).
+Por otro lado, se incluye un cuestionario que rellenan los usuarios tras probar el sistema en el cual valoramos la sensación del usuario respecto del sistema. Con este cuestionario se consigue ver la opinión de las personas que han probado el sistema (sección \ref{analisis del cuestionario}).
 
 \section{Entorno virtual definido}
 
@@ -47,7 +46,7 @@ Para el entorno virtual se ha definido una escena genérica para poner a prueba 
 
 Se ha dividio el análisis de las pruebas en dos secciones: análisis de rendimiento y análisis del cuestionario. Para el primer análisis se ha hecho uso de métodos de telemetría para ver el tiempo de espera de las solicitudes del modelo mientras que para el segundo análisis se han utilizado las respuestas del cuestionario habilitado a los usuarios tras su prueba con el sistema.
 
-\subsection{Análisis del rendimiento}
+\subsection{Análisis del rendimiento} \label{analisis del rendimiento}
 Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado un sistema de telemetría que permite recoger datos pertinentes de la simulación mientras se ejecutan las pruebas. Para eso, se ha decidio recoger los siguientes parámetros:
 
 \begin{enumerate}
@@ -56,15 +55,23 @@ Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado
     \item El nombre del agente desde el que se ejecuta la solicitud.
     \item Contexto del agente, en el cual se incluyen la colección de creencias si se están evaluando las creencias o la colección de deseos si se están evaluando los deseos. Si se trata de una solicitud para la generación de respuestas el contexto incluye tanto las creencias como los deseos e intenciones junto con el mensaje.
     \item Resultado de la solicitud en el cual se incluye los agentes implicados junto con el deseo o intención que se haya generado dependiendo del tipo de solicitud. En caso de ser una solicitud de generación de respuesta se devuelve el mensaje generado.
-\end{enumerate} 
+\end{enumerate}  
 
-Mediante estos parámetros se ha conseguido recoger tres datos a analizar: para valorar la velocidad de raección entre solicitudes se ha calculado el tiempo de espera entre llamadas de generación de solicitudes; para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes tipos de solicitudes; para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una media por tipo de solicitud del tiempo de espera, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. Para estas pruebas se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
+En las pruebas que se han desarrollado, se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
+
+Mediante estos parámetros se ha conseguido recoger tres datos a analizar: 
+
+\begin{itemize}
+    \item para valorar la velocidad de reacción entre solicitudes se ha calculado el \textbf{tiempo de espera entre llamadas} de generación de solicitudes
+    \item para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes \textbf{tipos de solicitudes}
+    \item para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una \textbf{media por tipo de solicitud del tiempo de espera}, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. 
+\end{itemize}
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/pruebas/telemetria/delay.png}
     \caption{Gráfico del tiempo de espera medido en milisegundos según la cantidad de solicitudes y del caso de prueba. Los casos del 1 al 5 muestran el rendimiento del modelo Llama 3.1, el caso 6 muestra el rendimiento del mismo modelo pero en otro dispositivo. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistral RP. }
-\end{figure} 
+\end{figure}  \label{grafico tiempo de espera de todo}
 
 
 \begin{table}[htbp]
@@ -90,7 +97,7 @@ Mediante estos parámetros se ha conseguido recoger tres datos a analizar: para 
 \end{table}
 
 
-Al analizar el gráfico del tiempo de espera entre solicitudes se puede ver como los primeros casos, en los cuales se usa el modelos Llama 3.1, se mantienen de manera constante en al rededor de 4 segundos de espera hasta que se acercan a las 20 solicitudes, punto en el cual vemos que varían más acercándose a los 5 segundos. Por otro lado, podemos ver como el caso 6 presenta una variación más alta respecto de los 5 casos anteriores aun que use el mismo modelo, esto probablemente se deba a la diferencia de dispositivos en los que se han ejecutado las pruebas. \\
+Al analizar el gráfico de la figura \ref{grafico tiempo de espera de todo} del tiempo de espera entre solicitudes al modelo de lenguaje se puede ver como los primeros casos, en los cuales se usa el modelos Llama 3.1, se mantienen de manera constante en al rededor de 4 segundos de espera hasta que se acercan a las 20 solicitudes, punto en el cual vemos que varían más acercándose a los 5 segundos. Por otro lado, podemos ver como el caso 6 presenta una variación más alta respecto de los 5 casos anteriores aun que use el mismo modelo, esto probablemente se deba a la diferencia de dispositivos en los que se han ejecutado las pruebas. \\
 
 Asimismo, a partir del caso 7, se puede apreciar como en las primeras 5 solicitudes se mantiene en 7 segundos de espera de media para luego pasar a una variación de casi 2 segundos entre solicitudes, llegando a un máximo de 9 segundos de espera aproximadamente. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistal RP. Se puede apreciar como ambos modelos de Mistral tardan más en generar respuestas de media, llegando a una variación mucho más amplia que el modelo de Llama 3.1. Esto se debe a que ambos modelos de Mistral son más grandes que el modelo de Llama, siendo el Mistral RP especializado en generación de diálogos de \textit{roleplay}. \\ 
 
@@ -116,7 +123,7 @@ En las siguientes figuras (5.2 y 5.3) se muestran unos gráficos de barras que d
     \hline
     \end{tabular}
     \caption{Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}
-\end{table}
+\end{table} 
 
 \begin{table}[!htbp]
     \centering
@@ -229,7 +236,7 @@ Por otro lado, en la figura 5.5 se muestra el mismo análisis pero con los model
 
 
 
-\subsection{Análisis del cuestionario}
+\subsection{Análisis del cuestionario} \label{analisis del cuestionario}
 
 \subsubsection{Perfil de los participantes}
 
