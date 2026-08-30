@@ -6,18 +6,18 @@ Una vez desarrollado el sistema BDI junto con la conexión al modelo de lenguaje
 
 \section{Hipótesis y Objetivos}
 
-El objetivo principal de este proyecto es confirmar o validar el uso de modelos de lenguaje para inteligencias artificiales de comportamiento en sociedades. Usando el modelo BDI como propuesta para la descripción de las necesidades básicas de un agente, se quiere hacer una serie de pruebas controladas con usuarios para poder validar a las siguientes hipótesis: \\
+El objetivo principal de este proyecto es conseguir agentes capaces de tener objetivos y metas propias independientemente del jugador y que puedan entender una situación y actuar acorde a ello. Usando el modelo BDI como propuesta para la descripción de las necesidades básicas de un agente, se quiere hacer una serie de pruebas controladas con usuarios para poder validar a las siguientes hipótesis: \\
 
 \begin{itemize}
-    \item El LLM genera reacciones razonables dentro de un tiempo razonable.
-    \item el sistema tiene potencial para generar experiencias variables pero inmersivas.
+    \item El LLM genera respuestas razonables dentro de un tiempo de generación lo suficientemente bajo como para que no sea un problema identificable por los humanos.
+    \item El sistema puede generar experiencias variables pero inmersivas.
 \end{itemize}
 
-Ambas hipótesis juzgan de manera general al sistema pero, sobretodo, juzgan la capacidad del LLM para generar reacciones de manera que el usuario no pierda la sensación de inmersión. \\
+Ambas hipótesis juzgan de manera general al sistema pero, sobre todo, juzgan la capacidad del LLM para generar reacciones de manera que el usuario no pierda la sensación de inmersión. \\
 
 \section{Metodología de evaluación}
 
-Para la evaluación del entorno virutual simulado se ha diseñado un proceso de pruebas basado en la observación de los evaluadores mientras interactúan con la simulación asi como una encuesta para el final de las pruebas. \\
+Para las pruebas pedimos a diez personas (entre familiares y amigos) que probaran la simulación y luego rellenaran un cuestionario de impresiones personales. Podían interactuar con la simulación como quisieran, hablando con los agentes a su gusto y haciendo lo que creyeran conveniente. Todas las solictudes al LLM (peticiones de díalogo y evaluaciones de creencias o deseos) quedan registradas en un archivo para luego poder verlas en detalle (sección \ref{API servidor}). \\
 
 Para recoger información relevante sobre el rendimiento de las solicitudes del modelo de lenguaje en las pruebas se ha diseñado un sistema de telemetría. De los datos recogidos con la telemetría se analizán ciertos parámetros relevantes vistos más adelante (sección \ref{analisis del rendimiento}), entre estos parámetros se encuentran el tiempo de espera entre cada solicitud al modelo de lenguaje o la cantidad de solicitudes de cada tipo que se han hecho en un caso, ya sean evaluaciones de creencias, deseos o generación de respuestas. \\
 
@@ -242,7 +242,7 @@ Por otro lado, en la figura 5.5 se muestra el mismo análisis pero con los model
 
 La muestra final estuvo compuesta por $N=10$ usuarios. Cada participante interactuó libremente con la simulación en Unreal Engine 5 ejecutando uno de los tres modelos locales configurados en el servidor proxy (\texttt{Llama 8B}, \texttt{Mistral 12B} o \texttt{Mistral Roleplay 12B}). \\
 
-El perfil de los evaluados muestra una baja vinculación con videojuegos narrativos tradicionales (el $90\%$ juega ``mensualmente'' o menos). Sin embargo, el $70\%$ si que reportó una familiaridad media-alta interactuando con modelos de lenguaje en el día a día. Este perfil de usuarios resulta especialmente útil ya que al no estar condicionados por las mecánicas clásicas de los videojuegos narrativos, su interés se centró casi por completo en la lógica de las decisiones de los agentes, la credibilidad de sus conductas y los fallos en las respuestas a los diálogos.
+Según el perfil de los evaluados sobre videojuegos narrativos tradicionales el $90\%$ juega ``mensualmente'' o menos. Sin embargo, el $70\%$ si que reportó una familiaridad media-alta interactuando con modelos de lenguaje en el día a día. Este perfil de usuarios resulta especialmente útil ya que al no estar condicionados por las mecánicas clásicas de los videojuegos narrativos, su interés se centró casi por completo en la lógica de las decisiones de los agentes, la credibilidad de sus conductas y los fallos en las respuestas a los diálogos.
 
 \begin{figure}[h]
     \centering
@@ -258,7 +258,8 @@ Los datos cuantitativos revelan discrepancias notables según el modelo empleado
 
 \begin{table}[htbp]
     \centering
-    \caption{Puntuaciones medias acumuladas ($N=10$) por modelo de lenguaje (Escala de 1 a 4).}
+    \footnotesize
+    \caption{Puntuaciones medias acumuladas ($N=10$) por modelo de lenguaje (Escala de 1 a 4 donde 1 es lo mas bajo y 4 lo mas alto).}
     \begin{tabular}{lcccc}
     \hline
     \textbf{Modelo Evaluado} & \textbf{Decisiones} & \textbf{Motivaciones} & \textbf{Coherencia} & \textbf{Consistencia} \\
@@ -279,13 +280,13 @@ El análisis de estos resultados refleja patrones claros en la escalabilidad de 
 
 \begin{figure} [!h]
     \centering
-    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/decisiones.png} }}%
+    \subfloat[]{{\includegraphics[width=10cm]{Imagenes/pruebas/decisiones.png} }}%
     \qquad
-    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/motivaciones.png} }}%
+    \subfloat[]{{\includegraphics[width=10cm]{Imagenes/pruebas/motivaciones.png} }}%
     \qquad
-    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/dialogos.png} }}%
+    \subfloat[]{{\includegraphics[width=10cm]{Imagenes/pruebas/dialogos.png} }}%
     \qquad
-    \subfloat[]{{\includegraphics[width=6cm]{Imagenes/pruebas/personalidad.png}}}%
+    \subfloat[]{{\includegraphics[width=10cm]{Imagenes/pruebas/personalidad.png}}}%
     \caption{Los cuatro gráficos de barras que muestran las respuesta a las diferentes datos cuantitativos del formulario.}%
 \end{figure}
 
@@ -293,11 +294,11 @@ El análisis de estos resultados refleja patrones claros en la escalabilidad de 
 
 Los usuarios destacaron de forma recurrente que los agentes mostraron capacidad para actuar sin guiones rígidos. Se observó una valoración muy positiva de las conductas orgánicas derivadas del bucle BDI: los usuarios señalaron como aspecto más sorprendente que ``se dirijan a otros agentes'', ``se junten andando'' y ``hablen entre ellos de forma autónoma'' sin intervención del jugador. \\
 
-Asimismo, en cuanto a las respuestas habladas el modelo \texttt{Mistral Roleplay 12B} destaca por comentarios interesantes, varios usuarios destacaron cosas como ``A uno le dije que odiaba mi vida y me contestó intentando consolarme eso estuvo bien'' o ``le dije ``polla'' y simplemente me saludó aunque se lo dije a otro antes y si se sobresaltó a malas''. \\
+Asimismo, en cuanto a las respuestas habladas el modelo \texttt{Mistral Roleplay 12B} destaca por comentarios interesantes, varios usuarios destacaron cosas como ``A uno le dije que odiaba mi vida y me contestó intentando consolarme eso estuvo bien''. \\
 
 Sin embargo el modelo pequeño \texttt{Llama 8B} vuelve a quedar en peor posición cualitativa, los usuarios comentaron ``No entiendo qué me decían cuando les hablo a veces'' y ``Las respuestas no parecían cuadrar con lo que yo decía''.
 
-\subsubsection{Errores técnicos del cliente en Unreal Engine 5 y alucinaciones}
+\subsubsection{Limitaciones técnicas del cliente en Unreal Engine 5 y alucinaciones}
 
 Junto a las alucinaciones conversacionales aisladas (respuestas fuera de contexto sobretodo en \texttt{Llama 8B} o el envío fantasma de textos por defecto como \texttt{"hello"}), las pruebas sacaron a la luz fallos físicos y de interfaz en el apartado visual y el motor de la simulación:
 
@@ -305,10 +306,4 @@ Junto a las alucinaciones conversacionales aisladas (respuestas fuera de context
     \item \textbf{Colisiones y navegación:} Inconvenientes en el componente de navegación del motor que provocaban que los NPCs se empujaran entre sí o se desplazasen en postura diagonal.
     \item \textbf{Fallos visuales e interfaz de usuario:} Casos puntuales de personajes levitando (``a veces volaban'') e inconvenientes en el sistema de interfaz donde los bocadillos de diálogo permanecían más tiempo del debido en pantalla.
 \end{itemize}
-
-\subsubsection{Diagnóstico de latencia}
-
-El $90\%$ de los usuarios señaló el tiempo de espera para recibir una respuesta de los agentes como el principal punto débil de la simulación. Es importante recalcar que este retraso no esta provocado por la velocidad de inferencia del servidor al generar los tokens con \texttt{llama.cpp}. \\
-
-El retraso se originó por un error de concurrencia en la cola de prioridad de peticiones del servidor Python. Cuando Unreal Engine 5 enviaba una solicitud de decisión o diálogo, el paquete HTTP no pasaba directamente al motor de generación, sino que quedaba retenido en la cola del backend durante periodos prolongados antes de ser despachado. Aunque la inferencia real del LLM tomaba un tiempo reducido, el tiempo de encolamiento distorsionó la fluidez percibida por el jugador.
 
