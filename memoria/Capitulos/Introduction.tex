@@ -2,13 +2,76 @@
 \label{cap:introduction}
 \addcontentsline{toc}{chapter}{Introduction}
 
-Introduction to the subject area. This chapter contains the translation of Chapter \ref{cap:introduccion}.
+
+Since its inception, the world of video games has been driven by the need to enhance the user experience, whether through the gameplay itself, the visual art, the music, or the simulated world within the game. When it comes to improving the simulation within a video game, various methods have been developed to deal with Behavioural Artificial Intelligence; systems such as \textbf{Decision Trees (DT)} or \textbf{GOAP} (Goal Oriented Action Planner) are tools commonly used in the video game industry to manage the intelligent behaviours of their characters. Engines such as Unity 6 or Unreal Engine 5 already have systems such as decision trees implemented; however, the user is free to choose whether to use these systems or to develop their own. \\
+
+The recent increase in the power and viability of large language models (LLMs) has made it possible to explore a range of possibilities in the field of artificial intelligence within the video games industry. Despite this, the capabilities of these systems go beyond the simple generation of text without a script. Rather than acting as mere conversational interfaces for non-player characters (NPCs), these models can take on the role of ‘directors’, that is, entities whose objective is to interpret the context of the world, reason about the current situation, and decide what action or actions the agent should take at any given moment, or what its mental state should be. \\
+
+Aiming to understand and investigate the true scope of this idea, this project focuses on the development and integration of a system based on the BDI (\textit{Belief, Desire, Intention}) model within a commercial video game engine (Unreal Engine 5) using C++. The main objective of this research project is to assess the extent to which this combination of a structured rational framework such as the BDI, together with the deductive capabilities of an LLM, can replace the extensive and costly libraries of rules and predefined nodes that traditionally have to be programmed manually. Thus, rather than implementing every decision in code, the system delegates to the language model the task of assessing the agent’s mental state and dynamically determining its goals and behaviours during gameplay. \\
 
 
+\section{Motivation}
+
+Traditional architectures for artificial intelligence (AI) development in the video game industry rely primarily on closed, deterministic structures, with Finite State Machines (FSM) and Behaviour Trees being the current standard; however, there are many other structures. Although these systems are notable for being efficient, fast and deterministic (desirable aspects in behaviour design), they have scalability limitations when seeking to endow non-player characters (NPCs) with autonomous reasoning and the ability to adapt beyond predefined boundaries. The need to manually predefine each decision node results in high programming costs as the complexity of the environment increases. \\
+
+The BDI (\textit{Belief-Desire-Intention}) architecture is a system based on human reasoning, which constructs an agent’s mental state from its beliefs about the world, its desires and goals, and the intentions it wishes to carry out. This offers an alternative for the simulation of rational agents. By breaking down a character’s mental state into beliefs, desires and intentions, the BDI model enables more dynamic behaviours. However, despite a great deal of academic research into systems of this type, there are no widely adopted and well-implemented solutions for commercial video game engines that developers can utilise: Unreal Engine 5 (UE5), whilst remaining one of the most widely used development tools in the industry, does not feature a native BDI subsystem nor any established solutions within its ecosystem. As a result, many projects prefer, for example, behaviour trees (for which there is a highly developed tool in Unreal Engine 5). \\
+
+There is also the challenge of designing interactive environments that are truly independent of the player’s presence. In most current productions, NPCs lack a ‘life of their own’; their routines remain ‘frozen’ until the user enters their interaction radius. The implementation of a BDI model aims to reduce this player-agent dependency in a less resource-intensive way, transforming the game world into a truly living ecosystem where events unfold organically rather than merely in response to the player’s presence. \\
+
+Finally, we have large language models (LLMs), artificial intelligence architectures based on enormous neural networks trained using deep learning. These systems are responsible for predicting the next word in a document, facilitating the generation of text and information on a large scale; consequently, the combination of BDI simulation and the rise of these models presents an opportunity to address one of the greatest weaknesses of traditional BDI systems: the need for libraries of predefined rules. Although a classic BDI architecture adequately manages the needs of agents, it lacks the flexibility required to interpret more subtle situations or communicate in natural language. The language model provides the capacity for contextual reasoning and the generation of dialogue that does not need to be pre-scripted (allowing for greater autonomy), whilst the BDI structure constrains the LLM’s generation space, preventing hallucinations and ensuring that the agent’s decisions remain consistent with its mental state.
 
 
+\section{Objectives}
+The main objective is to implement an intelligent behaviour system for agents and to assess the potential of using a language model as a system controller for application in video games. In order to achieve this, the following secondary objectives have been defined, which will help to achieve the main objective:
+
+\begin{enumerate}
+    \item The development of an intelligent agent behaviour system based on the BDI system within the Unreal Engine. This secondary objective results in a basic agent behaviour system that can be used for simulation.
+    \item Ensure that the BDI agent behaviour system operates independently of the language model, in order to separate the resources allocated to each of these components and minimise dependencies.
+    \item Design and implement a scene or situation in which agents interact with one another within a range of predefined possibilities, in order to evaluate the system.
+    \item Connect the system developed in the engine to the language model so that the latter can dictate the rules defining each simulation according to the actions and possibilities provided to it.
+\end{enumerate}
+
+\section{Work plan}
+
+A work plan has been drawn up for the project, divided into four main sections, as shown in Figure 1.1.
+
+\begin{figure}[h]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \includegraphics[width=1.5\linewidth]{Imagenes/Esquemas/gantt english.png}
+    }
+    \caption{A Gantt chart showing the time periods, broken down by month, during which each part of the project is scheduled to be completed.}
+\end{figure}
+
+\begin{enumerate}
+    \item Firstly, research will be carried out into both the BDI system (September to November 2025) and language models (November 2025 to February 2026). At the same time, the system will be designed in stages (October 2025 to February 2026).
+    \item Secondly, the system will be implemented in the chosen engine (November 2025 to July 2026) alongside the relevant components of the LLMs (December 2025 to July 2026).
+    \item Thirdly, tests will be designed alongside a telemetry system to collect data from the simulations. User testing and data analysis will also be carried out.
+    \item Finally, throughout most of the development period, the project will be documented (February to September 2026).
+\end{enumerate}
 
 
+\section{Technologies and Tools}
 
+During the course of the project, various technologies were used for team communication and project implementation:
 
+\begin{enumerate}
+    \item \textbf{C++}:  A high-level, object-oriented programming language that enables dynamic management of device memory and the development of modular, cross-platform systems.
+    \item \textbf{Unreal Engine 5 (UE5}\textbf{)}: Unreal is a video game engine developed by Epic Games, supporting development in C++ or \textit{visual scripting}. Whilst Unreal Engine began in 1998 with the shooter of the same name, \textit{Unreal}, the engine is now an industry standard, featuring well-known titles such as \textit{Fortnite} and \textit{Clair Obscur: Expedition 33}
+    \item \textbf{Unreal Blueprints}: Blueprints (BP) are the UE5 tool for \textit{visual scripting}. This tool simplifies many workflows within the engine, helping when implementing mechanics and systems that require methods or tools already available in the engine.
+    \item \textbf{FAB}: Also known as the Unreal Asset Store, FAB features systems, models, animations and more, created by other developers and artists.
+    \item \textbf{Python}: Python is an interpreted, object-oriented, high-level programming language with dynamic syntax. It also features a wide range of libraries of all kinds, which are accessible and easy to use.
+    \item \textbf{LLMs}: A large language model is a deep learning model consisting of a neural network with many parameters, trained on large amounts of unlabelled text using self-supervised or semi-supervised learning.
+    \item \textbf{GitHub}: GitHub is a cloud-based version control service used when developing systems within a team of developers to ensure the proper management and use of changes, additions and deletions to the code.
+\end{enumerate}
 
+\section{Structure of the rest of the document}
+
+The rest of the document is structured as follows:
+\begin{enumerate}
+    \item \textbf{Chapter 2, State of the Art}: This chapter discusses the current state of the various technologies in use, such as behavioural AI both within the video game industry and in the chosen video game engine, Unreal Engine; it provides an overview of the BDI model, which is developed in greater depth later on, as well as the state of LLMs. It also discusses existing technologies that serve a similar purpose to that of the project.
+    \item \textbf{Chapter 3, Design of a BDI system in a video game engine}: This chapter explores the design of the BDI model, its components and its internal workings.
+    \item \textbf{Chapter 4, Implementation of a BDI system in a video game engine}: The fourth chapter discusses the implementation of the BDI system in both C++ and Unreal Engine.
+    \item \textbf{Chapter 5, Large Language Model}: The fifth chapter provides an in-depth look at the LLMs used, their implementation in the project and the prompt engineering employed to achieve the desired effect.
+    \item \textbf{Chapter 6, Evaluation and Testing}: Chapter 6 outlines the testing plan developed, the hypotheses to be tested, the methodologies used for this, and the development of the test scene or demo. This chapter also discusses the data collected and the analysis carried out based on this data.
+    \item \textbf{Chapter 7, Conclusions and Future Work}: This final chapter discusses the conclusions of the project, its limitations and potential, as well as possible future work based on it.
