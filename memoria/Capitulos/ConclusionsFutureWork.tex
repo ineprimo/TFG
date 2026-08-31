@@ -2,6 +2,61 @@
 \label{cap:conclusions}
 \addcontentsline{toc}{chapter}{Conclusions and Future Work}
 
-Conclusions and future lines of work. This chapter contains the translation of Chapter \ref{cap:conclusiones}.
+This final chapter presents the conclusions drawn from the project's implementation, as well as possible avenues for future work to expand its scope. \\
+
+As mentioned in the first chapter, the main objective of this project is to implement an agent behavior system driven by a language model and to evaluate its potential for possible implementation in video games. The following secondary objectives were defined for its development:
+
+\begin{enumerate}
+    \item Initially, the project involved developing an intelligent agent behavior system based on the BDI framework within the Unreal Engine video game engine. This model provides the minimum parameters considered in the BDI framework to describe the basic requirements for an agent to behave reasonably and autonomously. With this secondary objective, a basic agent behavior system is achieved that serves as the foundation for the simulation.
+    \item The following proposal is based on the independent operation of the base system described in the previous point—the BDI system in the engine—from the operation of the language model, so that the LLM does not consume too many resources and overwhelm the base system. With this goal in mind, the operation and flexibility of both components are achieved independently.
+    \item The third objective is to design a simulation scenario in which the agents interact independently of the user—that is, the scenario should be able to progress on its own without input or interaction from the player. This simulation provides an opportunity to truly test the system once both components are integrated, as it allows for the observation of the behaviors and decisions made by the language model for evaluation purposes.
+    \item Finally, the goal is to use the LLM to automate certain functions of the BDI system. Specifically, in this project, language models are used to generate rules and dictate the agents’ behaviors and logical reactions, thereby avoiding the tedious task of defining each of the possible rules that exist in the simulated world. This last objective effectively achieves the main goal of integrating the BDI agent behavior system with language models.
+\end{enumerate}
+
+\section*{Conclusions}
+
+Following the project’s completion, the results were unable to test the evaluation hypothesis. This is due to several reasons, some of which are within our control, while others require further opportunities, as explained below. \\
+
+First, since the project is based on coordination between the BDI model and a language model, it does not depend solely on the development and implementation of the BDI system in the engine or on the connection to the model; a critical dependency in this project is the language model itself. If the model is not good enough, the project cannot function reasonably well. This is why one of the major variables affecting this proposal is the language model used to run the tests; the model must be good enough to generate reasonable and interesting responses in the shortest possible time so as not to disrupt the user’s immersion; furthermore, the model cannot consume too many resources so as not to take up space from the game itself in which it will be used, nor can it take up too much space relative to the game. \\
+
+On the other hand, a major drawback of LLMs is their high resource and memory consumption, as mentioned earlier; therefore, in this development, due to hardware limitations of the available devices, we had to opt for smaller, lower-quality models for system testing. This is also partly due to the design decision to use a local language model because of the lack of a device on which to host it; consequently, the model had to run on the device’s graphics card to optimize performance. Even so, the capabilities of the hardware are key to the operation and testing of a project like this. \\
+
+It is believed that, to make better use of LLMs with the BDI model, a more controlled and robust implementation of the BDI system is required—one that prioritizes resource optimization and ease of use when setting up test environments. Likewise, better use could have been made of the tools provided by Unreal Engine for model development in order to take advantage of as many features as possible and streamline the development process. Furthermore, the connection to the language model could have benefited from further optimization during implementation. \\
+
+Nevertheless, the project concept is still considered an interesting area for further research and development. The potential of this concept remains promising, even though the project’s results have not been successful, as there is still much room for improvement and optimization to achieve better performance from LLMs. Although in this case we decided to develop a BDI system in the Unreal Engine to connect it with the LLMs, its functionality can be tested with another agent behavior model, or with another engine that facilitates its implementation, or with different LLMs to verify their responses in this environment; Among the language models used, the Mistral RP model is considered to have yielded the best results—taking into account both its responses and its performance—as it produced significantly better results than both the Llama 3.1 model and the Mistral model, even though it consumed more resources than the Llama 3.1 model and the same amount as the Mistral model. \\
+
+Therefore, in conclusion, although the results of these tests have not been as expected, this does not preclude the development of improvements that could lead to better performance and greater immersion. The concept behind the project remains too broad and interesting to lose hope in its potential. \\
+
+\section*{Future work}
+
+As described above, this artificial intelligence system, while promising, could benefit from significant improvements that would help further develop this technology, making it possible to implement it in a professional video game. These changes are considered an interesting area for future work and are listed below before being described in detail: 
+
+\begin{enumerate}
+    \item \textbf{Language model on a dedicated server:} Move LLM processing to a server whose resources are dedicated exclusively to this task. This makes it possible to use larger models that deliver better results.
+    \item \textbf{A more in-depth and polished simulation:} Implement a simulation that is more visually appealing and more polished.
+\end{enumerate}
+
+\subsection*{Dedicated server and AI infrastructure}
+
+For the purposes of this research project, the inference server and the Unreal Engine 5 simulation were running on the same machine. This deliberate decision resulted in direct competition for VRAM and GPU resources between the graphics engine and the language model. For this reason, it is considered a key area for improvement, alongside other updates detailed below:
+
+\begin{itemize}
+    \item \textbf{Hardware decoupling:} Move the inference engine to a dedicated, independent computing server. This will free up the client’s video memory for the graphics engine (which would allow us to take advantage of technologies such as Lumen or Nanite to improve simulation in Unreal Engine 5) and, furthermore, enable the model to have more parameters and provide faster responses.
+    \item \textbf{Model scaling:} The greater memory availability on a dedicated server will allow the 8B and 12B parameter models used in the project to be replaced by significantly larger models (such as architectures of up to 70B). The use of these models would considerably reduce the ‘hallucinations’ that occur during conversations with the current models and would provide the agents with more detailed reasoning about the game state for the BDI system.
+    \item \textbf{Network protocol evolution:} At present, the server operates on a simple REST API architecture; it is possible to replace this architecture, which is based on synchronous HTTP requests, with bidirectional transport protocols.
+\end{itemize}
+
+\subsection*{Simulation development and polishing in Unreal Engine 5}
+
+In order for the integration with AI to provide a complete gaming experience, the simulation in Unreal Engine 5 needs to be given a higher level of technical polish and the agents’ operational capabilities need to be expanded:
+
+\begin{itemize}
+    \item \textbf{BDI automation:} Automate the updating of the Beliefs database using Unreal Engine 5’s \texttt{AIPerception} system. This enables the agent to update its mental state autonomously upon detecting visual or auditory stimuli, or changes in the state of objects on the map.
+    \item \textbf{Text-to-speech (TTS) and facial animations:} Integrate lightweight, local text-to-speech engines to provide audio for the model’s responses in real time. Furthermore, this audio signal can be connected to in-engine lip-sync systems to automatically animate the characters’ facial expressions. Major narrative games such as those from \textbf{Bethesda} feature these details, which can significantly enhance the simulation.
+    \item \textbf{Refactoring of movement control and animations:} Correct the physical inconsistencies identified in navigation (such as characters floating or colliding) and integrate decision-making with UE5’s \textit{State Trees} and \textit{Motion Matching} systems, ensuring smooth animation transitions when the agent decides to walk, sit or interact with the environment.
+    \item \textbf{Ampliación del repertorio de intenciones:} Ampliar las intenciones del agente más allá del diálogo y el desplazamiento básico, permitiéndo a los mismos ejecutar acciones complejas en la simulación como comerciar, manipular herramientas, cooperar o reaccionar ante posibles amenazas.
+    \item \textbf{Cola de prioridad:} Mejorar el sistema actual de la cola de prioridad para reducir al máximo la posible perdida de peticiones y evitar la demora en las respuestas de los agentes que mencionaron los usarios de pruebas.
+\end{itemize}
+
 
 
