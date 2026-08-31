@@ -10,7 +10,7 @@ The recent increase in the power and viability of large language models (LLMs) h
 Aiming to understand and investigate the true scope of this idea, this project focuses on the development and integration of a system based on the BDI (\textit{Belief, Desire, Intention}) model within a commercial video game engine (Unreal Engine 5) using C++. The main objective of this research project is to assess the extent to which this combination of a structured rational framework such as the BDI, together with the deductive capabilities of an LLM, can replace the extensive and costly libraries of rules and predefined nodes that traditionally have to be programmed manually. Thus, rather than implementing every decision in code, the system delegates to the language model the task of assessing the agent’s mental state and dynamically determining its goals and behaviours during gameplay. \\
 
 
-\section{Motivation}
+\section*{Motivation}
 
 Traditional architectures for artificial intelligence (AI) development in the video game industry rely primarily on closed, deterministic structures, with Finite State Machines (FSM) and Behaviour Trees being the current standard; however, there are many other structures. Although these systems are notable for being efficient, fast and deterministic (desirable aspects in behaviour design), they have scalability limitations when seeking to endow non-player characters (NPCs) with autonomous reasoning and the ability to adapt beyond predefined boundaries. The need to manually predefine each decision node results in high programming costs as the complexity of the environment increases. \\
 
@@ -21,7 +21,7 @@ There is also the challenge of designing interactive environments that are truly
 Finally, we have large language models (LLMs), artificial intelligence architectures based on enormous neural networks trained using deep learning. These systems are responsible for predicting the next word in a document, facilitating the generation of text and information on a large scale; consequently, the combination of BDI simulation and the rise of these models presents an opportunity to address one of the greatest weaknesses of traditional BDI systems: the need for libraries of predefined rules. Although a classic BDI architecture adequately manages the needs of agents, it lacks the flexibility required to interpret more subtle situations or communicate in natural language. The language model provides the capacity for contextual reasoning and the generation of dialogue that does not need to be pre-scripted (allowing for greater autonomy), whilst the BDI structure constrains the LLM’s generation space, preventing hallucinations and ensuring that the agent’s decisions remain consistent with its mental state.
 
 
-\section{Objectives}
+\section*{Objectives}
 The main objective is to implement an intelligent behaviour system for agents and to assess the potential of using a language model as a system controller for application in video games. In order to achieve this, the following secondary objectives have been defined, which will help to achieve the main objective:
 
 \begin{enumerate}
@@ -31,7 +31,7 @@ The main objective is to implement an intelligent behaviour system for agents an
     \item Connect the system developed in the engine to the language model so that the latter can dictate the rules defining each simulation according to the actions and possibilities provided to it.
 \end{enumerate}
 
-\section{Work plan}
+\section*{Work plan}
 
 A work plan has been drawn up for the project, divided into four main sections, as shown in Figure 1.1.
 
@@ -51,7 +51,7 @@ A work plan has been drawn up for the project, divided into four main sections, 
 \end{enumerate}
 
 
-\section{Technologies and Tools}
+\section*{Technologies and Tools}
 
 During the course of the project, various technologies were used for team communication and project implementation:
 
@@ -65,7 +65,7 @@ During the course of the project, various technologies were used for team commun
     \item \textbf{GitHub}: GitHub is a cloud-based version control service used when developing systems within a team of developers to ensure the proper management and use of changes, additions and deletions to the code.
 \end{enumerate}
 
-\section{Structure of the rest of the document}
+\section*{Structure of the rest of the document}
 
 The rest of the document is structured as follows:
 \begin{enumerate}
