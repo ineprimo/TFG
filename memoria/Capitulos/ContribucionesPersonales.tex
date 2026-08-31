@@ -22,19 +22,27 @@
     \item Creación de la simulación de prueba, lo que incluye tanto la creación de los disintos agentes que lo componen como la adición de los assets de animación, la creación de los montajes para Unreal y la construcción de todas las tareas. Asimismo, se incluye la composición de los planes con las tareas previamente mencionadas asi como la composición de las intenciones mediante los planes.
     \item Desarrollo del componente para el gestor de agentes mediante la clase \textit{UActor\_Manager} para la gestión de todos los agentes dentro del sistema BDI. Este componente guarda la colección de los agentes de la simulación en el orden en el que se definen en el archivo de definiciones, guarda la referencia al archivo de la base de datos original, almacena una referencia a cada una de las posibles intenciones que puede tener un agente para poder instanciar y dársela al agente cuando las necesite, guarda los eventos para actualizar mediante una colección de \textit{FBDI\_UpdateEvent}.
     \item Redacción del tercer capítulo, el cual desarrolla el sistema propuesto de BDI dentro del motor Unreal Engine.
-    \item Desarrollo del análisis de los datos recogidos mediante el sistema de telemetría en las pruebas de usuario asi como las propias pruebas con usuarios.
+    \item Desarrollo del análisis de los datos recogidos mediante el sistema de telemetría en las pruebas de usuario asi como las propias pruebas con usuarios. \\\\\\\\
 \end{itemize}
 
 \section*{Jaime Vicente Arroyo}
 
 \begin{itemize}
-    \item Investigación sobre modelos extensos de lenguaje e IA generativa para saber como funcionan.
-    \item Redacción de la historia y funcionamiento de los LLMs en la memoria.
-    \item Redacción del capítulo enfocado en el modelo extenso de lenguaje y el servidor de inferencia.
-    \item Pruebas con usuarios y análisis de los cuestionarios
-    \item Desarrollo del archivo \textit{BDIDatabase}, especificamente de la parte de creación y recuperación de creencias, deseos e intenciones.
-    \item Desarrollo del archivo \textit{BDI\_Definitions}, donde se generan los nombres de las creencias, deseos e intenciones y se definen los tipos de peticiones.
-    \item Desarrollo de todo el sistema de comunicación con el servidor en \textit{Actor\_Manager} y \textit{UBDI\_Agent} y la estructura de comunicación \textit{FTicket}.
-    \item Implementación del widget de interfaz de usuario para mostrar los diálogos de los agentes, asi como toda la interaccion del usuario con la simulación para poder hablar con ellos.
-    \item Desarrollo de todo el servidor de inferencia para el modelo extenso de lenguaje y búsqueda de modelos para utilizar.
+    \item Investigación sobre modelos extensos de lenguaje e inteligencia artificial generativa, su historia y funcionamiento para entender como utilizarlos correctamente en el proyecto.
+    \item Redacción de la parte de la historia y funcionamiento de los modelos extensos de lenguaje en la memoria.
+    \item Redacción del capítulo enfocado en el uso del modelo extenso de lenguaje y el servidor de inferencia así como de la parte de la comunicación con el servidor en Unreal Engine 5 en los capítulos del sistema BDI.
+    \item Pruebas con distintos usuarios y realización del análisis de las respuestas dadas en los cuestionarios y la redacción de esa parte en el capítulo de evaluación y pruebas de la memoria.
+    \item Desarrollo del archivo \textit{BDIDatabase}, archivo en el que se especifican las diferentes estructuras de datos del proyecto así como las diferentes funciones para poder crear y recuper las creencias, deseos e intenciones durante la ejecución de la simulación. Estos métodos sirven para poder cambiar el estado mental del agente cuando sea conveniente y van de la mano con los métodos del componente \textit{UBDI\_Agent} para poder hacerlo.
+    \item Desarrollo del archivo \textit{BDI\_Definitions}, este archivo contiene lo relacionado con definiciones de estructuras y funciones auxiliares. Contiene métodos encargados de generar los nombres de las creencias, deseos e intenciones, define los tipos de peticiones e identificadores y ayuda a convertir enumerados en texto con ayuda del sistema de reflexión de Unreal Engine 5.
+    \item Desarrollo de todo el sistema de comunicación con el servidor en \textit{UActor\_Manager} y \textit{UBDI\_Agent} y la estructura de comunicación \textit{FTicket}:
+    \begin{itemize}
+        \item En el componente \textit{UActor\_Manager} se implementa una cola de prioridad y diferentes métodos para comunicarse con el servidor. De esta forma las peticiones van llegando encapsuladas en la estructra \textit{Fticket} y se envían al servidor según su prioridad. Una vez recibe la respuesta, esta clase se encarga de realizar la acción pertinente según lo que envíe el modelo.
+        \item La clase \textit{UBDI\_Agent} implementa un sistema para poder solicitar peticiones al servidor. Cuando se añade una creencia, deseo o se entabla una conversación, este componente lo encapsula en un ticket y posteriormente se lo envía al \textit{UActor\_Manager} para que sea introducido en la cola de prioridad. Asimismo para evitar perder posibles peticiones, la clase implementa un mapa a modo de buffer que contiene una peticion extra de cada tipo que se guardan hasta que pueda enviarlas. \\\\
+    \end{itemize}
+    \item Desarrollo e implementación del widget de interfaz de usuario para poder mostrar los diálogos de los agentes junto a la interfaz \textit{IUI\_Text}, asi como toda la interaccion del usuario con la simulación para poder hablar con ellos y que puedan mandar el texto al servidor, todo con los blueprints de Unreal Engine 5.
+    \item Desarrollo de todo el servidor de inferencia para el modelo extenso de lenguaje y búsqueda de modelos para utilizar:
+    \begin{itemize}
+        \item Busqueda en la pagina web de modelos locales HuggingFace de opciones para usar en el servidor, probando distintos modelos y cuantizaciones.
+        \item Implementación del servidor haciendo uso de distintas librerías de Python. Esto incluye todos los puntos de acceso que expone la API, encargados de informar al modelo del estado de la simulación y lo que tiene que hacer todo con un prompt detallado y estructurado, el modelo entonces genera una respuesta estructurada con guidance y se la envía al motor. Por otro lado tiene un punto de acceso más encargado de rellenar una base de datos con toda la información existente del mundo para poder usarla a la hora de genera respuestas. Finalmente hay un logger encargado de rellenar un archivo JSON Lines para saber con exactitud que respuestas da el modelo y se hace uso de una librería más para que la información por consola sea más identificable y fácil de leer.
+    \end{itemize}
 \end{itemize}
