@@ -4,7 +4,7 @@
 
 Una vez desarrollado el sistema BDI junto con la conexión al modelo de lenguaje, se ha concretado una escena con sus correspondientes creencias, deseos e intenciones. Mediante esta escena se evalúa el funcionamiento del sistema; también se ha diseñado un cuestionario sobre la experiencia del usuario que han de responder. En este capítulo se detallará el entorno preparado así como las pruebas diseñadas para responder a las preguntas que interesan responder.
 
-\section{Hipótesis y Objetivos}
+\section{Hipótesis y Objetivos de las pruebas}
 
 El objetivo principal de este proyecto es conseguir agentes capaces de tener objetivos y metas propias independientemente del jugador y que puedan entender una situación y actuar acorde a ello. Usando el modelo BDI como propuesta para la descripción de las necesidades básicas de un agente, se quiere hacer una serie de pruebas controladas con usuarios para poder validar a las siguientes hipótesis: \\
 
@@ -19,9 +19,27 @@ Ambas hipótesis juzgan de manera general al sistema pero, sobre todo, juzgan la
 
 Para las pruebas pedimos a diez personas (entre familiares y amigos) que probaran la simulación y luego rellenaran un cuestionario de impresiones personales. Podían interactuar con la simulación como quisieran, hablando con los agentes a su gusto y haciendo lo que creyeran conveniente. Todas las solictudes al LLM (peticiones de díalogo y evaluaciones de creencias o deseos) quedan registradas en un archivo para luego poder verlas en detalle (sección \ref{API servidor}). \\
 
-Para recoger información relevante sobre el rendimiento de las solicitudes del modelo de lenguaje en las pruebas se ha diseñado un sistema de telemetría. De los datos recogidos con la telemetría se analizán ciertos parámetros relevantes vistos más adelante (sección \ref{analisis del rendimiento}), entre estos parámetros se encuentran el tiempo de espera entre cada solicitud al modelo de lenguaje o la cantidad de solicitudes de cada tipo que se han hecho en un caso, ya sean evaluaciones de creencias, deseos o generación de respuestas. \\
+Para recoger información relevante sobre el rendimiento de las solicitudes del modelo de lenguaje en las pruebas se ha diseñado un sistema de telemetría. De los datos recogidos con la telemetría se han analizado ciertos parámetros relevantes vistos más adelante (sección \ref{analisis del rendimiento}), entre estos parámetros se encuentran el tiempo de espera entre cada solicitud al modelo de lenguaje o la cantidad de solicitudes de cada tipo que se han hecho en un caso, ya sean evaluaciones de creencias, deseos o generación de respuestas. Para el desarrollo del sistema de telemetria, se ha decidio recoger los siguientes parámetros:
 
-Por otro lado, se incluye un cuestionario que rellenan los usuarios tras probar el sistema en el cual valoramos la sensación del usuario respecto del sistema. Con este cuestionario se consigue ver la opinión de las personas que han probado el sistema (sección \ref{analisis del cuestionario}).
+\begin{enumerate}
+    \item Marca de tiempo en formato UNIX.
+    \item Tipo de solicitud, la cual puede ser o evaluación de creencias, evalucación de deseos o generación de respuestas.
+    \item El nombre del agente desde el que se ejecuta la solicitud.
+    \item Contexto del agente, en el cual se incluyen la colección de creencias si se están evaluando las creencias o la colección de deseos si se están evaluando los deseos. Si se trata de una solicitud para la generación de respuestas el contexto incluye tanto las creencias como los deseos e intenciones junto con el mensaje.
+    \item Resultado de la solicitud en el cual se incluye los agentes implicados junto con el deseo o intención que se haya generado dependiendo del tipo de solicitud. En caso de ser una solicitud de generación de respuesta se devuelve el mensaje generado.
+\end{enumerate}  
+
+En las pruebas que se han desarrollado, se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
+
+Mediante estos parámetros se ha conseguido recoger tres datos a analizar: 
+
+\begin{itemize}
+    \item para valorar la velocidad de reacción entre solicitudes se ha calculado el \textbf{tiempo de espera entre llamadas} de generación de solicitudes
+    \item para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes \textbf{tipos de solicitudes}
+    \item para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una \textbf{media por tipo de solicitud del tiempo de espera}, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. 
+\end{itemize}
+
+Por otro lado, también se ha incluido un cuestionario que rellenan los usuarios tras probar el sistema en el cual valoramos la sensación del usuario respecto del sistema. Con este cuestionario se consigue ver la opinión de las personas que han probado el sistema (sección \ref{analisis del cuestionario}).
 
 \section{Entorno virtual definido}
 
@@ -47,25 +65,8 @@ Para el entorno virtual se ha definido una escena genérica para poner a prueba 
 Se ha dividio el análisis de las pruebas en dos secciones: análisis de rendimiento y análisis del cuestionario. Para el primer análisis se ha hecho uso de métodos de telemetría para ver el tiempo de espera de las solicitudes del modelo mientras que para el segundo análisis se han utilizado las respuestas del cuestionario habilitado a los usuarios tras su prueba con el sistema.
 
 \subsection{Análisis del rendimiento} \label{analisis del rendimiento}
-Para el análisis del rendimiento del uso del modelo de lenguaje se ha diseñado un sistema de telemetría que permite recoger datos pertinentes de la simulación mientras se ejecutan las pruebas. Para eso, se ha decidio recoger los siguientes parámetros:
 
-\begin{enumerate}
-    \item Marca de tiempo en formato UNIX.
-    \item Tipo de solicitud, la cual puede ser o evaluación de creencias, evalucación de deseos o generación de respuestas.
-    \item El nombre del agente desde el que se ejecuta la solicitud.
-    \item Contexto del agente, en el cual se incluyen la colección de creencias si se están evaluando las creencias o la colección de deseos si se están evaluando los deseos. Si se trata de una solicitud para la generación de respuestas el contexto incluye tanto las creencias como los deseos e intenciones junto con el mensaje.
-    \item Resultado de la solicitud en el cual se incluye los agentes implicados junto con el deseo o intención que se haya generado dependiendo del tipo de solicitud. En caso de ser una solicitud de generación de respuesta se devuelve el mensaje generado.
-\end{enumerate}  
-
-En las pruebas que se han desarrollado, se ha hecho uso de dos dispositivos distintos, ambos con un mínimo de 16GB de VRAM. Además, se han puesto a prueba tres modelos de lenguaje de diferente potencial: Llama 3.1, Mistral y Mistral RP. \\
-
-Mediante estos parámetros se ha conseguido recoger tres datos a analizar: 
-
-\begin{itemize}
-    \item para valorar la velocidad de reacción entre solicitudes se ha calculado el \textbf{tiempo de espera entre llamadas} de generación de solicitudes
-    \item para analizar el uso de tipos de solicitudes se ha hecho un recuento de los diferentes \textbf{tipos de solicitudes}
-    \item para comparar el tiempo de espera entre tipo de solicitudes se ha hecho una \textbf{media por tipo de solicitud del tiempo de espera}, de esta manera conseguimos comparar el tiempo medio que se tarda en generar los tipos de solicitudes específicos. 
-\end{itemize}
+Al recoger los datos de la simulación mediante el sistema de de telemetría, se han creado distintos gráficos para visualizar los resultados. En el primer gráfico (figura \ref{fig:grafico tiempo de espera de todo}) del tiempo de espera entre solicitudes al modelo de lenguaje se puede ver como los primeros casos, en los cuales se usa el modelos Llama 3.1, se mantienen de manera constante en al rededor de 4 segundos de espera hasta que se acercan a las 20 solicitudes, punto en el cual vemos que varían más acercándose a los 5 segundos. Por otro lado, podemos ver como el caso 6 presenta una variación más alta respecto de los 5 casos anteriores aun que use el mismo modelo, esto probablemente se deba a la diferencia de dispositivos en los que se han ejecutado las pruebas. \\
 
 \begin{figure}[h]
     \centering
@@ -93,11 +94,11 @@ Mediante estos parámetros se ha conseguido recoger tres datos a analizar:
     10 & Mistral RP & 1482 & 6321 & 8242 \\
     \hline
     \end{tabular}
-    \caption{Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.} \label{table:tabla desviacion min max}
+    \caption{Tabla donde se ve la desviacion estándar, el mínimo y el máximo de tiempo de espera en casa caso medido en milisegundos.} \label{table:tabla desviacion min max}
 \end{table} 
 
 
-Al analizar el gráfico de la figura \ref{fig:grafico tiempo de espera de todo} del tiempo de espera entre solicitudes al modelo de lenguaje se puede ver como los primeros casos, en los cuales se usa el modelos Llama 3.1, se mantienen de manera constante en al rededor de 4 segundos de espera hasta que se acercan a las 20 solicitudes, punto en el cual vemos que varían más acercándose a los 5 segundos. Por otro lado, podemos ver como el caso 6 presenta una variación más alta respecto de los 5 casos anteriores aun que use el mismo modelo, esto probablemente se deba a la diferencia de dispositivos en los que se han ejecutado las pruebas. \\
+
 
 Asimismo, a partir del caso 7, se puede apreciar como en las primeras 5 solicitudes se mantiene en 7 segundos de espera de media para luego pasar a una variación de casi 2 segundos entre solicitudes, llegando a un máximo de 9 segundos de espera aproximadamente. Los casos 7 y 8 muestran el rendimiento del modelo Mistral mientras que los casos 9 y 10 muestran el rendimiento del modelo Mistal RP. Se puede apreciar como ambos modelos de Mistral tardan más en generar respuestas de media, llegando a una variación mucho más amplia que el modelo de Llama 3.1. Esto se debe a que ambos modelos de Mistral son más grandes que el modelo de Llama, siendo el Mistral RP especializado en generación de diálogos de \textit{roleplay}. \\ 
 
@@ -117,8 +118,6 @@ En la tabla \ref{table:tabla desviacion min max} se puede apreciar como en los p
 
 En las siguientes figuras (\ref{fig:graficas cantidad de solicitudes por tipo 1} y \ref{fig:graficas cantidad de solicitudes por tipo 2}) se muestran unos gráficos de barras que describen la cantidad de solicitudes distintas que se han hecho recogidas por su tipo; entre estos tipos se encuentran evaluar creencias, evaluar deseos y generar respuesta. A la hora de evaluar creencias, lo que está haciendo el modelo del lenguaje es recoger todas las creencias que tiene el agente y generar el deseo que corresponda con esas creencias. Asimismo, la solicitud que evalua deseos usa el mismo mecanismo para generar la intención que más cuadra con la colección de deseos del agente. Por otro lado, para generar una respuesta, el modelo tiene que componer una frase coherente tanto con el personaje como con la situación. \\
 
-Como se puede ver en los gráficos de la figura \ref{fig:graficas cantidad de solicitudes por tipo 1}, en la simulación se evalúan las creencias de manera más recurrente que con el resto de tipos; en la simulación, es muy común que los agentes esten constantemente actualizando sus creencias a causa de los eventos que reciben con las acciones de otros agentes. En segundo lugar está la evaluación de deseos, que no se aleja demasiado de la evaluación de creencias en cantidad, este tipo de solicitud genera las intenciones que serán ejecutadas por el agente. Esto se considera un puesto razonable para el tipo de solicitud ya que es más razonable que un agente esté cambiando más a menudo de creencias que de deseos ya que las creencias son los hechos que el agente cree ciertos del mundo mientras que los deseos son objetivos más concretos y especializados del agente. \\
-
 \begin{figure} [!h]%
     \centering
     \subfloat[\centering Caso 7 (Mistral).]{{\includegraphics[width=6cm]{Imagenes/pruebas/telemetria/type7.png} }}%
@@ -131,16 +130,16 @@ Como se puede ver en los gráficos de la figura \ref{fig:graficas cantidad de so
     \caption{Gráficos de tablas en el que se muestra la cantidad de los distintos tipos de solicitudes posibles durante la simulación. Se muestran los 4 últimos casos de entre los cuales los casos 7 y 8 hacen uso de Mistral y los casos 9 y 10 hacen uso de Mistral RP.} \label{fig:graficas cantidad de solicitudes por tipo 2}
 \end{figure} 
 
+
+Como se puede ver en los gráficos de la figura \ref{fig:graficas cantidad de solicitudes por tipo 1}, en la simulación se evalúan las creencias de manera más recurrente que con el resto de tipos; en la simulación, es muy común que los agentes esten constantemente actualizando sus creencias a causa de los eventos que reciben con las acciones de otros agentes. En segundo lugar está la evaluación de deseos, que no se aleja demasiado de la evaluación de creencias en cantidad, este tipo de solicitud genera las intenciones que serán ejecutadas por el agente. Esto se considera un puesto razonable para el tipo de solicitud ya que es más razonable que un agente esté cambiando más a menudo de creencias que de deseos ya que las creencias son los hechos que el agente cree ciertos del mundo mientras que los deseos son objetivos más concretos y especializados del agente. \\
+
+
 Por otro lado, se considera el último tipo de solicitud el cual se mantiene siempre con una cantidad muy baja de peticiones, esto se debe principalmente a que este tipo de solicitud solo ocurre cuando un agente ha ejecutado una acción en la que se requiera un diálogo o que el propio usuario ha hablado voluntariamente con el agente. Al ser un caso muy concreto en el que se usa esta solicitud, es razonable que se mantenga siempre con poca cantidad de peticiones. \\
 
 
 En la figura \ref{fig:graficas cantidad de solicitudes por tipo 2} se pueden apreciar los mísmos gráficos que en la figura \ref{fig:graficas cantidad de solicitudes por tipo 1} pero con los casos 7, 8, 9 y 10, para los cuales se han usado los modelos de Mistral y Mistral RP respectivamente. En estos casos se ve como generalmente también siguen el patrón indicado por los casos anteriores, la evaluación de creencias es la que más solicitudes tiene en todos los casos, aun que en algunos de ellos la distancia disminuye considerablemente, como en los casos 8 (figura 5.3.b) y 10 (figura 5.3.d). Se entiende que esto se debe a las diferencias entre respuestas entre casos y no a una diferencia sistémica de los modelos. \\
 
-
-
 A su vez, los gráficos indican que los dos modelos de Mistral tienen un balance más alto en cuanto a tipos de solicitudes que el modelo Llama 3.1 ya que estos modelos reciben más llamadas para generar respuestas de los que recibe el anteriormente visto y no contiene una diferencia tan notable entre evaluaciones de creencias y deseos. Aún así, la diferencia entre estas dos últimas evaluaciones sigue siendo relevante y razonable. \\ 
-
-En la tabla \ref{table:tabla cantidad de solicitudes por tipo} se puede apreciar la cantidad exacta de tipos de solicitudes por caso y por tipo de modelo de lenguaje. En su mayoría, las solicitudes para evaluar las creencias son las más utilizadas mientras que las solicitudes para generar respuestas son las menos utilizadas. Se puede ver también como, dependiendo del modelo utilizado, estas cantidades varían, especialmente a la hora de generar respuestas: en el caso de Mistral RP, un modelo de lenguaje centrado más en el \textit{roleplay} que Mistral o Llama 3.1, en los dos últimos casos (ambos usando Mistral RP), se logran como máximo 8 solicitudes para generar respuesta en comparación con las 6 de máximo de los casos que usan Mistral y los 5 como másximo que usan Llama 3.1; esto da a entender que el modelo Mistral RP prioriza más las acciones que implican comunicarse o hablar que el resto de modelos.\\
 
 \begin{table}[!htbp]
     \centering
@@ -163,6 +162,10 @@ En la tabla \ref{table:tabla cantidad de solicitudes por tipo} se puede apreciar
     \end{tabular}
     \caption{Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.} \label{table:tabla cantidad de solicitudes por tipo}
 \end{table} 
+
+En la tabla \ref{table:tabla cantidad de solicitudes por tipo} se puede apreciar la cantidad exacta de tipos de solicitudes por caso y por tipo de modelo de lenguaje. En su mayoría, las solicitudes para evaluar las creencias son las más utilizadas mientras que las solicitudes para generar respuestas son las menos utilizadas. Se puede ver también como, dependiendo del modelo utilizado, estas cantidades varían, especialmente a la hora de generar respuestas: en el caso de Mistral RP, un modelo de lenguaje centrado más en el \textit{roleplay} que Mistral o Llama 3.1, en los dos últimos casos (ambos usando Mistral RP), se logran como máximo 8 solicitudes para generar respuesta en comparación con las 6 de máximo de los casos que usan Mistral y los 5 como másximo que usan Llama 3.1; esto da a entender que el modelo Mistral RP prioriza más las acciones que implican comunicarse o hablar que el resto de modelos.\\
+
+
 
 \begin{figure} [!h]%
     \centering
@@ -192,7 +195,7 @@ Para el último análisis, se considera un parámetro que valora la media de tie
 
 En la figura \ref{fig:grafico delay por tipo 1} se puede apreciar como en el caso de medir la media de tiempo de espera, las llamadas que generan respuestas son las que tardan más tiempo, estando todas las gráficas apuntando cerca de los 5 segundos, mientras que para los otros dos tipos de evaluaciones se mantiene más arrimaod a los 4 segundos. Si bien es una diferencia aproximada de 1 segundo, el tiempo es crucial en este tipo de simulaciones para mantener la inmersión por lo que, lo que comienza siendo un solo segundo de espera acaba convirtiéndose en una diferencia considerable. En adición, cabe recalcar también como, por lo general, la evaluación de las creencias requiere de unos milisegundos más que la evaluación de los deseos, aun siendo esto una diferencia menor. \\
 
-Por otro lado, en la figura \ref{fig:grafico delay por tipo 2} se muestra el mismo análisis pero con los modelos de Mistral los cuales, como bien se puede concluir de la figura 5.1, son los que más tiempo requieren para sus solicitudes. La media general de todas las peticiones ronda entre los 6 segundos y los 8 segundos, llegando incluso a superar los 8 segundos minimamente. Si bien se usaron dos modelos distintos, ambos tiempos de espera son extremadamente similares, esto se debe a que, aun siendo modelos disitntos, la diferencia princial que les separa es su especialización, siendo Mistal RP más orientado a \textit{roleplay} que su modelo hermano Mistral. \\
+Por otro lado, en la figura \ref{fig:grafico delay por tipo 2} se muestra el mismo análisis pero con los modelos de Mistral los cuales, como bien se puede concluir de la figura \ref{fig:grafico tiempo de espera de todo}, son los que más tiempo requieren para sus solicitudes. La media general de todas las peticiones ronda entre los 6 segundos y los 8 segundos, llegando incluso a superar los 8 segundos minimamente. Si bien se usaron dos modelos distintos, ambos tiempos de espera son extremadamente similares, esto se debe a que, aun siendo modelos disitntos, la diferencia princial que les separa es su especialización, siendo Mistal RP más orientado a \textit{roleplay} que su modelo hermano Mistral. \\
 
 En la tabla \ref{table:tabla delay por tipo} se muestran los tiempos de espera medios para cada tipo de solicitud, dependiendo tanto del caso como del modelo de lenguaje usado. En general, se puede ver como para los casos que utilizan Llama 3.1 el tiempo de espera se mueve dentro del rango de los 3861 milisegundos y los 4881 milisegundos, teniendo a la vez un caso con valores salidos de lo común para este modelo (caso 6); como se ha mencionado anteriormente, este caso se considera una excepción a la norma y no se tiene en cuenta.\\
 

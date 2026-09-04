@@ -7,10 +7,10 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}}{61}{table.caption.169}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}}{64}{table.caption.180}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Tabla donde se ve el tiempo de espera medio en milisegundos de cada tipo de solicitud (evaluar creencia, evaluar deseo, generar respuesta) según el caso y el tipo de modelo de lenguaje usado.}}{66}{table.caption.191}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces Puntuaciones medias acumuladas ($N=10$) por modelo de lenguaje (Escala de 1 a 4 donde 1 es lo mas bajo y 4 lo mas alto).}}{68}{table.caption.198}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Tabla donde se ve la desviacion estándar, el mínimo y el máximo de tiempo de espera en casa caso medido en milisegundos.}}{60}{table.caption.173}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Tabla donde se ve la cantidad de solicitudes de cada tipo (evaluar creencias, evaluar deseos o generar raspuesta) segun el caso de prueba y el tipo de modelo de lenguaje utilizado.}}{63}{table.caption.184}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Tabla donde se ve el tiempo de espera medio en milisegundos de cada tipo de solicitud (evaluar creencia, evaluar deseo, generar respuesta) según el caso y el tipo de modelo de lenguaje usado.}}{66}{table.caption.195}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Puntuaciones medias acumuladas ($N=10$) por modelo de lenguaje (Escala de 1 a 4 donde 1 es lo mas bajo y 4 lo mas alto).}}{68}{table.caption.202}%
 \addvspace {10\p@ }
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 

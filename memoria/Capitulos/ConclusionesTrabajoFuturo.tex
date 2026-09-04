@@ -47,12 +47,12 @@ Para el desarrollo de este proyecto de investigación el servidor de inferencia 
     \item \textbf{Evolución del protocolo de red:} Ahora mismo el servidor funciona sobre una sencilla arquitectura API REST, es posible reemplazar dicha arquitectura basada en solicitudes HTTP síncronas por protocolos de transporte bidireccional.
 \end{itemize}
 
-\subsection{Desarrollo de la simulación y pulido en Unreal Engine 5}
+\subsection{Desarrollo de la simulación y pulido en el motor de Unreal Engine 5}
 
 Para que la integración con la IA proporcione una experiencia lúdica completa, es necesario dotar a la simulación en Unreal Engine 5 de un mayor nivel de acabado técnico y ampliar las capacidades operativas de los agentes:
 
 \begin{itemize}
-    \item \textbf{Automacización BDI:} Automatizar la actualización de la base de datos de Creencias (\textit{Beliefs}) mediante el sistema \texttt{AIPerception} de Unreal Engine 5. Gracias a esto el agente puede actualizar su estado mental de forma autónoma al detectar estímulos visuales, auditivos o cambios en el estado de los objetos del mapa.
+    \item \textbf{Automatización BDI:} Automatizar la actualización de la base de datos de Creencias (\textit{Beliefs}) mediante el sistema \texttt{AIPerception} de Unreal Engine 5. Gracias a esto el agente puede actualizar su estado mental de forma autónoma al detectar estímulos visuales, auditivos o cambios en el estado de los objetos del mapa.
     \item \textbf{Síntesis de voz (TTS) y animaciones faciales:} Integrar motores de texto a voz (\textit{Text-to-speech}) locales y ligeros para dotar de audio a las respuestas del modelo en tiempo real. Asimismo, esta señal de audio se puede conectar con sistemas de sincronización labial (\textit{lip-sync}) dentro del motor para animar las gesticulaciones de la cara de los personajes automáticamente. Juegos narrativos grandes como los de \textbf{Bethesda} cuentan con estos detalles que puede sumar bastante a la simulación.
     \item \textbf{Refactorización del control de movimiento y animaciones:} Corregir los desajustes físicos identicados en la navegación (como personajes flotando o colisionando) e integrar la toma de decisiones con los sistemas \textit{State Trees} y \textit{Motion Matching} de UE5, garantizando transiciones de animación fluidas cuando el agente decida andar, sentarse o interactuar con el entorno.
     \item \textbf{Ampliación del repertorio de intenciones:} Ampliar las intenciones del agente más allá del diálogo y el desplazamiento básico, permitiéndo a los mismos ejecutar acciones complejas en la simulación como comerciar, manipular herramientas, cooperar o reaccionar ante posibles amenazas.

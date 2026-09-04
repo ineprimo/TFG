@@ -46,51 +46,48 @@ Principalmente, los agentes deben ser capaces de moverse por la escena y ejecuta
 % intenciones
 En tercer lugar, como se ha mencionado en el punto anterior, las intenciones, al poder completarse de distintas maneras, están formadas por distintas capas: \\
 
-Inicialmente, toda intención puede estar definida por varios planes; esto implica que una intención no esta definida por las acciones que la componen si no por el objetivo final al que pretende llegar. Siguiendo esta idea, el agente debería poder tomar distintos caminos para llegar a un mismo punto, estos caminos podrían, a su vez, dar lugar a distintos cambios en el esquema del mundo de ciertos agentes testigos de la acción. A estas posibles opciones se le llama planes, el agente podrá elegir qué plan elegir para llegar a cumplir su intención. \\
+\begin{enumerate}
+    \item Inicialmente, toda intención puede estar definida por varios planes; esto implica que una intención no esta definida por las acciones que la componen si no por el objetivo final al que pretende llegar. Siguiendo esta idea, el agente debería poder tomar distintos caminos para llegar a un mismo punto, estos caminos podrían, a su vez, dar lugar a distintos cambios en el esquema del mundo de ciertos agentes testigos de la acción. A estas posibles opciones se le llama planes, el agente podrá elegir qué plan elegir para llegar a cumplir su intención. \\
 
-\begin{figure}[h!]
+    \begin{figure}[h!]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/Esquemas/esquema_planes_intencion_ej.png}
     \caption{Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes.}
-\end{figure} 
+    \end{figure} 
 
-Si por ejemplo un agente, llámese María, pretende matar a otro agente, llámese Lucía, María podria tomar distintas rutas para llegar a su objetivo: podria coger un cuchillo y apuñalarla; podría coger un arma y disparar; podría pagar a un tercer agente para que la matara; podría atropellarla (figura 3.2). Todas estas formas de completar el objetivo se consideran planes, dependiendo del agente que este ejecutando esa intención deberá elegir uno u otro. \\
+    Si por ejemplo un agente, llámese María, pretende matar a otro agente, llámese Lucía, María podria tomar distintas rutas para llegar a su objetivo: podria coger un cuchillo y apuñalarla; podría coger un arma y disparar; podría pagar a un tercer agente para que la matara; podría atropellarla (figura 3.2). Todas estas formas de completar el objetivo se consideran planes, dependiendo del agente que este ejecutando esa intención deberá elegir uno u otro. \\
 
-A continuación, todo plan ha de estar compuesto por distintas tareas ya que podrian existir distintas acciones que se repitan no solo en el el mismo plan si no en planes distintos. Para hacer una construcción más escalable y cómoda de los planes, se ha tomado la decisión represetar los planes como una sucesión lineal de acciones llamadas tareas. \\
+    \item A continuación, todo plan ha de estar compuesto por distintas tareas ya que podrian existir distintas acciones que se repitan no solo en el el mismo plan si no en planes distintos. Para hacer una construcción más escalable y cómoda de los planes, se ha tomado la decisión represetar los planes como una sucesión lineal de acciones llamadas tareas. \\
 
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=1\linewidth]{Imagenes/Esquemas/esquema_plan_tareas.png}
-    \caption{Esquema del ejemplo donde María ha tomado la decisión de disparar a Lucía para matarla, se definen las tareas que componen el plan de disparar.}
-\end{figure}
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=1\linewidth]{Imagenes/Esquemas/esquema_plan_tareas.png}
+        \caption{Esquema del ejemplo donde María ha tomado la decisión de disparar a Lucía para matarla, se definen las tareas que componen el plan de disparar.}
+    \end{figure}
 
+    \item Finalmente, toda acción puede dar a un cambio en el esquema del mundo de cualquier agente por lo que se considera también la posibilidad de lanzar un evento al acabar una tarea que notifique el cambio que ha generado a los agentes relevantes. \\
 
-Finalmente, toda acción puede dar a un cambio en el esquema del mundo de cualquier agente por lo que se considera también la posibilidad de lanzar un evento al acabar una tarea que notifique el cambio que ha generado a los agentes relevantes. \\
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=1\linewidth]{Imagenes/Esquemas/esquema_tareas_eventos.png}
+        \caption{Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}
+    \end{figure}
 
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=1\linewidth]{Imagenes/Esquemas/esquema_tareas_eventos.png}
-    \caption{Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}
-\end{figure}
+    En la figura 3.4 se puede ver como cada una de las tareas que componen el plan de disparar dan lugar a un evento que puede dar información a otro agente: cuando María coja la pistola, los agentes que esten viéndola aprenderán que María posee una pistola si no lo sabían ya; cuando María dispare a Lucía, los agentes que lo hayan visto sabrán que Lucía está muerta; cuando un agente vea a María guardar la pistola, aprenderá que María tiene una pistola, si es que no lo sabía ya. De esta manera, toda acción puede suponer un cambio de información para los agentes testigos asi como una consecuencia a futuro para el agente que ejecute la tarea. En la figura 3.5 se puede ver como María dispara a Lucía mientras que Lucas presencia la acción, por lo que Lucas aprende dos hechos nuevos los cuales interpreta como creencias: ``Lucía está muerta'' y ``María tiene una pistola''. \\
 
-En la figura 3.4 se puede ver como cada una de las tareas que componen el plan de disparar dan lugar a un evento que puede dar información a otro agente: cuando María coja la pistola, los agentes que esten viéndola aprenderán que María posee una pistola si no lo sabían ya; cuando María dispare a Lucía, los agentes que lo hayan visto sabrán que Lucía está muerta; cuando un agente vea a María guardar la pistola, aprenderá que María tiene una pistola, si es que no lo sabía ya. De esta manera, toda acción puede suponer un cambio de información para los agentes testigos asi como una consecuencia a futuro para el agente que ejecute la tarea. \\
-
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/esquema_ej_evento.png}
-    \caption{Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}
-\end{figure}
-
-En la figura 3.5 se puede ver como María dispara a Lucía mientras que Lucas presencia la acción, por lo que Lucas aprende dos hechos nuevos los cuales interpreta como creencias: ``Lucía está muerta'' y ``María tiene una pistola''. \\
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/esquema_ej_evento.png}
+        \caption{Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}
+    \end{figure}
 
 
-% definiciones, base de datos
-Finalmente, se propone una parte adicional conectada al gestor de agentes que guarde las definiciones y la descripción de los tipos de datos que se vayan a usar asi como una base de datos para guardar los posibles datos con los que se trabajará en la escena. \\
+    % definiciones, base de datos
+    \item Finalmente, se propone una parte adicional conectada al gestor de agentes que guarde las definiciones y la descripción de los tipos de datos que se vayan a usar asi como una base de datos para guardar los posibles datos con los que se trabajará en la escena. \\
 
-Mientras que la parte de definiciones es una parte meramente auxiliar para los desarrolladores, la parte de la base de datos define el límite de las acciones y posibilidades viables en la escena puesto que, aun estando presidido por un modelo de lenguaje (capítulo \ref{cap:LLMs}), la escena ha de contenerse en unos parámetros para que sea simulable. Las posibles creencias, deseos e intenciones han de ser previamente definidas por el desarrollador, en especial las intenciones, ya que estas han de ser implementadas en el motor de simulación elejido. \\
+    Mientras que la parte de definiciones es una parte meramente auxiliar para los desarrolladores, la parte de la base de datos define el límite de las acciones y posibilidades viables en la escena puesto que, aun estando presidido por un modelo de lenguaje (capítulo \ref{cap:LLMs}), la escena ha de contenerse en unos parámetros para que sea simulable. Las posibles creencias, deseos e intenciones han de ser previamente definidas por el desarrollador, en especial las intenciones, ya que estas han de ser implementadas en el motor de simulación elegido. \\
 
-
-
+\end{enumerate}
 
 
 

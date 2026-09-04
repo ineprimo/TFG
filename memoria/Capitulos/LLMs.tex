@@ -5,7 +5,7 @@
 
 Este capítulo explica el diseño, arquitectura y optimización del servidor encargado de gestionar el modelo extenso de lenguaje (LLM), el cual actúa como la capa de razonamiento para los agentes virtuales dentro de la simulación. \\
 
-Mientras que Unreal Engine 5 se encarga de la gestión del entorno gráfico y la lógica detrás de la simulación BDI, el procesamiento de modelos generativos necesita un entorno capaz de aprovechar el ecosistema actual de IA. Por esta razón la arquitectura se dividió en dos grandes bloques conectados entre si: un cliente integrado en el motor gráfico (desarrollado en C++, sección 3.2.6.) y un servidor proxy externo (desarrollado en el lenguaje Python). Gracias a esta separación se pueden aprovechar librerías de inferencia especializadas en Python mientras se mantiene el rendimiento del videojuego sin bloquear el hilo principal de ejecución con el modelo. A lo largo de las siguientes secciones se detalla con precisión cada uno de los componentes de este sistema:
+Mientras que Unreal Engine 5 se encarga de la gestión del entorno gráfico y la lógica detrás de la simulación BDI, el procesamiento de modelos generativos necesita un entorno capaz de aprovechar el ecosistema actual de IA. Por esta razón la arquitectura se dividió en dos grandes bloques conectados entre si: un cliente integrado en el motor gráfico (desarrollado en C++, sección \ref{sec:peticiones al llm en el motor}) y un servidor proxy externo (desarrollado en el lenguaje Python). Gracias a esta separación se pueden aprovechar librerías de inferencia especializadas en Python mientras se mantiene el rendimiento del videojuego sin bloquear el hilo principal de ejecución con el modelo. A lo largo de las siguientes secciones se detalla con precisión cada uno de los componentes de este sistema:
 
 \begin{itemize}
     \item \textbf{Sistema de comunicación:} La infraestructura de red establecida para conectar la simulación en Unreal Engine 5 con el servidor proxy en Python.
@@ -27,7 +27,7 @@ Para poder resolver esto sin programarar en el cliente una lógica de limpiado d
 
 Más adelante se especifica el uso de \texttt{guidance} en la generación de información pero por ejemplo, si la plantilla exige la estructura \texttt{\{``accion'': ``[atacar,huir,\allowbreak hablar]''\}}, \texttt{guidance} no permite que el modelo genere los tokens correspondientes a \texttt{"bailar"} o algo más aleatorio como \texttt{"hola"}, forzándolo matemáticamente a elegir una de las tres opciones válidas antes de continuar.
 
-\subsection{Componentes para la inferencia local: motor y modelo}
+\subsection{Componentes para la inferencia local: motor y modelo} \label{sec:componentes para la inferencia local, GUFF}
 
 Para ejecutar un modelo de lenguaje en entorno local sin depender de servicios en la nube, la arquitectura requiere dos elementos importantes:
 
@@ -54,7 +54,7 @@ A diferencia de los formatos tradicionales de almacenamiento de IA (como los arc
 
 La necesidad de usar \texttt{guidance} condiciona directamente la elección del motor de inferencia local. \\
 
-\texttt{llamafile} es la forma más rápida de tener un modelo listo para usar localmente, empaqueta en un único ejecutable tanto el moto de ejecución como la información del modelo (.GGUF, sección 4.1.1.). Al mismo tiempo expone una API compatible con OpenAI para poder comunicarte con el modelo. \\
+\texttt{llamafile} es la forma más rápida de tener un modelo listo para usar localmente, empaqueta en un único ejecutable tanto el moto de ejecución como la información del modelo (.GGUF, sección \ref{sec:componentes para la inferencia local, GUFF}). Al mismo tiempo expone una API compatible con OpenAI para poder comunicarte con el modelo. \\
 
 Aunque \texttt{llamafile} simplifica el despliegue, opera como una ``caja negra'' a través de peticiones HTTP convencionales. Las API estándar que expone acepta un \textit{prompt} y devuelven el texto completo ya generado, lo que impide intervenir en el proceso token a token que es necesario para poder usar \texttt{guidance}. \\
 
@@ -103,7 +103,7 @@ La API expone cuatro puntos de entrada (\textit{endpoints}) principales que resp
 
 \begin{figure}[]
     \centering
-    \includegraphics[width=1\linewidth]{Imagenes/Esquemas/bucle-servidor.png}
+    \includegraphics[width=0.9\linewidth]{Imagenes/Esquemas/bucle-servidor.png}
     \caption{Ejemplo de un pequeño bucle de ejecución del servidor que recibe una petición de cada tipo. Muestra lo que utiliza cada petición y qué devuelve.}
 \end{figure} 
 

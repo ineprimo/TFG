@@ -190,8 +190,8 @@ De este modo, la salida del modelo se puede interpretar matemáticamente como un
 \subsection{Tokens}
 Como las redes neuronales funcionan mediante operaciones matemáticas, el texto de entrada debe vectorizarse. Este proceso lo realiza el tokenizador, una función encargada de asignar fragmentos de texto a números. La tokenización moderna no divide estrictamente por palabras, sino que utiliza sistemas de compresión. Esto significa que expresiones más comunes se representan con un único token, así se puede optimizar la carga computacional y por lo tanto se reserva una mayor capacidad del modelo para procesar secuencias menos comunes, es decir, menos predecibles.
 
-\subsection{Entrenamiento}
-Para que estas estructuras puedan ser lo mas precisas posibles es correcto pensar que requieren de grandes cantidades de texto de entrenamiento, por eso los LLMs se entrenan usando \textbf{corpus lingüisticos} del orden de \textbf{miles de millones de palabras}. \\
+\subsection{Entrenamiento de LLMs}
+Para que estas estructuras puedan ser lo mas precisas posibles es correcto pensar que requieren de grandes cantidades de texto de entrenamiento, por eso los LLMs se entrenan usando corpus lingüisticos del orden de miles de millones de palabras. \\
 
 Para entender el contexto históricamente tenemos GPT-1, que fue el primer modelo de la serie de modelos transformadores preentrenados generativos (GPT en inglés) de OpenAI y se entrenó con BookCorpus, que consta de aproximadamente 985 millones de palabras (\cite{7410368}). Por otro lado y algo más moderno tenemos BERT (Google), que se entrenó con una combinación del propio BookCorpus junto a Wikipedia, sumando un total de 3300 millones de palabras. Desde estos primeros modelos hasta ahora los corpus lingüisticos han aumentado masivamente en magnitud, superando con facilidad    los billones de tokens (\cite{jm3}). \\
 
@@ -201,7 +201,7 @@ Debido a esta altísima barrera de entrada reinan los modelos de carácter más 
 
 Los modelos locales han experimentado un importante auge de popularidad en los últimos años (\cite{ai}). Esto no es de extrañar, este tipo de modelos permiten a usuarios comunes ejecutar LLMs optimizados (menos pesados) en hardware convencional, gracias a herramientas como Ollama y webs comunitarias dedicadas a ello como Hugging Face. Además son modelos increíblemente más baratos de entrenar y distribuir. \\
 
-Finalmente a estas alturas (2026) existe una importante preocupación ampliamente aceptada (\cite{ai}) sobre el fin de datos limpios y abiertos disponible mundialmente. Esta nueva escasez de datos fuerza a las compañías a depender de acuerdos comerciales para obtener nuevas bases de datos privadas o, en el peor de los casos, entrenar los nuevos modelos con los propios datos generados por modelos más antiguos.
+Finalmente, en la actualidad existe una importante preocupación ampliamente aceptada (\cite{ai}) sobre el fin de datos limpios y abiertos disponible mundialmente. Esta nueva escasez de datos fuerza a las compañías a depender de acuerdos comerciales para obtener nuevas bases de datos privadas o, en el peor de los casos, entrenar los nuevos modelos con los propios datos generados por modelos más antiguos.
 
 
 \subsection{Alucinación}
