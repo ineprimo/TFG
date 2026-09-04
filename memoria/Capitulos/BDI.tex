@@ -5,23 +5,23 @@ Se plantea desarrollar un sistema de comportamiento para agentes basado en el si
 
 \section{Arquitectura del sistema} \label{sec:arquitectura del sistema}
 
-El sistema BDI es un sistema de comportamiento para agentes basado en tres tipos de estructuras de información que guardan la perspectiva del agente del mundo asi como sus acciones. Estos agentes describen su versión del mundo mediante sus creencias, las cuales guardan la información que el agente considera verdades sobre el mundo; para definir qué objetivos tiene el agente, este guarda sus deseos, donde se definen sus acciones deseadas pero aun no puestas en acción; para poder completar o empezar una acción, el agente debe poseer la intención de hacerla. \\
+El sistema BDI es un sistema de comportamiento para agentes basado en tres tipos de estructuras de información que guardan la perspectiva del agente del mundo así como sus acciones. Estos agentes describen su versión del mundo mediante sus creencias, las cuales guardan la información que el agente considera verdades sobre el mundo; para definir qué objetivos tiene el agente, este guarda sus deseos, donde se definen sus acciones deseadas pero aún no puestas en acción; para poder completar o empezar una acción, el agente debe poseer la intención de hacerla. \\
 
-Para que un agente funcione y reaccione al mundo, estos tres conceptos han de trabajar de la mano, describiendo asi la perspectiva única del agente, sus acciones deseadas y las acciones que decide hacer. \\
+Para que un agente funcione y reaccione al mundo, estos tres conceptos han de trabajar de la mano, describiendo así la perspectiva única del agente, sus acciones deseadas y las acciones que decide hacer. \\
 
 \subsection{Flujo del sistema} \label{subsec:flujo del sistema}
 
-Para el desarrollo de una arquitectura basada en este sistema BDI se han definido diferentes bloques asi como se ven en la siguiente figura.\\
+Para el desarrollo de una arquitectura basada en este sistema BDI se han definido diferentes bloques así como se ven en la siguiente figura.\\
 
 \begin{figure}[h!]
     \centering
     \includegraphics[width=1\linewidth]{Imagenes/Esquemas/Agente.png}
-    \caption{Esquema visual de la arquitectura del sistema BDI propuesto, con la descripción del flujo de las intenciones que ejecuta el agente asi como la comunicacion del gestor de agentes con los propios agentes, donde el gestor de agentes, conectado con la base de datos y las definiciones, actualiza al agente cuando haya una nueva intención que darle y el agente ejecuta las partes de las intenciones en orden (intencion, plan, tarea y evento en ese mismo orden).}
+    \caption{Esquema visual de la arquitectura del sistema BDI propuesto, con la descripción del flujo de las intenciones que ejecuta el agente así como la comunicación del gestor de agentes con los propios agentes, donde el gestor de agentes, conectado con la base de datos y las definiciones, actualiza al agente cuando haya una nueva intención que darle y el agente ejecuta las partes de las intenciones en orden (intención, plan, tarea y evento en ese mismo orden).}
 \end{figure}
 
-Los agentes se ejecutan individualmente, si estos tienen intenciones que hacer entonces ellos mismos van cumpliendo sus intenciones. Cuando un agente tiene una intención esta se divide en varias capas: toda intención se puede completar de distintas maneras por lo que se considera la posibilidad de distintos planes que lleguen a completar una misma intención; asimismo, un plan está compuesto por distintas tareas más pequeñas ya que estas tareas se pueden repetir en distintos planes de la misma intención asi como de diferentes intenciones; estas mismas tareas pueden dar a eventos los cuales pueden cambiar el esquema del mundo de un agente que haya presenciado esa tarea llevarse a cabo. \\
+Los agentes se ejecutan individualmente, si estos tienen intenciones que hacer entonces ellos mismos van cumpliendo sus intenciones. Cuando un agente tiene una intención esta se divide en varias capas: toda intención se puede completar de distintas maneras por lo que se considera la posibilidad de distintos planes que lleguen a completar una misma intención; asimismo, un plan está compuesto por distintas tareas más pequeñas ya que estas tareas se pueden repetir en distintos planes de la misma intención así como de diferentes intenciones; estas mismas tareas pueden dar a eventos los cuales pueden cambiar el esquema del mundo de un agente que haya presenciado esa tarea llevarse a cabo. \\
 
-Por otro lado, los agentes han de saber qué intenciones tienen segun sus creencias y sus deseos. En otras interpretaciones del sistema BDI se hace uso de un sistema de reglas para definir el funcionamiento objetivo del mundo con las cuales se define, mediante un conjunto de creencias y de deseos, la intención resultante. \\
+Por otro lado, los agentes han de saber qué intenciones tienen según sus creencias y sus deseos. En otras interpretaciones del sistema BDI se hace uso de un sistema de reglas para definir el funcionamiento objetivo del mundo con las cuales se define, mediante un conjunto de creencias y de deseos, la intención resultante. \\
 
 En la versión propuesta en este trabajo se plantea el uso de un modelo de lenguaje como el creador de las reglas del mundo (capítulo \ref{cap:LLMs}), es por esta razón que se presenta también el uso de un gestor de agentes que conecte los agentes con el modelo de lenguaje para que este pueda informarle al agente cuál es la intención que más cuadra con su conjunto de creencias y deseos. 
 
@@ -30,7 +30,7 @@ En la versión propuesta en este trabajo se plantea el uso de un modelo de lengu
 En este punto se profundizará en la teoría de cada una de las partes del flujo del sistema BDI explicado anteriormente. Para esto, se sigue un orden lógico en el que se explican inicialmente los conceptos más generales o que engloban más cosas para luego poder entrar en detalle. \\
 
 % gestor de agentes
-En primer lugar, el gestor de agentes se define como una estructura de datos que deberá guardar cada uno de los agentes presentes en la escena, asi como la conexión con el modelo de lenguaje anteriormente mencionado (capítulo \ref{cap:LLMs}). Esta parte del sistema tiene como función principal coger la información de los agentes, la cual incluye tanto el conjunto de creencias como el conjunto de deseos, y preguntarle al modelo de lenguaje qué intenciones deberia tener el agente segun su visión del mundo. De esta manera, el gestor de agentes también es responsable de actualizar las intenciones de cada uno de los agentes de la escena; sin la aportación del gestor, los agentes no podrian actuar ante sus deseos ya que nunca llegarían a tener intenciones que ejecutar. \\
+En primer lugar, el gestor de agentes se define como una estructura de datos que deberá guardar cada uno de los agentes presentes en la escena, así como la conexión con el modelo de lenguaje anteriormente mencionado (capítulo \ref{cap:LLMs}). Esta parte del sistema tiene como función principal coger la información de los agentes, la cual incluye tanto el conjunto de creencias como el conjunto de deseos, y preguntarle al modelo de lenguaje qué intenciones debería tener el agente según su visión del mundo. De esta manera, el gestor de agentes también es responsable de actualizar las intenciones de cada uno de los agentes de la escena; sin la aportación del gestor, los agentes no podrían actuar ante sus deseos, ya que nunca llegarían a tener intenciones que ejecutar. \\
 
 \begin{figure}[h!]
     \centering
@@ -39,7 +39,7 @@ En primer lugar, el gestor de agentes se define como una estructura de datos que
 \end{figure} 
 
 % agente 
-En segundo lugar, los agentes se consideran como entidades responsables de ejecutar las distintas intenciones que se les son asignadas mediante el gestor de agentes. Estos agentes poseen tambien la capacidad de percibir el estado del mundo mediante eventos que sean lanzados por otras tareas o por la propia percepción del agente. La interacción entre agentes es la que mueve hacia delante la simulación, esto implica que los agentes han de presenciar actos de otros agentes o ser informados de ellos para poder reaccionar a esos hechos. \\
+En segundo lugar, los agentes se consideran como entidades responsables de ejecutar las distintas intenciones que se les son asignadas mediante el gestor de agentes. Estos agentes poseen también la capacidad de percibir el estado del mundo mediante eventos que sean lanzados por otras tareas o por la propia percepción del agente. La interacción entre agentes es la que mueve hacia delante la simulación, esto implica que los agentes han de presenciar actos de otros agentes o ser informados de ellos para poder reaccionar a esos hechos. \\
 
 Principalmente, los agentes deben ser capaces de moverse por la escena y ejecutar las intenciones que tienen almacenadas de manera autónoma. Al incluir tareas que pueden cambiar los hechos de la escena, los agentes también son capaces de interactuar con su entorno para modificar su visión del mundo o la de otros agentes. No obstante, la toma real de decisiones sobre qué intenciones llevar a cabo es responsabilidad del gestor de agentes, como se mencionó anteriormente. \\
 
@@ -47,7 +47,7 @@ Principalmente, los agentes deben ser capaces de moverse por la escena y ejecuta
 En tercer lugar, como se ha mencionado en el punto anterior, las intenciones, al poder completarse de distintas maneras, están formadas por distintas capas: \\
 
 \begin{enumerate}
-    \item Inicialmente, toda intención puede estar definida por varios planes; esto implica que una intención no esta definida por las acciones que la componen si no por el objetivo final al que pretende llegar. Siguiendo esta idea, el agente debería poder tomar distintos caminos para llegar a un mismo punto, estos caminos podrían, a su vez, dar lugar a distintos cambios en el esquema del mundo de ciertos agentes testigos de la acción. A estas posibles opciones se le llama planes, el agente podrá elegir qué plan elegir para llegar a cumplir su intención. \\
+    \item Inicialmente, toda intención puede estar definida por varios planes; esto implica que una intención no está definida por las acciones que la componen si no por el objetivo final al que pretende llegar. Siguiendo esta idea, el agente debería poder tomar distintos caminos para llegar a un mismo punto, estos caminos podrían, a su vez, dar lugar a distintos cambios en el esquema del mundo de ciertos agentes testigos de la acción. A estas posibles opciones se le llama planes, el agente podrá elegir qué plan elegir para llegar a cumplir su intención. \\
 
     \begin{figure}[h!]
     \centering
@@ -55,9 +55,9 @@ En tercer lugar, como se ha mencionado en el punto anterior, las intenciones, al
     \caption{Esquema del ejemplo donde María dispone de varios planes para matar a Lucía, de los cuales ha de elegir uno. Esquema del funcionamiento de una intención con varios planes.}
     \end{figure} 
 
-    Si por ejemplo un agente, llámese María, pretende matar a otro agente, llámese Lucía, María podria tomar distintas rutas para llegar a su objetivo: podria coger un cuchillo y apuñalarla; podría coger un arma y disparar; podría pagar a un tercer agente para que la matara; podría atropellarla (figura 3.2). Todas estas formas de completar el objetivo se consideran planes, dependiendo del agente que este ejecutando esa intención deberá elegir uno u otro. \\
+    Si por ejemplo un agente, llámese María, pretende matar a otro agente, llámese Lucía, María podría tomar distintas rutas para llegar a su objetivo: podría coger un cuchillo y apuñalarla; podría coger un arma y disparar; podría pagar a un tercer agente para que la matara; podría atropellarla (figura 3.2). Todas estas formas de completar el objetivo se consideran planes, dependiendo del agente que esté ejecutando esa intención deberá elegir uno u otro. \\
 
-    \item A continuación, todo plan ha de estar compuesto por distintas tareas ya que podrian existir distintas acciones que se repitan no solo en el el mismo plan si no en planes distintos. Para hacer una construcción más escalable y cómoda de los planes, se ha tomado la decisión represetar los planes como una sucesión lineal de acciones llamadas tareas. \\
+    \item A continuación, todo plan ha de estar compuesto por distintas tareas, ya que podrían existir distintas acciones que se repitan no solo en el mismo plan sino en planes distintos. Para hacer una construcción más escalable y cómoda de los planes, se ha tomado la decisión representar los planes como una sucesión lineal de acciones llamadas tareas. \\
 
     \begin{figure}[h!]
         \centering
@@ -73,17 +73,17 @@ En tercer lugar, como se ha mencionado en el punto anterior, las intenciones, al
         \caption{Esquema del ejemplo donde las distintas tareas que ha hecho María para completar su plan de disparar a Lucía para matarla lanzan distintos o similares eventos que pueden alterar la percepción de otros agentes.}
     \end{figure}
 
-    En la figura 3.4 se puede ver como cada una de las tareas que componen el plan de disparar dan lugar a un evento que puede dar información a otro agente: cuando María coja la pistola, los agentes que esten viéndola aprenderán que María posee una pistola si no lo sabían ya; cuando María dispare a Lucía, los agentes que lo hayan visto sabrán que Lucía está muerta; cuando un agente vea a María guardar la pistola, aprenderá que María tiene una pistola, si es que no lo sabía ya. De esta manera, toda acción puede suponer un cambio de información para los agentes testigos asi como una consecuencia a futuro para el agente que ejecute la tarea. En la figura 3.5 se puede ver como María dispara a Lucía mientras que Lucas presencia la acción, por lo que Lucas aprende dos hechos nuevos los cuales interpreta como creencias: ``Lucía está muerta'' y ``María tiene una pistola''. \\
+    En la figura 3.4 se puede ver como cada una de las tareas que componen el plan de disparar dan lugar a un evento que puede dar información a otro agente: cuando María coja la pistola, los agentes que estén viéndola aprenderán que María posee una pistola si no lo sabían ya; cuando María dispare a Lucía, los agentes que lo hayan visto sabrán que Lucía está muerta; cuando un agente vea a María guardar la pistola, aprenderá que María tiene una pistola, si es que no lo sabía ya. De esta manera, toda acción puede suponer un cambio de información para los agentes testigos así como una consecuencia a futuro para el agente que ejecute la tarea. En la figura 3.5 se puede ver como María dispara a Lucía mientras que Lucas presencia la acción, por lo que Lucas aprende dos hechos nuevos los cuales interpreta como creencias: ``Lucía está muerta'' y ``María tiene una pistola''. \\
 
     \begin{figure}[h!]
         \centering
         \includegraphics[width=0.8\linewidth]{Imagenes/Esquemas/esquema_ej_evento.png}
-        \caption{Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar m ientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}
+        \caption{Esquema del ejemplo donde María ejecuta su intención de matar a Lucía mediante el plan de disparar mientras que Lucas presencia la acción, de la cual Lucas aprende que Lucía está muerta y que María tiene una pistola.}
     \end{figure}
 
 
     % definiciones, base de datos
-    \item Finalmente, se propone una parte adicional conectada al gestor de agentes que guarde las definiciones y la descripción de los tipos de datos que se vayan a usar asi como una base de datos para guardar los posibles datos con los que se trabajará en la escena. \\
+    \item Finalmente, se propone una parte adicional conectada al gestor de agentes que guarde las definiciones y la descripción de los tipos de datos que se vayan a usar así como una base de datos para guardar los posibles datos con los que se trabajará en la escena. \\
 
     Mientras que la parte de definiciones es una parte meramente auxiliar para los desarrolladores, la parte de la base de datos define el límite de las acciones y posibilidades viables en la escena puesto que, aun estando presidido por un modelo de lenguaje (capítulo \ref{cap:LLMs}), la escena ha de contenerse en unos parámetros para que sea simulable. Las posibles creencias, deseos e intenciones han de ser previamente definidas por el desarrollador, en especial las intenciones, ya que estas han de ser implementadas en el motor de simulación elegido. \\
 
