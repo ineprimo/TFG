@@ -65,7 +65,7 @@ Para otorgar a \texttt{guidance} el control directo sobre la generación, se des
     \item Se optó por usar directamente \texttt{llama.cpp} (el motor en C++ sobre el que se fundamenta la mayoría de inferencia local, incluido \texttt{llamafile}) a través de sus enlaces nativos para Python (\texttt{llama-cpp-python}).
 \end{itemize}
 
-Como llama.cpp utiliza la arquitectura unificada ya comentada (el motor mas el archivo .GGUF) se garantiza que el servidor en Python únicamente requiera invocar la librería de inferencia y apuntar a la ruta del archivo \texttt{.gguf} para disponer de un modelo funcional en memoria de forma inmediata. \\
+Como llama.cpp utiliza la arquitectura unificada ya comentada (el motor más el archivo .GGUF) se garantiza que el servidor en Python únicamente requiera invocar la librería de inferencia y apuntar a la ruta del archivo \texttt{.gguf} para disponer de un modelo funcional en memoria de forma inmediata. \\
 
 De este modo, el servidor carga los pesos del modelo (que extrae del archivo único) directamente en la memoria RAM/VRAM y al tener el modelo integrado como un objeto de Python y no tras una API remota, \texttt{guidance} puede forzar la generación de cada token en tiempo real, garantizando que el $100\%$ de las respuestas recibidas por Unreal Engine 5 sean estructuras de datos totalmente acordes a las definiciones de C++.
 
