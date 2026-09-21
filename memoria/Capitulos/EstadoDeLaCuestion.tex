@@ -41,7 +41,7 @@ Así un NPC de un videojuego podría encontrar el camino hasta su destino de for
 
 Estos árboles se definen por ser árboles dirigidos mediante nodos y aristas, donde dos nodos se unen mediante una arista en una dirección concreta siendo el nodo del que parte la arista el nodo padre y el nodo que recibe la arista el nodo hijo. Cuando un nodo no tiene hijo se le denomina una hoja mientas que el nodo sin padre se le denomina raíz. \\
 
-Una de las ventajas de usar árboles de comportamiento frente a otras opciones es la estructura arbórea que facilita la decifinición de cada estado, haciendo los BT modulares. Es sencillo ampliar el árbol mediante nuevos subárboles con conextiones simples entre nodos, prescindiendo de la prueba constante de las distintas transiciones ya que se puede ir probando poco a poco. Los dos nodos más usados son el selector y el secuenciador, que representan los operadores OR y AND respectivamente (\cite{ogren2012BT}). \\
+Una de las ventajas de usar árboles de comportamiento frente a otras opciones es la estructura arbórea que facilita la decifinición de cada estado, haciendo los BT modulares. Es sencillo ampliar el árbol mediante nuevos subárboles con conexiones simples entre nodos, prescindiendo de la prueba constante de las distintas transiciones ya que se puede ir probando poco a poco. Los dos nodos más usados son el selector y el secuenciador, que representan los operadores OR y AND respectivamente (\cite{ogren2012BT}). \\
 
 \begin{figure}[h]
     \centering
@@ -57,7 +57,7 @@ Dentro de UE5, Behavoir Tree es un asset que ejecuta las ramas del árbol que a 
 Utility AI es un sistema de toma de decisiones para agente inteligentes y autónomos en sistemas. Este sistema intenta encontrar la mejor decisión posible en la situación actual según un modelo de puntuación normalizada del 0 al 1 donde elige la opción con mayor puntuación. 
 La puntuación se calcula según la utilidad que tiene la opción en la situación en la que se encuentre, de ahí el nombre \emph{Utility AI}: \\
 
-Este método se ha visto muy útil en muchos tipos de géneros distintos, se ha visto utilizado tanto en generos más violentos a la hora de elegir acciones de combate como en juegos de simulación como Zoo Tycoon 2 o Los Sims 4. Cabe recalcar que Utility AI solo resuelve la duda de "¿qué deberia hacer ahora?", y no la cuestión de "¿cómo hago esto?", para la ejecución de las propias acciones hay que tener un sistema diferente que se ocupe de ellas. \\
+Este método se ha visto muy útil en muchos tipos de géneros distintos, se utiliza tanto en generos más violentos para elegir acciones de combate al igual que en juegos de simulación como Zoo Tycoon 2 o Los Sims 4. Cabe recalcar que Utility AI solo resuelve la duda de "¿qué deberia hacer ahora?", y no la cuestión de "¿cómo hago esto?", para la ejecución de las propias acciones hay que tener un sistema diferente que se ocupe de ellas. \\
 
 A la hora de generar estas puntuaciones para las acciones, el agente ha de tener en cuenta el estado del mundo. Como con el concepto de la pizarra en los árboles de decisiones, uno de los expertos en el campo Dave Mark, propone una solución mediante un banco al que pedirle la información relevante del mundo que se vea necesaria (\cite{mcCollum2023utilityAI}). \\
 
@@ -123,7 +123,7 @@ De esta manera podemos, por lo tanto, definir los pilares básicos para el model
 
 \begin{enumerate}
     \item \textbf{Belief}/\textbf{Creencia}: el pilar de la creencia representa la visión del agente del mundo, define su perspectiva y conocimiento de la situación en la que se encuentra por lo que muestra el estado en el que se encuentra el agente. Un agente podría tener la creencia de que el cielo es azul mientras que otro podría creer que el cielo es verde; ninguna de las dos representa la realidad objetiva del entorno pero explica la visión individual de cada uno. Una creencia en este contexto por lo tanto no tiene necesariamente por qué ser un dato factual, una creencia ha de describir la perspectiva del agente que la posee.
-    \item \textbf{Desire}/\textbf{Deseo}: Los deseos expresan las motivaciones del agente, aun que sean descriptores del estado del agente como las creencias, los deseos se refieren al interés del agente en cierta acción o finalidad. Un deseo impulsa de cierto modo al agente en una dirección mientras que una creencia tan solo explica su realidad: un agente con el deseo de bailar probablemente acabe decidiendo bailar que un agente que tan solo tiene la creencia de que bailar es divertido.  
+    \item \textbf{Desire}/\textbf{Deseo}: Los deseos expresan las motivaciones del agente, aun que sean descriptores del estado del agente como las creencias, los deseos se refieren al interés del agente en cierta acción o finalidad. Un deseo impulsa de cierto modo al agente en una dirección mientras que una creencia tan solo explica su realidad: un agente con el deseo de bailar probablemente acabe decidiendo bailar mientras que un agente que tan solo tiene la creencia de que bailar es divertido puede no hacerlo.  
 
 Existe también la existencia de deseos contradictorios o que compiten entre ellos: un agente puede tener el deseo de bailar pero a su vez querer parar de bailar. En estos casos, Le et al proponen diferenciar los deseos por categorías y prioridad. Esto implicaría que dos deseos de la misma categoría no se pueden considerar a la vez y que cada deseo tiene un nivel de importancia con el cual se elige el deseo ganador de entre la misma categoría (\cite{le2013new}).
     \item \textbf{Intention}/\textbf{Intención}: las intenciones muestran la acción elegida por el agente, el estado intencionado, valga la redundancia, del agente. Las intenciones se pueden dividir en dos tipos: futuras o presentes. Esto se debe a que, según Bratman, no es lo mismo pretender hacer algo que hacer algo a propósito.
@@ -150,7 +150,7 @@ A la hora de traducir la teoría a un sistema funcional, aparece un gran salto e
 
 Una de las soluciones propuestas es el marco de trabajo PRS (Procedural Reasoning System) el cual basa su filosofia en la suposición de que todo agente o individuo inteligente ha de tener un proceso de racionalizacion o pensamiento antes de tomar cualquier decisión. \\
 
-El sistema PRS (\cite{mascardi2005bdilanguages}) cuenta con varias partes que le hacen funcionar: (1) una base de datos donde se guardan todas las creencias y deseos, (2) un conjunto de objetivos o intenciones que se pueden completas, (3)
+El sistema PRS (\cite{mascardi2005bdilanguages}) cuenta con varias partes que le hacen funcionar: (1) una base de datos donde se guardan todas las creencias y deseos, (2) un conjunto de objetivos o intenciones que se pueden completar, (3)
 un conjunto de planes que contienen la secuencia de acciones para completar cierta acción y (4) un intérprete que elija adecuadamente las intenciones que hacer para llegar a cierto punto. \\
 
 A la hora de operar el sistema, el intérprete del PRS establecerá ciertos objetivos, de los cuales ocurrirán ciertas acciones que harán que cambien las creencias del sistema y de los agentes, que a su vez hará que se ejecuten otras acciones. \\

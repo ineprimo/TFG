@@ -54,7 +54,7 @@ A diferencia de los formatos tradicionales de almacenamiento de IA (como los arc
 
 La necesidad de usar \texttt{guidance} condiciona directamente la elección del motor de inferencia local. \\
 
-\texttt{llamafile} es la forma más rápida de tener un modelo listo para usar localmente, empaqueta en un único ejecutable tanto el moto de ejecución como la información del modelo (.GGUF, sección \ref{sec:componentes para la inferencia local, GUFF}). Al mismo tiempo expone una API compatible con OpenAI para poder comunicarte con el modelo. \\
+\texttt{llamafile} es la forma más rápida de tener un modelo listo para usar localmente, empaqueta en un único ejecutable tanto el motor de ejecución como la información del modelo (.GGUF, sección \ref{sec:componentes para la inferencia local, GUFF}). Al mismo tiempo expone una API compatible con OpenAI para poder comunicarte con el modelo. \\
 
 Aunque \texttt{llamafile} simplifica el despliegue, opera como una ``caja negra'' a través de peticiones HTTP convencionales. Las API estándar que expone acepta un \textit{prompt} y devuelven el texto completo ya generado, lo que impide intervenir en el proceso token a token que es necesario para poder usar \texttt{guidance}. \\
 
